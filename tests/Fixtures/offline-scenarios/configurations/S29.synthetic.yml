@@ -1,0 +1,46 @@
+templates:
+  movie_notifications:
+    notify:
+      entries:
+        via:
+        - email:
+            to: fixture@example.invalid
+  series_notifications:
+    notify:
+      entries:
+        via:
+        - email:
+            to: fixture@example.invalid
+  series_defaults:
+    exists_series: /synthetic/never-scanned
+    quality: 720p
+    retry_failed: true
+    series:
+    - Synthetic Show:
+        quality: 720p
+    transmission:
+      host: fixture.invalid
+      password: SYNTHETIC_ONLY
+  movie_defaults:
+    quality: 720p
+    retry_failed: true
+    seen_movies: loose
+    transmission:
+      host: fixture.invalid
+      password: SYNTHETIC_ONLY
+tasks:
+  synthetic_movie_task:
+    rss: https://fixture.invalid/movie
+    seen: true
+    template:
+    - movie_defaults
+    - movie_defaults
+    - movie_notifications
+  synthetic_series_task:
+    content_filter:
+      require: '*.mkv'
+      strict: true
+    rss: https://fixture.invalid/series
+    template:
+    - series_notifications
+    - series_defaults

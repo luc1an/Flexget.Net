@@ -1,0 +1,578 @@
+[
+  {
+    "id": "empty",
+    "yaml": "tasks: {demo: {}}",
+    "task": "demo",
+    "status": "Success",
+    "diagnostic": "None",
+    "reference": true
+  },
+  {
+    "id": "global",
+    "yaml": "templates: {global: {fixture_flag: true}}\ntasks: {demo: {}}",
+    "task": "demo",
+    "status": "Success",
+    "diagnostic": "None",
+    "reference": true
+  },
+  {
+    "id": "string",
+    "yaml": "templates: {base: {fixture_text: inherited}}\ntasks: {demo: {template: base}}",
+    "task": "demo",
+    "status": "Success",
+    "diagnostic": "None",
+    "reference": true
+  },
+  {
+    "id": "ordered-scalars",
+    "yaml": "templates: {first: {fixture_text: first}, second: {fixture_text: second}}\ntasks: {demo: {template: [first, second]}}",
+    "task": "demo",
+    "status": "Success",
+    "diagnostic": "None",
+    "reference": true
+  },
+  {
+    "id": "task-wins",
+    "yaml": "templates: {base: {fixture_text: inherited}}\ntasks: {demo: {template: base, fixture_text: direct}}",
+    "task": "demo",
+    "status": "Success",
+    "diagnostic": "None",
+    "reference": true
+  },
+  {
+    "id": "nested-append",
+    "yaml": "templates: {first: {template: nested, fixture_items: [first]}, second: {fixture_items: [second]}, nested: {fixture_items: [nested]}}\ntasks: {demo: {template: [first, second]}}",
+    "task": "demo",
+    "status": "Success",
+    "diagnostic": "None",
+    "reference": true
+  },
+  {
+    "id": "duplicate-list-items",
+    "yaml": "templates: {base: {fixture_items: [same, same]}}\ntasks: {demo: {template: base, fixture_items: [same]}}",
+    "task": "demo",
+    "status": "Success",
+    "diagnostic": "None",
+    "reference": true
+  },
+  {
+    "id": "deep-map",
+    "yaml": "templates: {base: {fixture_data: {nested: {keep: inherited, added: value}}}}\ntasks: {demo: {template: base, fixture_data: {nested: {keep: direct}}}}",
+    "task": "demo",
+    "status": "Success",
+    "diagnostic": "None",
+    "reference": true
+  },
+  {
+    "id": "bool-float",
+    "yaml": "templates: {base: {fixture_data: 1.5}}\ntasks: {demo: {template: base, fixture_data: true}}",
+    "task": "demo",
+    "status": "Success",
+    "diagnostic": "None",
+    "reference": true
+  },
+  {
+    "id": "scalar-list",
+    "yaml": "templates: {base: {fixture_data: [inherited]}}\ntasks: {demo: {template: base, fixture_data: direct}}",
+    "task": "demo",
+    "status": "Success",
+    "diagnostic": "None",
+    "reference": true
+  },
+  {
+    "id": "list-scalar",
+    "yaml": "templates: {base: {fixture_data: inherited}}\ntasks: {demo: {template: base, fixture_data: [direct]}}",
+    "task": "demo",
+    "status": "Success",
+    "diagnostic": "None",
+    "reference": true
+  },
+  {
+    "id": "list-null",
+    "yaml": "templates: {base: {fixture_data: null}}\ntasks: {demo: {template: base, fixture_data: [direct]}}",
+    "task": "demo",
+    "status": "Success",
+    "diagnostic": "None",
+    "reference": true
+  },
+  {
+    "id": "int-bool",
+    "yaml": "templates: {base: {fixture_data: false}}\ntasks: {demo: {template: base, fixture_data: 7}}",
+    "task": "demo",
+    "status": "Success",
+    "diagnostic": "None",
+    "reference": true
+  },
+  {
+    "id": "map-scalar",
+    "yaml": "templates: {base: {fixture_data: {key: value}}}\ntasks: {demo: {template: base, fixture_data: direct}}",
+    "task": "demo",
+    "status": "Conflict",
+    "diagnostic": "MergeConflict",
+    "reference": true
+  },
+  {
+    "id": "scalar-map",
+    "yaml": "templates: {base: {fixture_data: direct}}\ntasks: {demo: {template: base, fixture_data: {key: value}}}",
+    "task": "demo",
+    "status": "Conflict",
+    "diagnostic": "MergeConflict",
+    "reference": true
+  },
+  {
+    "id": "map-list",
+    "yaml": "templates: {base: {fixture_data: {key: value}}}\ntasks: {demo: {template: base, fixture_data: [direct]}}",
+    "task": "demo",
+    "status": "Conflict",
+    "diagnostic": "MergeConflict",
+    "reference": true
+  },
+  {
+    "id": "null-map",
+    "yaml": "templates: {base: {fixture_data: null}}\ntasks: {demo: {template: base, fixture_data: {key: value}}}",
+    "task": "demo",
+    "status": "Conflict",
+    "diagnostic": "MergeConflict",
+    "reference": true
+  },
+  {
+    "id": "disabled-filter",
+    "yaml": "templates: {global: {fixture_flag: true}}\ntasks: {demo: {template: false}}",
+    "task": "demo",
+    "status": "Success",
+    "diagnostic": "None",
+    "reference": true,
+    "filter": "missing"
+  },
+  {
+    "id": "empty-list",
+    "yaml": "templates: {global: {fixture_flag: true}}\ntasks: {demo: {template: []}}",
+    "task": "demo",
+    "status": "Success",
+    "diagnostic": "None",
+    "reference": true
+  },
+  {
+    "id": "suppress-global",
+    "yaml": "templates: {global: {fixture_flag: true}, base: {fixture_text: base}}\ntasks: {demo: {template: [global, no_global, base]}}",
+    "task": "demo",
+    "status": "Success",
+    "diagnostic": "None",
+    "reference": true
+  },
+  {
+    "id": "suppress-string",
+    "yaml": "templates: {global: {fixture_flag: true}}\ntasks: {demo: {template: no_global}}",
+    "task": "demo",
+    "status": "Success",
+    "diagnostic": "None",
+    "reference": true
+  },
+  {
+    "id": "explicit-duplicates",
+    "yaml": "templates: {base: {fixture_items: [item]}}\ntasks: {demo: {template: [base, base]}}",
+    "task": "demo",
+    "status": "Success",
+    "diagnostic": "None",
+    "reference": true
+  },
+  {
+    "id": "repeated-global",
+    "yaml": "templates: {global: {fixture_items: [item]}}\ntasks: {demo: {template: [global, global]}}",
+    "task": "demo",
+    "status": "Success",
+    "diagnostic": "None",
+    "reference": true
+  },
+  {
+    "id": "nested-repeat",
+    "yaml": "templates: {base: {template: [nested, nested]}, nested: {fixture_count: 1}}\ntasks: {demo: {template: base}}",
+    "task": "demo",
+    "status": "Success",
+    "diagnostic": "None",
+    "reference": true
+  },
+  {
+    "id": "reference-cycle",
+    "yaml": "templates: {one: {template: two, fixture_items: [one]}, two: {template: one, fixture_items: [two]}}\ntasks: {demo: {template: [one]}}",
+    "task": "demo",
+    "status": "Success",
+    "diagnostic": "None",
+    "reference": true
+  },
+  {
+    "id": "empty-template",
+    "yaml": "templates: {empty: null}\ntasks: {demo: {template: empty}}",
+    "task": "demo",
+    "status": "Success",
+    "diagnostic": "None",
+    "reference": true
+  },
+  {
+    "id": "missing-template",
+    "yaml": "tasks: {demo: {template: missing}}",
+    "task": "demo",
+    "status": "Invalid",
+    "diagnostic": "MissingTemplate",
+    "reference": true
+  },
+  {
+    "id": "filter-string",
+    "yaml": "templates: {base: {fixture_count: 1}, global: {fixture_flag: true}}\ntasks: {demo: {template: base}}",
+    "task": "demo",
+    "status": "Success",
+    "diagnostic": "None",
+    "reference": true,
+    "filter": "base"
+  },
+  {
+    "id": "filter-substring",
+    "yaml": "templates: {base: {fixture_count: 1}, global: {fixture_flag: true}}\ntasks: {demo: {template: base}}",
+    "task": "demo",
+    "status": "Success",
+    "diagnostic": "None",
+    "reference": true,
+    "filter": "as"
+  },
+  {
+    "id": "filter-list-exact",
+    "yaml": "templates: {base: {fixture_count: 1}, global: {fixture_flag: true}}\ntasks: {demo: {template: [base]}}",
+    "task": "demo",
+    "status": "Excluded",
+    "diagnostic": "TemplateFiltered",
+    "reference": true,
+    "filter": "as"
+  },
+  {
+    "id": "filter-missing",
+    "yaml": "templates: {base: {fixture_count: 1}, global: {fixture_flag: true}}\ntasks: {demo: {template: base}}",
+    "task": "demo",
+    "status": "Excluded",
+    "diagnostic": "TemplateFiltered",
+    "reference": true,
+    "filter": "missing"
+  },
+  {
+    "id": "filter-before-global",
+    "yaml": "templates: {base: {fixture_count: 1}, global: {fixture_flag: true}}\ntasks: {demo: {template: []}}",
+    "task": "demo",
+    "status": "Excluded",
+    "diagnostic": "TemplateFiltered",
+    "reference": true,
+    "filter": "global"
+  },
+  {
+    "id": "empty-filter",
+    "yaml": "templates: {base: {fixture_count: 1}, global: {fixture_flag: true}}\ntasks: {demo: {template: base}}",
+    "task": "demo",
+    "status": "Success",
+    "diagnostic": "None",
+    "reference": true,
+    "filter": ""
+  },
+  {
+    "id": "filter-absent",
+    "yaml": "templates: {global: {fixture_count: 1}}\ntasks: {demo: {}}",
+    "task": "demo",
+    "status": "Excluded",
+    "diagnostic": "TemplateFiltered",
+    "reference": true,
+    "filter": "global"
+  },
+  {
+    "id": "null-data",
+    "yaml": "templates: {base: {fixture_data: {added: null}}}\ntasks: {demo: {template: base, fixture_data: {retained: null}}}",
+    "task": "demo",
+    "status": "Success",
+    "diagnostic": "None",
+    "reference": true
+  },
+  {
+    "id": "yaml11",
+    "yaml": "tasks: {demo: {fixture_data: {flag: yes, another: OFF, quoted: \"yes\", octal: 010, binary: 0b10, hex: 0xFF, sexagesimal: 1:02, not_a_number: 09, exponent_string: 1e3}}}",
+    "task": "demo",
+    "status": "Success",
+    "diagnostic": "None",
+    "reference": true
+  },
+  {
+    "id": "float-types",
+    "yaml": "tasks: {demo: {fixture_data: [1, 1.0, -0.0, 1.5, .5, 1.0e+3, true]}}",
+    "task": "demo",
+    "status": "Success",
+    "diagnostic": "None",
+    "reference": true
+  },
+  {
+    "id": "explicit-tags",
+    "yaml": "tasks: {demo: {fixture_data: [!!str on, !!int \"0x10\", !!float \"1\", !!bool \"yEs\", !!null null]}}",
+    "task": "demo",
+    "status": "Success",
+    "diagnostic": "None",
+    "reference": true
+  },
+  {
+    "id": "unicode",
+    "yaml": "templates: {base: {fixture_text: \"Fixture \\u03a9\"}}\ntasks: {demo: {template: base}}",
+    "task": "demo",
+    "status": "Success",
+    "diagnostic": "None",
+    "reference": true
+  },
+  {
+    "id": "yaml-merge",
+    "yaml": "templates:\n  base: &base {fixture_data: {items: [base]}}\n  merged: {<<: *base, fixture_flag: true}\ntasks: {demo: {template: merged}}",
+    "task": "demo",
+    "status": "Success",
+    "diagnostic": "None",
+    "reference": true
+  },
+  {
+    "id": "yaml-merge-sequence",
+    "yaml": "templates:\n  one: &one {fixture_data: {keep: first}}\n  two: &two {fixture_data: {keep: second}, fixture_flag: true}\ntasks: {demo: {<<: [*one, *two]}}",
+    "task": "demo",
+    "status": "Success",
+    "diagnostic": "None",
+    "reference": true
+  },
+  {
+    "id": "aliased-control",
+    "yaml": "templates: {base: {fixture_flag: true}}\ntasks: {demo: {template: &refs [base], fixture_data: *refs}}",
+    "task": "demo",
+    "status": "Success",
+    "diagnostic": "None",
+    "reference": true
+  },
+  {
+    "id": "aliased-task-values",
+    "yaml": "templates: {base: {fixture_data: {left: {items: [inherited]}}}}\ntasks: {demo: {template: base, fixture_data: {left: &same {items: [direct]}, right: *same}}}",
+    "task": "demo",
+    "status": "Success",
+    "diagnostic": "None",
+    "reference": true
+  },
+  {
+    "id": "deepcopy-per-key",
+    "yaml": "templates:\n  base: {fixture_data: {left: &same {items: [base]}, right: *same}}\n  next: {fixture_data: {left: {items: [next]}}}\ntasks: {demo: {template: [base, next], fixture_data: {}}}",
+    "task": "demo",
+    "status": "Success",
+    "diagnostic": "None",
+    "reference": true
+  },
+  {
+    "id": "disabled-plugin",
+    "yaml": "tasks: {demo: {_unknown: {fixture: value}, fixture_flag: false}}",
+    "task": "demo",
+    "status": "Success",
+    "diagnostic": "None",
+    "reference": true
+  },
+  {
+    "id": "quoted-merge-key",
+    "yaml": "tasks: {demo: {fixture_data: {\"<<\": literal}}}",
+    "task": "demo",
+    "status": "Success",
+    "diagnostic": "None",
+    "reference": true
+  },
+  {
+    "id": "quoted-scalar-key",
+    "yaml": "tasks: {demo: {fixture_data: {\"123\": literal}}}",
+    "task": "demo",
+    "status": "Success",
+    "diagnostic": "None",
+    "reference": true
+  },
+  {
+    "id": "unknown-plugin",
+    "yaml": "tasks: {demo: {rss: https://fixture.invalid/feed}}",
+    "task": "demo",
+    "status": "Unsupported",
+    "diagnostic": "UnknownPluginSchema",
+    "reference": true
+  },
+  {
+    "id": "schema-flag",
+    "yaml": "tasks: {demo: {fixture_flag: \"true\"}}",
+    "task": "demo",
+    "status": "Invalid",
+    "diagnostic": "InvalidPluginValue",
+    "reference": true
+  },
+  {
+    "id": "template-schema-true",
+    "yaml": "tasks: {demo: {template: true}}",
+    "task": "demo",
+    "status": "Invalid",
+    "diagnostic": "InvalidTemplateReference",
+    "reference": true
+  },
+  {
+    "id": "template-schema-null",
+    "yaml": "tasks: {demo: {template: null}}",
+    "task": "demo",
+    "status": "Invalid",
+    "diagnostic": "InvalidTemplateReference",
+    "reference": true
+  },
+  {
+    "id": "template-schema-number",
+    "yaml": "tasks: {demo: {template: 7}}",
+    "task": "demo",
+    "status": "Invalid",
+    "diagnostic": "InvalidTemplateReference",
+    "reference": true
+  },
+  {
+    "id": "template-schema-mixed",
+    "yaml": "tasks: {demo: {template: [base, 7]}}",
+    "task": "demo",
+    "status": "Invalid",
+    "diagnostic": "InvalidTemplateReference",
+    "reference": true
+  },
+  {
+    "id": "unknown-unreached",
+    "yaml": "templates: {unused: {unknown: true}}\ntasks: {demo: {}}",
+    "task": "demo",
+    "status": "Unsupported",
+    "diagnostic": "UnknownPluginSchema",
+    "reference": true
+  },
+  {
+    "id": "unsupported-timestamp",
+    "yaml": "tasks: {demo: {fixture_data: 2026-10-24}}",
+    "task": "demo",
+    "status": "Unsupported",
+    "diagnostic": "UnsupportedScalar",
+    "reference": false
+  },
+  {
+    "id": "unsupported-binary",
+    "yaml": "tasks: {demo: {fixture_data: !!binary c2FtcGxl}}",
+    "task": "demo",
+    "status": "Unsupported",
+    "diagnostic": "UnsupportedScalar",
+    "reference": false
+  },
+  {
+    "id": "unsupported-infinity",
+    "yaml": "tasks: {demo: {fixture_data: .inf}}",
+    "task": "demo",
+    "status": "Unsupported",
+    "diagnostic": "UnsupportedScalar",
+    "reference": false
+  },
+  {
+    "id": "unsupported-nan",
+    "yaml": "tasks: {demo: {fixture_data: .nan}}",
+    "task": "demo",
+    "status": "Unsupported",
+    "diagnostic": "UnsupportedScalar",
+    "reference": false
+  },
+  {
+    "id": "unsupported-big-integer",
+    "yaml": "tasks: {demo: {fixture_data: 999999999999999999999999}}",
+    "task": "demo",
+    "status": "Unsupported",
+    "diagnostic": "UnsupportedScalar",
+    "reference": false
+  },
+  {
+    "id": "unsupported-sexagesimal-float",
+    "yaml": "tasks: {demo: {fixture_data: 1:02.5}}",
+    "task": "demo",
+    "status": "Unsupported",
+    "diagnostic": "UnsupportedScalar",
+    "reference": false
+  },
+  {
+    "id": "custom-tag",
+    "yaml": "tasks: {demo: {fixture_data: !custom FIXTURE_SECRET}}",
+    "task": "demo",
+    "status": "Unsupported",
+    "diagnostic": "UnsupportedScalar",
+    "reference": false
+  },
+  {
+    "id": "unknown-root",
+    "yaml": "daemon: {}\ntasks: {demo: {}}",
+    "task": "demo",
+    "status": "Unsupported",
+    "diagnostic": "UnsupportedRoot",
+    "reference": false
+  },
+  {
+    "id": "invalid-syntax",
+    "yaml": "tasks: [FIXTURE_SECRET",
+    "task": "demo",
+    "status": "Invalid",
+    "diagnostic": "InvalidYaml",
+    "reference": false
+  },
+  {
+    "id": "invalid-duplicate",
+    "yaml": "tasks: {demo: {fixture_flag: true, fixture_flag: false}}",
+    "task": "demo",
+    "status": "Invalid",
+    "diagnostic": "InvalidYaml",
+    "reference": false
+  },
+  {
+    "id": "invalid-alias-cycle",
+    "yaml": "tasks: &loop {demo: *loop}",
+    "task": "demo",
+    "status": "Invalid",
+    "diagnostic": "InvalidYaml",
+    "reference": false
+  },
+  {
+    "id": "invalid-undefined-alias",
+    "yaml": "tasks: {demo: {fixture_data: *missing}}",
+    "task": "demo",
+    "status": "Invalid",
+    "diagnostic": "InvalidYaml",
+    "reference": false
+  },
+  {
+    "id": "invalid-documents",
+    "yaml": "tasks: {}\n---\ntasks: {}",
+    "task": "demo",
+    "status": "Invalid",
+    "diagnostic": "InvalidYaml",
+    "reference": false
+  },
+  {
+    "id": "invalid-complex-key",
+    "yaml": "tasks: {demo: {fixture_data: {? [one, two]: data}}}",
+    "task": "demo",
+    "status": "Invalid",
+    "diagnostic": "InvalidYaml",
+    "reference": false
+  },
+  {
+    "id": "invalid-root",
+    "yaml": "[fixture]",
+    "task": "demo",
+    "status": "Invalid",
+    "diagnostic": "InvalidRoot",
+    "reference": false
+  },
+  {
+    "id": "unknown-task",
+    "yaml": "tasks: {other: {}}",
+    "task": "demo",
+    "status": "Invalid",
+    "diagnostic": "UnknownTask",
+    "reference": false
+  },
+  {
+    "id": "null-task",
+    "yaml": "tasks: {demo: null}",
+    "task": "demo",
+    "status": "Invalid",
+    "diagnostic": "InvalidRoot",
+    "reference": false
+  }
+]

@@ -1,0 +1,5 @@
+[assembly: System.Runtime.CompilerServices.InternalsVisibleTo("FlexGet.CompatibilityTests")]
+[assembly: System.Runtime.CompilerServices.InternalsVisibleTo("FlexGet.DecisionPreviewProbe")]
+[assembly: System.Runtime.CompilerServices.InternalsVisibleTo("FlexGet.DecisionPreview")]
+[assembly: System.Runtime.CompilerServices.InternalsVisibleTo("FlexGet.Api")]
+[assembly: System.Runtime.CompilerServices.InternalsVisibleTo("FlexGet.Api.IntegrationTests")]

@@ -1,0 +1,15 @@
+{
+  "profile": "synthetic-preview-state-v1",
+  "complete": true,
+  "seen": [
+    {
+      "id": "s1",
+      "ownerId": "o1",
+      "taskId": "T2",
+      "local": false,
+      "field": "different_field",
+      "value": "Fixture.Movie.720p",
+      "added": "2026-10-24T12:00:00Z"
+    }
+  ]
+}

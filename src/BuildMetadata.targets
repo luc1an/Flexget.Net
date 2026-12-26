@@ -1,0 +1,42 @@
+<Project>
+  <PropertyGroup>
+    <GitErrorSink Condition="'$(OS)' == 'Windows_NT'">nul</GitErrorSink>
+    <GitErrorSink Condition="'$(GitErrorSink)' == ''">/dev/null</GitErrorSink>
+  </PropertyGroup>
+  <Target Name="StampBuildMetadata" BeforeTargets="GetAssemblyVersion;GetAssemblyAttributes">
+    <Exec Command="git describe --tags --exact-match --match &quot;v[0-9]*&quot; --match &quot;[0-9]*&quot; 2&gt;$(GitErrorSink)" WorkingDirectory="$(MSBuildThisFileDirectory).." Condition="'$(FLEXGET_APP_VERSION)' == ''" ConsoleToMSBuild="true" IgnoreExitCode="true" StandardOutputImportance="Low" StandardErrorImportance="Low" IgnoreStandardErrorWarningFormat="true">
+      <Output TaskParameter="ConsoleOutput" ItemName="VersionTagOutput" />
+    </Exec>
+    <Exec Command="git rev-parse HEAD 2&gt;$(GitErrorSink)" WorkingDirectory="$(MSBuildThisFileDirectory).." Condition="'$(FLEXGET_BUILD_COMMIT)' == ''" ConsoleToMSBuild="true" IgnoreExitCode="true" StandardOutputImportance="Low" StandardErrorImportance="Low" IgnoreStandardErrorWarningFormat="true">
+      <Output TaskParameter="ConsoleOutput" ItemName="CommitOutput" />
+    </Exec>
+    <Exec Command="git rev-parse --abbrev-ref HEAD 2&gt;$(GitErrorSink)" WorkingDirectory="$(MSBuildThisFileDirectory).." Condition="'$(FLEXGET_BUILD_BRANCH)' == ''" ConsoleToMSBuild="true" IgnoreExitCode="true" StandardOutputImportance="Low" StandardErrorImportance="Low" IgnoreStandardErrorWarningFormat="true">
+      <Output TaskParameter="ConsoleOutput" ItemName="BranchOutput" />
+    </Exec>
+    <PropertyGroup>
+      <StampedVersion>$(FLEXGET_APP_VERSION)</StampedVersion>
+      <StampedVersion Condition="'$(StampedVersion)' == ''">@(VersionTagOutput)</StampedVersion>
+      <StampedVersion>$([System.Text.RegularExpressions.Regex]::Replace('$(StampedVersion)', '^v', ''))</StampedVersion>
+      <StampedVersion Condition="!$([System.Text.RegularExpressions.Regex]::IsMatch('$(StampedVersion)', '^\d+\.\d+\.\d+(-[0-9A-Za-z.-]+)?(\+[0-9A-Za-z.-]+)?$'))">$(ApplicationVersionFallback)</StampedVersion>
+      <Version>$(StampedVersion)</Version>
+      <AssemblyVersion>$([System.Text.RegularExpressions.Regex]::Match('$(StampedVersion)', '^\d+\.\d+\.\d+').Value).0</AssemblyVersion>
+      <FileVersion>$(AssemblyVersion)</FileVersion>
+      <InformationalVersion>$(StampedVersion)</InformationalVersion>
+      <StampedCommit>$(FLEXGET_BUILD_COMMIT)</StampedCommit>
+      <StampedCommit Condition="'$(StampedCommit)' == ''">@(CommitOutput)</StampedCommit>
+      <StampedCommit Condition="!$([System.Text.RegularExpressions.Regex]::IsMatch('$(StampedCommit)', '^[0-9a-f]{40}([0-9a-f]{24})?$'))">unknown</StampedCommit>
+      <StampedBranch>$(FLEXGET_BUILD_BRANCH)</StampedBranch>
+      <StampedBranch Condition="'$(StampedBranch)' == ''">@(BranchOutput)</StampedBranch>
+      <StampedBranch Condition="!$([System.Text.RegularExpressions.Regex]::IsMatch('$(StampedBranch)', '^[A-Za-z0-9._/-]{1,128}$'))">unknown</StampedBranch>
+      <StampedDate>$(FLEXGET_BUILD_DATE)</StampedDate>
+      <StampedDate Condition="'$(StampedDate)' == ''">$([System.DateTime]::UtcNow.ToString('yyyy-MM-ddTHH:mm:ssZ'))</StampedDate>
+    </PropertyGroup>
+    <ItemGroup>
+      <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute"><_Parameter1>ApplicationVersion</_Parameter1><_Parameter2>$(StampedVersion)</_Parameter2></AssemblyAttribute>
+      <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute"><_Parameter1>BuildCommit</_Parameter1><_Parameter2>$(StampedCommit)</_Parameter2></AssemblyAttribute>
+      <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute"><_Parameter1>BuildBranch</_Parameter1><_Parameter2>$(StampedBranch)</_Parameter2></AssemblyAttribute>
+      <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute"><_Parameter1>BuildDate</_Parameter1><_Parameter2>$(StampedDate)</_Parameter2></AssemblyAttribute>
+      <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute"><_Parameter1>UpstreamReferenceVersion</_Parameter1><_Parameter2>$(UpstreamReferenceVersion)</_Parameter2></AssemblyAttribute>
+    </ItemGroup>
+  </Target>
+</Project>

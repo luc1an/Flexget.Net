@@ -1,0 +1,383 @@
+{
+  "schemaVersion": 1,
+  "referenceVersion": "3.22.6",
+  "complete": false,
+  "sources": [
+    {
+      "id": "reduced-copy",
+      "kind": "sanitized-discovery",
+      "visibleTasks": 2,
+      "hiddenTasks": 0,
+      "templateDefinitions": 0
+    },
+    {
+      "id": "example",
+      "kind": "illustrative-only"
+    },
+    {
+      "id": "discovery-corpus",
+      "kind": "synthetic-only"
+    },
+    {
+      "id": "sanitized-structural-export",
+      "kind": "sanitized-discovery",
+      "visibleTasks": 2,
+      "hiddenTasks": 0,
+      "templateDefinitions": 4,
+      "scope": "supplied-export-only; deployed runtime unverified"
+    }
+  ],
+  "observedPlugins": [
+    "content_filter",
+    "email",
+    "exists_series",
+    "notify",
+    "quality",
+    "retry_failed",
+    "rss",
+    "seen",
+    "seen_movies",
+    "series",
+    "template",
+    "transmission"
+  ],
+  "unknowns": [
+    "runtime-registry-custom-directories-and-conditional-loads",
+    "redacted-setting-semantics-and-schema-validation",
+    "root-section-and-external-config-completeness",
+    "invocation-environment-includes-and-schedules",
+    "history-cache-ownership-and-persistence",
+    "runtime-dynamic-phases-hooks-and-conditional-metadata-providers"
+  ],
+  "selectedAdapters": [],
+  "dependencyEdges": [
+    [
+      "notify",
+      "notification_framework"
+    ],
+    [
+      "notify",
+      "email"
+    ],
+    [
+      "transmission",
+      "download"
+    ],
+    [
+      "series",
+      "parsing"
+    ],
+    [
+      "exists_series",
+      "parsing"
+    ],
+    [
+      "seen_movies",
+      "seen"
+    ]
+  ],
+  "flags": {
+    "execution": false,
+    "scheduling": false,
+    "networkInputs": false,
+    "externalIntegrations": false,
+    "downloads": false,
+    "applicationStateWrites": false,
+    "legacyWrites": false
+  },
+  "declaredTaskPlugins": [
+    "content_filter",
+    "rss",
+    "seen",
+    "template"
+  ],
+  "inheritedTemplatePlugins": [
+    "exists_series",
+    "notify",
+    "quality",
+    "retry_failed",
+    "seen_movies",
+    "series",
+    "transmission"
+  ],
+  "nestedNotifierPlugins": [
+    "email"
+  ],
+  "builtinCandidates": [
+    "--try-regexp",
+    "backlog",
+    "change_warn",
+    "details",
+    "dump",
+    "dump_config",
+    "entry_operations",
+    "history",
+    "include",
+    "magnet_btih",
+    "metainfo_content_size",
+    "metainfo_media_id",
+    "metainfo_quality",
+    "metainfo_task",
+    "nzb_size",
+    "proxy",
+    "remember_rejected",
+    "retry_failed",
+    "scan_imdb",
+    "seen",
+    "seen_info_hash",
+    "series_db",
+    "status",
+    "template",
+    "torrent",
+    "torrent_files",
+    "torrent_size",
+    "urlfix",
+    "urlrewriting",
+    "verbose"
+  ],
+  "configurationGraph": {
+    "tasks": [
+      {
+        "id": "T1",
+        "hidden": false,
+        "declaredPlugins": [
+          "rss",
+          "seen",
+          "template"
+        ],
+        "appliedTemplatesInOrder": [
+          "P1",
+          "P4"
+        ],
+        "effectiveDeclaredPlugins": [
+          "notify",
+          "quality",
+          "retry_failed",
+          "rss",
+          "seen",
+          "seen_movies",
+          "template",
+          "transmission"
+        ]
+      },
+      {
+        "id": "T2",
+        "hidden": false,
+        "declaredPlugins": [
+          "content_filter",
+          "rss",
+          "template"
+        ],
+        "appliedTemplatesInOrder": [
+          "P2",
+          "P3"
+        ],
+        "effectiveDeclaredPlugins": [
+          "content_filter",
+          "exists_series",
+          "notify",
+          "quality",
+          "retry_failed",
+          "rss",
+          "series",
+          "template",
+          "transmission"
+        ]
+      }
+    ],
+    "templates": [
+      {
+        "id": "P1",
+        "declaredPlugins": [
+          "notify"
+        ]
+      },
+      {
+        "id": "P2",
+        "declaredPlugins": [
+          "notify"
+        ]
+      },
+      {
+        "id": "P3",
+        "declaredPlugins": [
+          "exists_series",
+          "quality",
+          "retry_failed",
+          "series",
+          "transmission"
+        ]
+      },
+      {
+        "id": "P4",
+        "declaredPlugins": [
+          "quality",
+          "retry_failed",
+          "seen_movies",
+          "transmission"
+        ]
+      }
+    ],
+    "edges": [
+      [
+        "T1",
+        "P1"
+      ],
+      [
+        "T1",
+        "P4"
+      ],
+      [
+        "T2",
+        "P2"
+      ],
+      [
+        "T2",
+        "P3"
+      ]
+    ],
+    "mergeValuesValidated": false
+  },
+  "sourceServices": [
+    "download",
+    "notification_framework",
+    "parsing"
+  ],
+  "conditionalSourceServices": [
+    "backlog",
+    "set"
+  ],
+  "dependencyNodes": [
+    "--try-regexp",
+    "backlog",
+    "change_warn",
+    "content_filter",
+    "details",
+    "download",
+    "dump",
+    "dump_config",
+    "email",
+    "entry_operations",
+    "exists_series",
+    "history",
+    "include",
+    "magnet_btih",
+    "metainfo_content_size",
+    "metainfo_media_id",
+    "metainfo_quality",
+    "metainfo_task",
+    "notification_framework",
+    "notify",
+    "nzb_size",
+    "parsing",
+    "proxy",
+    "quality",
+    "remember_rejected",
+    "retry_failed",
+    "rss",
+    "scan_imdb",
+    "seen",
+    "seen_info_hash",
+    "seen_movies",
+    "series",
+    "series_db",
+    "set",
+    "status",
+    "template",
+    "torrent",
+    "torrent_files",
+    "torrent_size",
+    "transmission",
+    "urlfix",
+    "urlrewriting",
+    "verbose"
+  ],
+  "conditionalDependencies": [
+    {
+      "consumer": "series",
+      "prerequisite": "set",
+      "condition": "series settings request set transformation"
+    },
+    {
+      "consumer": "series",
+      "prerequisite": "backlog",
+      "condition": "series timeframe/backlog path selected"
+    },
+    {
+      "consumer": "content_filter",
+      "prerequisite": "torrent_files",
+      "condition": "torrent metadata supplies content_files; other producers possible"
+    },
+    {
+      "consumer": "quality",
+      "prerequisite": "metainfo_quality",
+      "condition": "quality field supplied by builtin lazy metadata rather than prepopulated fixture"
+    }
+  ],
+  "sourceCatalog": "phase-5b-source-catalog.json",
+  "staticInstallationEvidence": {
+    "installedVersion": "3.22.6",
+    "matchingReferenceFiles": 47,
+    "pluginEntryPointCount": 0,
+    "pluginPathOverridePresent": false,
+    "runtimeRegistryVerified": false
+  },
+  "offlineMilestones": {
+    "pipeline": {
+      "profile": "offline-pipeline-v1",
+      "productionRegistered": false,
+      "runtimePluginsEnabled": false,
+      "fullTaskExecutionVerified": false,
+      "seriesHistoryFilteringSupported": false,
+      "rerunsEnabled": false,
+      "referenceVersion": "3.22.6",
+      "contract": "phase-5b-milestone-5.md"
+    },
+    "seriesParsing": {
+      "profile": "internal-ascii-v1",
+      "productionRegistered": false,
+      "runtimeMetadataPluginsEnabled": false,
+      "runtimeParserVerified": false,
+      "inferredReferenceDefault": "internal",
+      "referenceVersion": "3.22.6",
+      "contract": "phase-5b-milestone-4.md"
+    },
+    "quality": {
+      "profile": "quality-bmp-v1",
+      "productionRegistered": false,
+      "runtimeMetadataPluginsEnabled": false,
+      "referenceVersion": "3.22.6",
+      "contract": "phase-5b-milestone-3.md"
+    },
+    "templateCompiler": {
+      "schema": "synthetic-v1",
+      "productionRegistered": false,
+      "runtimePluginSchemasSupported": false
+    },
+    "rss": {
+      "profile": "rss-atom-subset-v1",
+      "productionRegistered": false,
+      "transportEnabled": false,
+      "runtimeMetadataPluginsEnabled": false,
+      "referenceVersion": "3.22.6",
+      "referenceParser": "feedparser 6.0.14"
+    },
+    "statefulCompatibility": {
+      "profile": "synthetic-state-v1",
+      "productionRegistered": false,
+      "referenceVersion": "3.22.6",
+      "supportedDecisionProfiles": [
+        "seen",
+        "seen_movies",
+        "retry_failed",
+        "exists_series-supplied-files",
+        "series-resolved-date-history"
+      ],
+      "persistenceEnabled": false,
+      "mutationDisposition": "Proposed",
+      "runtimeRegistryVerified": false,
+      "databaseSemanticsVerified": false,
+      "contract": "phase-5b-milestone-6.md"
+    }
+  }
+}

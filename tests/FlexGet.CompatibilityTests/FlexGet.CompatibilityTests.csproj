@@ -1,0 +1,49 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <Content Include="../Fixtures/episode-acceptance-cases.json" Link="Fixtures/episode-acceptance-cases.json" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="../Fixtures/episode-tracking-cases.json" Link="Fixtures/episode-tracking-cases.json" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="../Fixtures/episode-history-cases.json" Link="Fixtures/episode-history-cases.json" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="../Fixtures/stateful-cases.json" Link="Fixtures/stateful-cases.json" CopyToOutputDirectory="PreserveNewest" />
+    <ProjectReference Include="../../tools/FlexGet.StatefulProbe/FlexGet.StatefulProbe.csproj" />
+    <Content Include="../Fixtures/pipeline-cases.json" Link="Fixtures/pipeline-cases.json" CopyToOutputDirectory="PreserveNewest" />
+    <ProjectReference Include="../../src/FlexGet.OfflinePipeline/FlexGet.OfflinePipeline.csproj" />
+    <ProjectReference Include="../../tools/FlexGet.PipelineProbe/FlexGet.PipelineProbe.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="../Fixtures/series-parsing-cases.json" Link="Fixtures/series-parsing-cases.json" CopyToOutputDirectory="PreserveNewest" />
+    <ProjectReference Include="../../src/FlexGet.SeriesParsing/FlexGet.SeriesParsing.csproj" />
+    <ProjectReference Include="../../tools/FlexGet.SeriesParsingProbe/FlexGet.SeriesParsingProbe.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="../Fixtures/quality-cases.json" Link="Fixtures/quality-cases.json" CopyToOutputDirectory="PreserveNewest" />
+    <ProjectReference Include="../../src/FlexGet.Quality/FlexGet.Quality.csproj" />
+    <ProjectReference Include="../../tools/FlexGet.QualityProbe/FlexGet.QualityProbe.csproj" />
+  </ItemGroup>
+  <ItemGroup><Content Include="../Fixtures/simulation-plans.json" Link="Fixtures/simulation-plans.json" CopyToOutputDirectory="PreserveNewest" /></ItemGroup>
+  <ItemGroup><Content Include="../Fixtures/template-cases.json" Link="Fixtures/template-cases.json" CopyToOutputDirectory="PreserveNewest" /></ItemGroup>
+  <ItemGroup><Content Include="../Fixtures/rss-cases.json" Link="Fixtures/rss-cases.json" CopyToOutputDirectory="PreserveNewest" /></ItemGroup>
+  <PropertyGroup><IsTestProject>true</IsTestProject><IsPackable>false</IsPackable></PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/FlexGet.Rss/FlexGet.Rss.csproj" />
+    <ProjectReference Include="../../src/FlexGet.TemplateCompiler/FlexGet.TemplateCompiler.csproj" />
+    <ProjectReference Include="../../src/FlexGet.Simulation/FlexGet.Simulation.csproj" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.4" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/FlexGet.Scheduling/FlexGet.Scheduling.csproj" />
+    <ProjectReference Include="../../src/FlexGet.Configuration/FlexGet.Configuration.csproj" />
+    <ProjectReference Include="../../src/FlexGet.Persistence/FlexGet.Persistence.csproj" />
+    <ProjectReference Include="..\..\src\FlexGet.Api\FlexGet.Api.csproj" />
+  </ItemGroup>
+  <ItemGroup><Content Include="../Fixtures/real-template-cases.json" Link="Fixtures/real-template-cases.json" CopyToOutputDirectory="PreserveNewest" /></ItemGroup>
+  <ItemGroup><ProjectReference Include="../../src/FlexGet.ConfigurationPreview/FlexGet.ConfigurationPreview.csproj" /><ProjectReference Include="../../tools/FlexGet.ConfigPreview/FlexGet.ConfigPreview.csproj" /></ItemGroup>
+  <ItemGroup><ProjectReference Include="../../src/FlexGet.DecisionPreview/FlexGet.CapturedDecisionPreview.csproj" /><ProjectReference Include="../../tools/FlexGet.DecisionPreview/FlexGet.DecisionPreview.csproj" /></ItemGroup>
+  <ItemGroup><Content Include="../Fixtures/decision-preview-cases.json" Link="Fixtures/decision-preview-cases.json" CopyToOutputDirectory="PreserveNewest" /></ItemGroup>
+  <ItemGroup>
+    <Content Include="../Fixtures/offline-scenarios/**/*" Link="Fixtures/offline-scenarios/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="../Fixtures/phase-5a-inventory.json" Link="Fixtures/phase-5a-inventory.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+<ItemGroup><Content Include="../Fixtures/multi-series-cases.json" Link="Fixtures/multi-series-cases.json" CopyToOutputDirectory="PreserveNewest" /></ItemGroup>
+</Project>

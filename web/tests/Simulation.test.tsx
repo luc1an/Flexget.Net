@@ -1,0 +1,85 @@
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { MemoryRouter } from 'react-router-dom';
+import { afterEach, beforeEach, expect, it, vi } from 'vitest';
+import Tasks from '../src/Tasks';
+import { SimulationDialog, SimulationHistory } from '../src/Simulation';
+import { simulationApi } from '../src/simulationApi';
+import { api } from '../src/api';
+import { simulation } from './simulation-fixture';
+vi.mock('../src/simulationApi', () => ({ simulationApi: { list: vi.fn(), detail: vi.fn(), run: vi.fn() } }));
+vi.mock('../src/api', () => ({ api: { tasks: vi.fn(), taskDetail: vi.fn() } }));
+vi.mock('../src/managementApi', () => ({ managementApi: { readiness: vi.fn(), status: vi.fn(), schedule: vi.fn() } }));
+beforeEach(() => { vi.resetAllMocks(); vi.mocked(api.tasks).mockResolvedValue(['fixture_task']); vi.mocked(simulationApi.run).mockResolvedValue(simulation); vi.mocked(simulationApi.list).mockResolvedValue([simulation]); vi.mocked(simulationApi.detail).mockResolvedValue(simulation); });
+afterEach(cleanup);
+it('defaults to an explicit configured-feed fetch with actual titles and no title checkbox', async () => {
+  render(<SimulationDialog task="fixture_task" onClose={vi.fn()} />);
+  expect(simulationApi.run).not.toHaveBeenCalled();
+  expect(screen.queryByLabelText('Captured RSS XML')).toBeNull();
+  expect(screen.queryByRole('checkbox')).toBeNull();
+  await userEvent.click(screen.getByRole('button', { name: 'Fetch configured RSS and simulate' }));
+  expect(simulationApi.run).toHaveBeenCalledWith('fixture_task', '', undefined, expect.any(AbortSignal), true, true, 'python-compatible');
+  expect(await screen.findByText('1 accepted · 0 rejected · 1 undecided')).toBeTruthy();
+});
+const captured = async () => {
+  await userEvent.click(screen.getByRole('combobox', { name: 'RSS source' }));
+  await userEvent.click(screen.getByRole('option', { name: 'Captured RSS XML' }));
+};
+it('opens from Tasks, submits pasted XML, and displays decisions and traces', async () => {
+  vi.mocked(simulationApi.run).mockResolvedValueOnce({ ...simulation, entries: simulation.entries.map(e => ({ ...e, subscription: 'matched', eligibility: 'eligible', ranking: 'best-eligible', history: 'no-downloaded-match' })) });
+  render(<MemoryRouter><Tasks /></MemoryRouter>);
+  await userEvent.click(await screen.findByRole('button', { name: 'Simulate fixture_task' }));
+  await captured();
+  fireEvent.change(screen.getByRole('textbox', { name: 'Captured RSS XML' }), { target: { value: '<rss/>' } });
+  fireEvent.change(screen.getByLabelText('Simulation time (UTC, optional)'), { target: { value: simulation.simulationTime } });
+  await userEvent.click(screen.getByRole('button', { name: 'Run simulation' }));
+  expect(await screen.findByText('1 accepted · 0 rejected · 1 undecided')).toBeTruthy();
+  expect(simulationApi.run).toHaveBeenCalledWith('fixture_task', '<rss/>', simulation.simulationTime, expect.any(AbortSignal), true, false, 'python-compatible');
+  await userEvent.click(screen.getByRole('button', { name: 'Details for Entry 1' }));
+  expect(await screen.findByText('rss:captured-bytes-only')).toBeTruthy();
+  expect(screen.getByText(/Titles, URLs.*withheld/)).toBeTruthy();
+  expect(screen.getAllByText('Subscription: matched · Eligibility: eligible').length).toBeGreaterThan(0);
+  expect(screen.getAllByText('Ranking: best-eligible · SQLite history: no-downloaded-match').length).toBeGreaterThan(0);
+});
+it('loads a file, reports errors, validates time and supports retry', async () => {
+  vi.mocked(simulationApi.run).mockRejectedValueOnce(new Error('Simulation unavailable (422).'));
+  render(<SimulationDialog task="task" onClose={vi.fn()} />);
+  await captured();
+  const file = new File(['<rss/>'], 'capture.xml', { type: 'text/xml' }); Object.defineProperty(file, 'text', { value: async () => '<rss/>' });
+  fireEvent.change(screen.getByLabelText('Captured RSS file'), { target: { files: [file] } });
+  expect(await screen.findByDisplayValue('<rss/>')).toBeTruthy();
+  fireEvent.change(screen.getByLabelText('Simulation time (UTC, optional)'), { target: { value: 'invalid' } });
+  await userEvent.click(screen.getByRole('button', { name: 'Run simulation' }));
+  expect(await screen.findByText(/Use a UTC timestamp/)).toBeTruthy(); expect(simulationApi.run).not.toHaveBeenCalled();
+  fireEvent.change(screen.getByLabelText('Simulation time (UTC, optional)'), { target: { value: '' } });
+  await userEvent.click(screen.getByRole('button', { name: 'Run simulation' }));
+  expect(await screen.findByText('Simulation unavailable (422).')).toBeTruthy();
+  await userEvent.click(screen.getByRole('button', { name: 'Run simulation' }));
+  expect(await screen.findByText('1 accepted · 0 rejected · 1 undecided')).toBeTruthy();
+});
+it('shows progress and cancels without displaying a late result', async () => {
+  let resolve!: (v: typeof simulation) => void;
+  vi.mocked(simulationApi.run).mockImplementationOnce(() => new Promise(done => { resolve = done; }));
+  render(<SimulationDialog task="task" onClose={vi.fn()} />);
+  await captured();
+  fireEvent.change(screen.getByRole('textbox', { name: 'Captured RSS XML' }), { target: { value: '<rss/>' } });
+  await userEvent.click(screen.getByRole('button', { name: 'Run simulation' }));
+  expect(screen.getByRole('progressbar', { name: 'Running offline simulation' })).toBeTruthy();
+  await userEvent.click(screen.getByRole('button', { name: 'Cancel simulation' }));
+  expect(vi.mocked(simulationApi.run).mock.calls[0][3]?.aborted).toBe(true);
+  await act(async () => resolve(simulation)); expect(screen.queryByText('1 accepted · 0 rejected · 1 undecided')).toBeNull();
+});
+it('opens bounded simulation history separately from actual executions', async () => {
+  render(<MemoryRouter><SimulationHistory /></MemoryRouter>);
+  await userEvent.click(await screen.findByRole('button', { name: /T1.*partial.*1 accepted/ }));
+  expect(await screen.findByText('1 accepted · 0 rejected · 1 undecided')).toBeTruthy();
+  expect(simulationApi.detail).toHaveBeenCalledWith(simulation.simulationId, expect.any(AbortSignal));
+  expect(screen.getByText(/Separate from actual executions/)).toBeTruthy();
+});
+it('shows empty history and refresh errors truthfully', async () => {
+  vi.mocked(simulationApi.list).mockResolvedValueOnce([]).mockRejectedValueOnce(new Error('Unavailable'));
+  render(<MemoryRouter><SimulationHistory latest /></MemoryRouter>);
+  expect(await screen.findByText('No RSS simulations recorded. Start from Tasks.')).toBeTruthy();
+  await userEvent.click(screen.getByRole('button', { name: 'Refresh simulations' }));
+  expect(await screen.findByText(/Simulation history unavailable/)).toBeTruthy();
+});

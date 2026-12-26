@@ -1,0 +1,30 @@
+2026-03-01 09:00:00 INFO     manager                       Test mode, creating a copy from database ...
+2026-03-01 09:00:00 VERBOSE  manager                       Daemon starting
+2026-03-01 09:00:01 INFO     schema                        Upgrading series plugin schema from version 11 to 12
+2026-03-01 09:00:02 INFO     web_server_daemon             Registering WebUI v2
+2026-03-01 09:00:02 INFO     web_server                    Web server started at http://127.0.0.1:5050/
+2026-03-01 09:00:03 INFO     scheduler                     No schedules defined in config. Defaulting to run all tasks on a 1 hour interval.
+2026-03-01 09:00:03 INFO     scheduler                     Starting scheduler
+2026-03-01 09:00:04 ERROR    scheduler                     Error restoring APScheduler job store
+Traceback (most recent call last):
+  File "/usr/lib/python3/site-packages/apscheduler/jobstores/sqlalchemy.py", line 141, in _reconstitute_job
+    job.__setstate__(job_state)
+ModuleNotFoundError: No module named 'synthetic_missing_module'
+2026-03-01 09:00:05 INFO     manager                       Config reload requested, reloading configuration
+2026-03-01 09:00:06 VERBOSE  db_analyze                    Running ANALYZE on database to improve performance.
+2026-03-01 09:00:07 VERBOSE  db_vacuum                     Running VACUUM on database to improve performance and decrease db size.
+2026-03-01 10:00:00 INFO     series.db     example_series  Series `Example Show` identified_by set to `ep` due to history.
+2026-03-01 10:00:00 WARNING  parser_internal example_series  Series `Example Show` matched entry `Example.Show.720p.WEB` but lacks episode numbering
+2026-03-01 10:00:01 INFO     seen_movies   example_movies  Rejecting Example.Movie.2020.1080p because of missing movie (imdb_id or tmdb_id)
+2026-03-01 10:00:02 INFO     download      example_series  Downloading: Example.Show.S01E02.1080p.WEB.H264-GRP
+2026-03-01 10:00:03 INFO     transmission  example_series  "Example.Show.S01E02.1080p.WEB.H264-GRP" torrent added to transmission
+2026-03-01 10:00:04 INFO     download      example_series  Downloading: Example.Show.S01E03.1080p.WEB.H264-GRP
+2026-03-01 10:00:05 INFO     transmission  example_series  "Example.Show.S01E03.1080p.WEB.H264-GRP" torrent added to transmission
+2026-03-01 10:00:06 INFO     download      example_series  Downloading: Example.Other.S02E05.720p.HDTV
+[Internal annotation: freeleech]
+2026-03-01 10:00:07 INFO     transmission  example_series  "Example.Other.S02E05.720p.HDTV
+[Internal annotation: freeleech]" torrent added to transmission
+2026-03-01 11:00:00 ERROR    rss           example_series  Received 521 status for URL https://tracker.invalid/rss.php?feed=dl&passkey=SYNTHETICPASSKEY0123456789abcdef&cat=7
+2026-03-01 11:00:00 ERROR    task          example_series  Aborting task (plugin: rss)
+2026-03-01 11:00:01 INFO     custom_plugin example_series  Something this comparison does not recognize
+2026-03-01 12:00:00 INFO     seen_movies   example_movies  Rejecting Example.Movie.2020.1080p because of missing movie (imdb_id or tmdb_id)

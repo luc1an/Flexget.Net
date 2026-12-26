@@ -1,0 +1,98 @@
+﻿{
+  "flexget": "3.22.6",
+  "apscheduler": "3.11.3",
+  "sourceSha256": "e962c4faae8ce84a3955ee7ffd6847566028c77fe67a91aa11ee5ea791eea8d5",
+  "unchangedJobPreserved": true,
+  "changedJobReplaced": true,
+  "disabledStopsScheduler": true,
+  "vectors": [
+    {
+      "kind": "interval",
+      "python": {
+        "minutes": 30
+      },
+      "seconds": 1800,
+      "anchor": "2026-01-01T00:00:00+00:00",
+      "reference": "2026-01-04T00:00:01+00:00",
+      "expected": [
+        "2026-01-04T00:30:00+00:00",
+        "2026-01-04T01:00:00+00:00",
+        "2026-01-04T01:30:00+00:00"
+      ]
+    },
+    {
+      "kind": "interval",
+      "python": {
+        "hours": 1,
+        "minutes": 30
+      },
+      "seconds": 5400,
+      "anchor": "2026-01-01T00:00:00+00:00",
+      "reference": "2026-01-04T00:00:01+00:00",
+      "expected": [
+        "2026-01-04T01:30:00+00:00",
+        "2026-01-04T03:00:00+00:00",
+        "2026-01-04T04:30:00+00:00"
+      ]
+    },
+    {
+      "kind": "interval",
+      "python": {
+        "days": 1
+      },
+      "seconds": 86400,
+      "anchor": "2026-01-01T00:00:00+00:00",
+      "reference": "2026-01-04T00:00:01+00:00",
+      "expected": [
+        "2026-01-05T00:00:00+00:00",
+        "2026-01-06T00:00:00+00:00",
+        "2026-01-07T00:00:00+00:00"
+      ]
+    },
+    {
+      "kind": "cron",
+      "python": {
+        "minute": "0,30"
+      },
+      "expression": "0,30 * * * *",
+      "timezone": "UTC",
+      "reference": "2026-01-01T00:00:01+00:00",
+      "expected": [
+        "2026-01-01T00:30:00+00:00",
+        "2026-01-01T01:00:00+00:00",
+        "2026-01-01T01:30:00+00:00"
+      ]
+    },
+    {
+      "kind": "cron",
+      "python": {
+        "minute": "15",
+        "hour": "9-17/4"
+      },
+      "expression": "15 9-17/4 * * *",
+      "timezone": "UTC",
+      "reference": "2026-01-01T00:00:01+00:00",
+      "expected": [
+        "2026-01-01T09:15:00+00:00",
+        "2026-01-01T13:15:00+00:00",
+        "2026-01-01T17:15:00+00:00"
+      ]
+    },
+    {
+      "kind": "cron",
+      "python": {
+        "minute": 0,
+        "hour": 0,
+        "day_of_week": "mon"
+      },
+      "expression": "0 0 * * 1",
+      "timezone": "UTC",
+      "reference": "2026-01-01T00:00:01+00:00",
+      "expected": [
+        "2026-01-05T00:00:00+00:00",
+        "2026-01-12T00:00:00+00:00",
+        "2026-01-19T00:00:00+00:00"
+      ]
+    }
+  ]
+}

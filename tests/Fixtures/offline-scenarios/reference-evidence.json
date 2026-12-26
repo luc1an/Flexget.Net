@@ -1,0 +1,3727 @@
+{
+  "referenceVersion": "3.22.6",
+  "scope": "selected-method-compositions-not-Task.execute",
+  "scenarios": [
+    {
+      "id": "S01",
+      "taskId": "T1",
+      "comparison": {
+        "normalization": {
+          "seen": true,
+          "local": false,
+          "seenFields": [
+            "title",
+            "url",
+            "original_url"
+          ],
+          "retry": true,
+          "maxRetries": 3,
+          "retrySeconds": 3600,
+          "exponential": true,
+          "movies": true,
+          "strictMovies": false,
+          "localMovies": false
+        },
+        "stages": [
+          [
+            [
+              "rss",
+              "Undecided",
+              "Undecided"
+            ],
+            [
+              "metainfo_quality",
+              "Undecided",
+              "Undecided"
+            ],
+            [
+              "seen",
+              "Undecided",
+              "Undecided"
+            ],
+            [
+              "retry_failed",
+              "Undecided",
+              "Undecided"
+            ],
+            [
+              "quality",
+              "Undecided",
+              "Undecided"
+            ],
+            [
+              "seen_movies",
+              "Undecided",
+              "Undecided"
+            ]
+          ]
+        ],
+        "qualityRules": [
+          [
+            "Q1"
+          ]
+        ],
+        "decisions": [
+          "Undecided"
+        ],
+        "series": [
+          null
+        ],
+        "provisional": [
+          false
+        ],
+        "deferred": [
+          []
+        ]
+      },
+      "templateIds": [
+        "P1",
+        "P4"
+      ],
+      "effectivePlugins": [
+        "notify",
+        "quality",
+        "retry_failed",
+        "rss",
+        "seen",
+        "seen_movies",
+        "template",
+        "transmission"
+      ]
+    },
+    {
+      "id": "S02",
+      "taskId": "T1",
+      "comparison": {
+        "normalization": {
+          "seen": true,
+          "local": false,
+          "seenFields": [
+            "title",
+            "url",
+            "original_url"
+          ],
+          "retry": true,
+          "maxRetries": 3,
+          "retrySeconds": 3600,
+          "exponential": true,
+          "movies": true,
+          "strictMovies": false,
+          "localMovies": false
+        },
+        "stages": [
+          [
+            [
+              "metainfo_quality",
+              "Undecided",
+              "Undecided"
+            ],
+            [
+              "seen",
+              "Undecided",
+              "Rejected"
+            ]
+          ]
+        ],
+        "qualityRules": [
+          []
+        ],
+        "decisions": [
+          "Rejected"
+        ],
+        "series": [
+          null
+        ],
+        "provisional": [
+          false
+        ],
+        "deferred": [
+          []
+        ]
+      },
+      "templateIds": [
+        "P1",
+        "P4"
+      ],
+      "effectivePlugins": [
+        "notify",
+        "quality",
+        "retry_failed",
+        "rss",
+        "seen",
+        "seen_movies",
+        "template",
+        "transmission"
+      ]
+    },
+    {
+      "id": "S03",
+      "taskId": "T1",
+      "comparison": {
+        "normalization": {
+          "seen": true,
+          "local": false,
+          "seenFields": [
+            "title",
+            "url",
+            "original_url"
+          ],
+          "retry": true,
+          "maxRetries": 3,
+          "retrySeconds": 3600,
+          "exponential": true,
+          "movies": true,
+          "strictMovies": false,
+          "localMovies": false
+        },
+        "stages": [
+          [
+            [
+              "metainfo_quality",
+              "Undecided",
+              "Undecided"
+            ],
+            [
+              "seen",
+              "Undecided",
+              "Undecided"
+            ],
+            [
+              "retry_failed",
+              "Undecided",
+              "Undecided"
+            ],
+            [
+              "quality",
+              "Undecided",
+              "Undecided"
+            ],
+            [
+              "seen_movies",
+              "Undecided",
+              "Undecided"
+            ]
+          ]
+        ],
+        "qualityRules": [
+          [
+            "Q1"
+          ]
+        ],
+        "decisions": [
+          "Undecided"
+        ],
+        "series": [
+          null
+        ],
+        "provisional": [
+          false
+        ],
+        "deferred": [
+          []
+        ]
+      },
+      "templateIds": [
+        "P1",
+        "P4"
+      ],
+      "effectivePlugins": [
+        "notify",
+        "quality",
+        "retry_failed",
+        "rss",
+        "seen",
+        "seen_movies",
+        "template",
+        "transmission"
+      ]
+    },
+    {
+      "id": "S04",
+      "taskId": "T1",
+      "comparison": {
+        "normalization": {
+          "seen": true,
+          "local": false,
+          "seenFields": [
+            "title",
+            "url",
+            "original_url"
+          ],
+          "retry": true,
+          "maxRetries": 3,
+          "retrySeconds": 3600,
+          "exponential": true,
+          "movies": true,
+          "strictMovies": false,
+          "localMovies": false
+        },
+        "stages": [
+          [
+            [
+              "metainfo_quality",
+              "Undecided",
+              "Undecided"
+            ],
+            [
+              "seen",
+              "Undecided",
+              "Undecided"
+            ],
+            [
+              "retry_failed",
+              "Undecided",
+              "Undecided"
+            ],
+            [
+              "quality",
+              "Undecided",
+              "Rejected"
+            ]
+          ]
+        ],
+        "qualityRules": [
+          [
+            "Q1"
+          ]
+        ],
+        "decisions": [
+          "Rejected"
+        ],
+        "series": [
+          null
+        ],
+        "provisional": [
+          false
+        ],
+        "deferred": [
+          []
+        ]
+      },
+      "templateIds": [
+        "P1",
+        "P4"
+      ],
+      "effectivePlugins": [
+        "notify",
+        "quality",
+        "retry_failed",
+        "rss",
+        "seen",
+        "seen_movies",
+        "template",
+        "transmission"
+      ]
+    },
+    {
+      "id": "S05",
+      "taskId": "T1",
+      "comparison": {
+        "normalization": {
+          "seen": true,
+          "local": false,
+          "seenFields": [
+            "title",
+            "url",
+            "original_url"
+          ],
+          "retry": true,
+          "maxRetries": 3,
+          "retrySeconds": 3600,
+          "exponential": true,
+          "movies": true,
+          "strictMovies": false,
+          "localMovies": false
+        },
+        "stages": [
+          [
+            [
+              "rss",
+              "Undecided",
+              "Undecided"
+            ],
+            [
+              "metainfo_quality",
+              "Undecided",
+              "Undecided"
+            ],
+            [
+              "seen",
+              "Undecided",
+              "Undecided"
+            ],
+            [
+              "retry_failed",
+              "Undecided",
+              "Undecided"
+            ],
+            [
+              "quality",
+              "Undecided",
+              "Rejected"
+            ]
+          ]
+        ],
+        "qualityRules": [
+          [
+            "Q1"
+          ]
+        ],
+        "decisions": [
+          "Rejected"
+        ],
+        "series": [
+          null
+        ],
+        "provisional": [
+          false
+        ],
+        "deferred": [
+          []
+        ]
+      },
+      "templateIds": [
+        "P1",
+        "P4"
+      ],
+      "effectivePlugins": [
+        "notify",
+        "quality",
+        "retry_failed",
+        "rss",
+        "seen",
+        "seen_movies",
+        "template",
+        "transmission"
+      ]
+    },
+    {
+      "id": "S06",
+      "taskId": "T1",
+      "comparison": {
+        "normalization": {
+          "seen": true,
+          "local": false,
+          "seenFields": [
+            "title",
+            "url",
+            "original_url"
+          ],
+          "retry": true,
+          "maxRetries": 3,
+          "retrySeconds": 3600,
+          "exponential": true,
+          "movies": true,
+          "strictMovies": false,
+          "localMovies": false
+        },
+        "stages": [],
+        "qualityRules": [],
+        "decisions": [],
+        "series": [],
+        "provisional": [],
+        "deferred": []
+      },
+      "templateIds": [
+        "P1",
+        "P4"
+      ],
+      "effectivePlugins": [
+        "notify",
+        "quality",
+        "retry_failed",
+        "rss",
+        "seen",
+        "seen_movies",
+        "template",
+        "transmission"
+      ]
+    },
+    {
+      "id": "S07",
+      "taskId": "T1",
+      "comparison": {
+        "normalization": {
+          "seen": true,
+          "local": false,
+          "seenFields": [
+            "title",
+            "url",
+            "original_url"
+          ],
+          "retry": true,
+          "maxRetries": 3,
+          "retrySeconds": 3600,
+          "exponential": true,
+          "movies": true,
+          "strictMovies": false,
+          "localMovies": false
+        },
+        "stages": [
+          [
+            [
+              "metainfo_quality",
+              "Undecided",
+              "Undecided"
+            ],
+            [
+              "seen",
+              "Undecided",
+              "Undecided"
+            ],
+            [
+              "retry_failed",
+              "Undecided",
+              "Rejected"
+            ]
+          ]
+        ],
+        "qualityRules": [
+          []
+        ],
+        "decisions": [
+          "Rejected"
+        ],
+        "series": [
+          null
+        ],
+        "provisional": [
+          false
+        ],
+        "deferred": [
+          []
+        ]
+      },
+      "templateIds": [
+        "P1",
+        "P4"
+      ],
+      "effectivePlugins": [
+        "notify",
+        "quality",
+        "retry_failed",
+        "rss",
+        "seen",
+        "seen_movies",
+        "template",
+        "transmission"
+      ]
+    },
+    {
+      "id": "S08",
+      "taskId": "T1",
+      "comparison": {
+        "normalization": {
+          "seen": true,
+          "local": false,
+          "seenFields": [
+            "title",
+            "url",
+            "original_url"
+          ],
+          "retry": true,
+          "maxRetries": 3,
+          "retrySeconds": 3600,
+          "exponential": true,
+          "movies": true,
+          "strictMovies": false,
+          "localMovies": false
+        },
+        "stages": [
+          [
+            [
+              "metainfo_quality",
+              "Undecided",
+              "Undecided"
+            ],
+            [
+              "seen",
+              "Undecided",
+              "Undecided"
+            ],
+            [
+              "retry_failed",
+              "Undecided",
+              "Undecided"
+            ],
+            [
+              "quality",
+              "Undecided",
+              "Undecided"
+            ],
+            [
+              "seen_movies",
+              "Undecided",
+              "Undecided"
+            ]
+          ]
+        ],
+        "qualityRules": [
+          [
+            "Q1"
+          ]
+        ],
+        "decisions": [
+          "Undecided"
+        ],
+        "series": [
+          null
+        ],
+        "provisional": [
+          false
+        ],
+        "deferred": [
+          []
+        ]
+      },
+      "templateIds": [
+        "P1",
+        "P4"
+      ],
+      "effectivePlugins": [
+        "notify",
+        "quality",
+        "retry_failed",
+        "rss",
+        "seen",
+        "seen_movies",
+        "template",
+        "transmission"
+      ]
+    },
+    {
+      "id": "S09",
+      "taskId": "T1",
+      "comparison": {
+        "normalization": {
+          "seen": true,
+          "local": false,
+          "seenFields": [
+            "title",
+            "url",
+            "original_url"
+          ],
+          "retry": true,
+          "maxRetries": 3,
+          "retrySeconds": 3600,
+          "exponential": true,
+          "movies": true,
+          "strictMovies": false,
+          "localMovies": false
+        },
+        "stages": [
+          [
+            [
+              "metainfo_quality",
+              "Undecided",
+              "Undecided"
+            ],
+            [
+              "seen",
+              "Undecided",
+              "Undecided"
+            ],
+            [
+              "retry_failed",
+              "Undecided",
+              "Rejected"
+            ]
+          ]
+        ],
+        "qualityRules": [
+          []
+        ],
+        "decisions": [
+          "Rejected"
+        ],
+        "series": [
+          null
+        ],
+        "provisional": [
+          false
+        ],
+        "deferred": [
+          []
+        ]
+      },
+      "templateIds": [
+        "P1",
+        "P4"
+      ],
+      "effectivePlugins": [
+        "notify",
+        "quality",
+        "retry_failed",
+        "rss",
+        "seen",
+        "seen_movies",
+        "template",
+        "transmission"
+      ]
+    },
+    {
+      "id": "S10",
+      "taskId": "T1",
+      "comparison": {
+        "normalization": {
+          "seen": true,
+          "local": false,
+          "seenFields": [
+            "title",
+            "url",
+            "original_url"
+          ],
+          "retry": true,
+          "maxRetries": 3,
+          "retrySeconds": 3600,
+          "exponential": true,
+          "movies": true,
+          "strictMovies": false,
+          "localMovies": false
+        },
+        "stages": [
+          [
+            [
+              "metainfo_quality",
+              "Undecided",
+              "Undecided"
+            ],
+            [
+              "seen",
+              "Undecided",
+              "Rejected"
+            ]
+          ]
+        ],
+        "qualityRules": [
+          []
+        ],
+        "decisions": [
+          "Rejected"
+        ],
+        "series": [
+          null
+        ],
+        "provisional": [
+          false
+        ],
+        "deferred": [
+          []
+        ]
+      },
+      "templateIds": [
+        "P1",
+        "P4"
+      ],
+      "effectivePlugins": [
+        "notify",
+        "quality",
+        "retry_failed",
+        "rss",
+        "seen",
+        "seen_movies",
+        "template",
+        "transmission"
+      ]
+    },
+    {
+      "id": "S11",
+      "taskId": "T1",
+      "comparison": {
+        "normalization": {
+          "seen": true,
+          "local": true,
+          "seenFields": [
+            "title",
+            "url",
+            "original_url"
+          ],
+          "retry": true,
+          "maxRetries": 3,
+          "retrySeconds": 3600,
+          "exponential": true,
+          "movies": true,
+          "strictMovies": false,
+          "localMovies": false
+        },
+        "stages": [
+          [
+            [
+              "metainfo_quality",
+              "Undecided",
+              "Undecided"
+            ],
+            [
+              "seen",
+              "Undecided",
+              "Undecided"
+            ],
+            [
+              "retry_failed",
+              "Undecided",
+              "Undecided"
+            ],
+            [
+              "quality",
+              "Undecided",
+              "Undecided"
+            ],
+            [
+              "seen_movies",
+              "Undecided",
+              "Undecided"
+            ]
+          ]
+        ],
+        "qualityRules": [
+          [
+            "Q1"
+          ]
+        ],
+        "decisions": [
+          "Undecided"
+        ],
+        "series": [
+          null
+        ],
+        "provisional": [
+          false
+        ],
+        "deferred": [
+          []
+        ]
+      },
+      "templateIds": [
+        "P1",
+        "P4"
+      ],
+      "effectivePlugins": [
+        "notify",
+        "quality",
+        "retry_failed",
+        "rss",
+        "seen",
+        "seen_movies",
+        "template",
+        "transmission"
+      ]
+    },
+    {
+      "id": "S12",
+      "taskId": "T1",
+      "comparison": {
+        "normalization": {
+          "seen": true,
+          "local": true,
+          "seenFields": [
+            "title",
+            "url",
+            "original_url"
+          ],
+          "retry": true,
+          "maxRetries": 3,
+          "retrySeconds": 3600,
+          "exponential": true,
+          "movies": true,
+          "strictMovies": false,
+          "localMovies": false
+        },
+        "stages": [
+          [
+            [
+              "metainfo_quality",
+              "Undecided",
+              "Undecided"
+            ],
+            [
+              "seen",
+              "Undecided",
+              "Rejected"
+            ]
+          ]
+        ],
+        "qualityRules": [
+          []
+        ],
+        "decisions": [
+          "Rejected"
+        ],
+        "series": [
+          null
+        ],
+        "provisional": [
+          false
+        ],
+        "deferred": [
+          []
+        ]
+      },
+      "templateIds": [
+        "P1",
+        "P4"
+      ],
+      "effectivePlugins": [
+        "notify",
+        "quality",
+        "retry_failed",
+        "rss",
+        "seen",
+        "seen_movies",
+        "template",
+        "transmission"
+      ]
+    },
+    {
+      "id": "S13",
+      "taskId": "T1",
+      "comparison": {
+        "normalization": {
+          "seen": true,
+          "local": false,
+          "seenFields": [
+            "title",
+            "url",
+            "original_url"
+          ],
+          "retry": true,
+          "maxRetries": 3,
+          "retrySeconds": 3600,
+          "exponential": true,
+          "movies": true,
+          "strictMovies": false,
+          "localMovies": false
+        },
+        "stages": [
+          [
+            [
+              "rss",
+              "Undecided",
+              "Undecided"
+            ],
+            [
+              "metainfo_quality",
+              "Undecided",
+              "Undecided"
+            ],
+            [
+              "seen",
+              "Undecided",
+              "Undecided"
+            ],
+            [
+              "retry_failed",
+              "Undecided",
+              "Undecided"
+            ],
+            [
+              "quality",
+              "Undecided",
+              "Undecided"
+            ],
+            [
+              "seen_movies",
+              "Undecided",
+              "Undecided"
+            ]
+          ]
+        ],
+        "qualityRules": [
+          [
+            "Q1"
+          ]
+        ],
+        "decisions": [
+          "Undecided"
+        ],
+        "series": [
+          null
+        ],
+        "provisional": [
+          false
+        ],
+        "deferred": [
+          []
+        ]
+      },
+      "templateIds": [
+        "P1",
+        "P4"
+      ],
+      "effectivePlugins": [
+        "notify",
+        "quality",
+        "retry_failed",
+        "rss",
+        "seen",
+        "seen_movies",
+        "template",
+        "transmission"
+      ]
+    },
+    {
+      "id": "S20",
+      "taskId": "T1",
+      "comparison": {
+        "normalization": {
+          "seen": true,
+          "local": false,
+          "seenFields": [
+            "title",
+            "url",
+            "original_url"
+          ],
+          "retry": true,
+          "maxRetries": 3,
+          "retrySeconds": 3600,
+          "exponential": true,
+          "movies": true,
+          "strictMovies": false,
+          "localMovies": false
+        },
+        "stages": [
+          [
+            [
+              "metainfo_quality",
+              "Undecided",
+              "Undecided"
+            ],
+            [
+              "seen",
+              "Undecided",
+              "Undecided"
+            ],
+            [
+              "retry_failed",
+              "Undecided",
+              "Undecided"
+            ],
+            [
+              "quality",
+              "Undecided",
+              "Undecided"
+            ],
+            [
+              "seen_movies",
+              "Undecided",
+              "Undecided"
+            ]
+          ]
+        ],
+        "qualityRules": [
+          [
+            "Q1"
+          ]
+        ],
+        "decisions": [
+          "Undecided"
+        ],
+        "series": [
+          null
+        ],
+        "provisional": [
+          false
+        ],
+        "deferred": [
+          []
+        ]
+      },
+      "templateIds": [
+        "P1",
+        "P4"
+      ],
+      "effectivePlugins": [
+        "notify",
+        "quality",
+        "retry_failed",
+        "rss",
+        "seen",
+        "seen_movies",
+        "template",
+        "transmission"
+      ]
+    },
+    {
+      "id": "S21",
+      "taskId": "T1",
+      "comparison": {
+        "normalization": {
+          "seen": true,
+          "local": false,
+          "seenFields": [
+            "title",
+            "url",
+            "original_url"
+          ],
+          "retry": true,
+          "maxRetries": 3,
+          "retrySeconds": 3600,
+          "exponential": true,
+          "movies": true,
+          "strictMovies": false,
+          "localMovies": false
+        },
+        "stages": [
+          [
+            [
+              "metainfo_quality",
+              "Accepted",
+              "Accepted"
+            ],
+            [
+              "seen",
+              "Accepted",
+              "Accepted"
+            ],
+            [
+              "retry_failed",
+              "Accepted",
+              "Accepted"
+            ],
+            [
+              "quality",
+              "Accepted",
+              "Accepted"
+            ],
+            [
+              "seen_movies",
+              "Accepted",
+              "Accepted"
+            ]
+          ]
+        ],
+        "qualityRules": [
+          [
+            "Q1"
+          ]
+        ],
+        "decisions": [
+          "Accepted"
+        ],
+        "series": [
+          null
+        ],
+        "provisional": [
+          false
+        ],
+        "deferred": [
+          []
+        ]
+      },
+      "templateIds": [
+        "P1",
+        "P4"
+      ],
+      "effectivePlugins": [
+        "notify",
+        "quality",
+        "retry_failed",
+        "rss",
+        "seen",
+        "seen_movies",
+        "template",
+        "transmission"
+      ]
+    },
+    {
+      "id": "S22",
+      "taskId": "T1",
+      "comparison": {
+        "normalization": {
+          "seen": true,
+          "local": false,
+          "seenFields": [
+            "title",
+            "url",
+            "original_url"
+          ],
+          "retry": true,
+          "maxRetries": 3,
+          "retrySeconds": 3600,
+          "exponential": true,
+          "movies": true,
+          "strictMovies": false,
+          "localMovies": false
+        },
+        "stages": [
+          [
+            [
+              "metainfo_quality",
+              "Undecided",
+              "Undecided"
+            ],
+            [
+              "seen",
+              "Undecided",
+              "Undecided"
+            ],
+            [
+              "retry_failed",
+              "Undecided",
+              "Undecided"
+            ],
+            [
+              "quality",
+              "Undecided",
+              "Undecided"
+            ],
+            [
+              "seen_movies",
+              "Undecided",
+              "Rejected"
+            ]
+          ]
+        ],
+        "qualityRules": [
+          [
+            "Q1"
+          ]
+        ],
+        "decisions": [
+          "Rejected"
+        ],
+        "series": [
+          null
+        ],
+        "provisional": [
+          false
+        ],
+        "deferred": [
+          []
+        ]
+      },
+      "templateIds": [
+        "P1",
+        "P4"
+      ],
+      "effectivePlugins": [
+        "notify",
+        "quality",
+        "retry_failed",
+        "rss",
+        "seen",
+        "seen_movies",
+        "template",
+        "transmission"
+      ]
+    },
+    {
+      "id": "S23",
+      "taskId": "T1",
+      "comparison": {
+        "normalization": {
+          "seen": true,
+          "local": false,
+          "seenFields": [
+            "title",
+            "url",
+            "original_url"
+          ],
+          "retry": true,
+          "maxRetries": 3,
+          "retrySeconds": 3600,
+          "exponential": true,
+          "movies": true,
+          "strictMovies": false,
+          "localMovies": false
+        },
+        "stages": [
+          [
+            [
+              "rss",
+              "Undecided",
+              "Undecided"
+            ],
+            [
+              "metainfo_quality",
+              "Undecided",
+              "Undecided"
+            ],
+            [
+              "seen",
+              "Undecided",
+              "Undecided"
+            ],
+            [
+              "retry_failed",
+              "Undecided",
+              "Undecided"
+            ],
+            [
+              "quality",
+              "Undecided",
+              "Undecided"
+            ],
+            [
+              "seen_movies",
+              "Undecided",
+              "Rejected"
+            ]
+          ]
+        ],
+        "qualityRules": [
+          [
+            "Q1"
+          ]
+        ],
+        "decisions": [
+          "Rejected"
+        ],
+        "series": [
+          null
+        ],
+        "provisional": [
+          false
+        ],
+        "deferred": [
+          []
+        ]
+      },
+      "templateIds": [
+        "P1",
+        "P4"
+      ],
+      "effectivePlugins": [
+        "notify",
+        "quality",
+        "retry_failed",
+        "rss",
+        "seen",
+        "seen_movies",
+        "template",
+        "transmission"
+      ]
+    },
+    {
+      "id": "S24",
+      "taskId": "T1",
+      "comparison": {
+        "normalization": {
+          "seen": true,
+          "local": false,
+          "seenFields": [
+            "title",
+            "url",
+            "original_url"
+          ],
+          "retry": true,
+          "maxRetries": 3,
+          "retrySeconds": 3600,
+          "exponential": true,
+          "movies": true,
+          "strictMovies": true,
+          "localMovies": false
+        },
+        "stages": [
+          [
+            [
+              "metainfo_quality",
+              "Undecided",
+              "Undecided"
+            ],
+            [
+              "seen",
+              "Undecided",
+              "Undecided"
+            ],
+            [
+              "retry_failed",
+              "Undecided",
+              "Undecided"
+            ],
+            [
+              "quality",
+              "Undecided",
+              "Undecided"
+            ],
+            [
+              "seen_movies",
+              "Undecided",
+              "Rejected"
+            ]
+          ]
+        ],
+        "qualityRules": [
+          [
+            "Q1"
+          ]
+        ],
+        "decisions": [
+          "Rejected"
+        ],
+        "series": [
+          null
+        ],
+        "provisional": [
+          false
+        ],
+        "deferred": [
+          []
+        ]
+      },
+      "templateIds": [
+        "P1",
+        "P4"
+      ],
+      "effectivePlugins": [
+        "notify",
+        "quality",
+        "retry_failed",
+        "rss",
+        "seen",
+        "seen_movies",
+        "template",
+        "transmission"
+      ]
+    },
+    {
+      "id": "S25",
+      "taskId": "T1",
+      "comparison": {
+        "normalization": {
+          "seen": true,
+          "local": false,
+          "seenFields": [
+            "title",
+            "url",
+            "original_url"
+          ],
+          "retry": true,
+          "maxRetries": 3,
+          "retrySeconds": 3600,
+          "exponential": true,
+          "movies": true,
+          "strictMovies": false,
+          "localMovies": false
+        },
+        "stages": [
+          [
+            [
+              "metainfo_quality",
+              "Accepted",
+              "Accepted"
+            ],
+            [
+              "seen",
+              "Accepted",
+              "Accepted"
+            ],
+            [
+              "retry_failed",
+              "Accepted",
+              "Accepted"
+            ],
+            [
+              "quality",
+              "Accepted",
+              "Accepted"
+            ],
+            [
+              "seen_movies",
+              "Accepted",
+              "Accepted"
+            ]
+          ],
+          [
+            [
+              "metainfo_quality",
+              "Accepted",
+              "Accepted"
+            ],
+            [
+              "seen",
+              "Accepted",
+              "Accepted"
+            ],
+            [
+              "retry_failed",
+              "Accepted",
+              "Accepted"
+            ],
+            [
+              "quality",
+              "Accepted",
+              "Accepted"
+            ],
+            [
+              "seen_movies",
+              "Accepted",
+              "Accepted"
+            ]
+          ]
+        ],
+        "qualityRules": [
+          [
+            "Q1"
+          ],
+          [
+            "Q1"
+          ]
+        ],
+        "decisions": [
+          "Accepted",
+          "Accepted"
+        ],
+        "series": [
+          null,
+          null
+        ],
+        "provisional": [
+          false,
+          false
+        ],
+        "deferred": [
+          [],
+          []
+        ]
+      },
+      "templateIds": [
+        "P1",
+        "P4"
+      ],
+      "effectivePlugins": [
+        "notify",
+        "quality",
+        "retry_failed",
+        "rss",
+        "seen",
+        "seen_movies",
+        "template",
+        "transmission"
+      ]
+    },
+    {
+      "id": "S26",
+      "taskId": "T1",
+      "comparison": {
+        "normalization": {
+          "seen": true,
+          "local": false,
+          "seenFields": [
+            "title",
+            "url",
+            "original_url"
+          ],
+          "retry": true,
+          "maxRetries": 3,
+          "retrySeconds": 3600,
+          "exponential": true,
+          "movies": true,
+          "strictMovies": false,
+          "localMovies": false
+        },
+        "stages": [
+          [
+            [
+              "metainfo_quality",
+              "Accepted",
+              "Accepted"
+            ],
+            [
+              "seen",
+              "Accepted",
+              "Accepted"
+            ],
+            [
+              "retry_failed",
+              "Accepted",
+              "Accepted"
+            ],
+            [
+              "quality",
+              "Accepted",
+              "Accepted"
+            ],
+            [
+              "seen_movies",
+              "Accepted",
+              "Accepted"
+            ]
+          ],
+          [
+            [
+              "metainfo_quality",
+              "Accepted",
+              "Accepted"
+            ],
+            [
+              "seen",
+              "Accepted",
+              "Accepted"
+            ],
+            [
+              "retry_failed",
+              "Accepted",
+              "Accepted"
+            ],
+            [
+              "quality",
+              "Accepted",
+              "Accepted"
+            ],
+            [
+              "seen_movies",
+              "Accepted",
+              "Rejected"
+            ]
+          ]
+        ],
+        "qualityRules": [
+          [
+            "Q1"
+          ],
+          [
+            "Q1"
+          ]
+        ],
+        "decisions": [
+          "Accepted",
+          "Rejected"
+        ],
+        "series": [
+          null,
+          null
+        ],
+        "provisional": [
+          false,
+          false
+        ],
+        "deferred": [
+          [],
+          []
+        ]
+      },
+      "templateIds": [
+        "P1",
+        "P4"
+      ],
+      "effectivePlugins": [
+        "notify",
+        "quality",
+        "retry_failed",
+        "rss",
+        "seen",
+        "seen_movies",
+        "template",
+        "transmission"
+      ]
+    },
+    {
+      "id": "S27",
+      "taskId": "T1",
+      "comparison": {
+        "normalization": {
+          "seen": true,
+          "local": false,
+          "seenFields": [
+            "title",
+            "url",
+            "original_url"
+          ],
+          "retry": true,
+          "maxRetries": 3,
+          "retrySeconds": 3600,
+          "exponential": true,
+          "movies": true,
+          "strictMovies": false,
+          "localMovies": false
+        },
+        "stages": [
+          [
+            [
+              "metainfo_quality",
+              "Undecided",
+              "Undecided"
+            ],
+            [
+              "seen",
+              "Undecided",
+              "Undecided"
+            ],
+            [
+              "retry_failed",
+              "Undecided",
+              "Undecided"
+            ],
+            [
+              "quality",
+              "Undecided",
+              "Rejected"
+            ]
+          ]
+        ],
+        "qualityRules": [
+          [
+            "Q1"
+          ]
+        ],
+        "decisions": [
+          "Rejected"
+        ],
+        "series": [
+          null
+        ],
+        "provisional": [
+          false
+        ],
+        "deferred": [
+          []
+        ]
+      },
+      "templateIds": [
+        "P1",
+        "P4"
+      ],
+      "effectivePlugins": [
+        "notify",
+        "quality",
+        "retry_failed",
+        "rss",
+        "seen",
+        "seen_movies",
+        "template",
+        "transmission"
+      ]
+    },
+    {
+      "id": "S28",
+      "taskId": "T1",
+      "comparison": {
+        "normalization": {
+          "seen": true,
+          "local": false,
+          "seenFields": [
+            "title",
+            "url",
+            "original_url"
+          ],
+          "retry": true,
+          "maxRetries": 3,
+          "retrySeconds": 3600,
+          "exponential": true,
+          "movies": true,
+          "strictMovies": false,
+          "localMovies": false
+        },
+        "stages": [
+          [
+            [
+              "metainfo_quality",
+              "Undecided",
+              "Undecided"
+            ],
+            [
+              "seen",
+              "Undecided",
+              "Undecided"
+            ],
+            [
+              "retry_failed",
+              "Undecided",
+              "Undecided"
+            ],
+            [
+              "quality",
+              "Undecided",
+              "Undecided"
+            ],
+            [
+              "seen_movies",
+              "Undecided",
+              "Undecided"
+            ]
+          ]
+        ],
+        "qualityRules": [
+          [
+            "Q1"
+          ]
+        ],
+        "decisions": [
+          "Undecided"
+        ],
+        "series": [
+          null
+        ],
+        "provisional": [
+          false
+        ],
+        "deferred": [
+          []
+        ]
+      },
+      "templateIds": [
+        "P4",
+        "P1"
+      ],
+      "effectivePlugins": [
+        "notify",
+        "quality",
+        "retry_failed",
+        "rss",
+        "seen",
+        "seen_movies",
+        "template",
+        "transmission"
+      ]
+    },
+    {
+      "id": "S29",
+      "taskId": "T1",
+      "comparison": {
+        "normalization": {
+          "seen": true,
+          "local": false,
+          "seenFields": [
+            "title",
+            "url",
+            "original_url"
+          ],
+          "retry": true,
+          "maxRetries": 3,
+          "retrySeconds": 3600,
+          "exponential": true,
+          "movies": true,
+          "strictMovies": false,
+          "localMovies": false
+        },
+        "stages": [
+          [
+            [
+              "metainfo_quality",
+              "Undecided",
+              "Undecided"
+            ],
+            [
+              "seen",
+              "Undecided",
+              "Undecided"
+            ],
+            [
+              "retry_failed",
+              "Undecided",
+              "Undecided"
+            ],
+            [
+              "quality",
+              "Undecided",
+              "Undecided"
+            ],
+            [
+              "seen_movies",
+              "Undecided",
+              "Undecided"
+            ]
+          ]
+        ],
+        "qualityRules": [
+          [
+            "Q1"
+          ]
+        ],
+        "decisions": [
+          "Undecided"
+        ],
+        "series": [
+          null
+        ],
+        "provisional": [
+          false
+        ],
+        "deferred": [
+          []
+        ]
+      },
+      "templateIds": [
+        "P4",
+        "P4",
+        "P1"
+      ],
+      "effectivePlugins": [
+        "notify",
+        "quality",
+        "retry_failed",
+        "rss",
+        "seen",
+        "seen_movies",
+        "template",
+        "transmission"
+      ]
+    },
+    {
+      "id": "S30",
+      "taskId": "T1",
+      "comparison": {
+        "normalization": {
+          "seen": true,
+          "local": false,
+          "seenFields": [
+            "title",
+            "url",
+            "original_url"
+          ],
+          "retry": true,
+          "maxRetries": 3,
+          "retrySeconds": 3600,
+          "exponential": true,
+          "movies": false,
+          "strictMovies": false,
+          "localMovies": false
+        },
+        "stages": [
+          [
+            [
+              "metainfo_quality",
+              "Undecided",
+              "Undecided"
+            ],
+            [
+              "seen",
+              "Undecided",
+              "Undecided"
+            ],
+            [
+              "retry_failed",
+              "Undecided",
+              "Undecided"
+            ]
+          ]
+        ],
+        "qualityRules": [
+          []
+        ],
+        "decisions": [
+          "Undecided"
+        ],
+        "series": [
+          null
+        ],
+        "provisional": [
+          false
+        ],
+        "deferred": [
+          []
+        ]
+      },
+      "templateIds": [],
+      "effectivePlugins": [
+        "rss",
+        "seen",
+        "template"
+      ]
+    },
+    {
+      "id": "S31",
+      "taskId": "T2",
+      "comparison": {
+        "normalization": {
+          "seen": true,
+          "local": false,
+          "seenFields": [
+            "title",
+            "url",
+            "original_url"
+          ],
+          "retry": true,
+          "maxRetries": 3,
+          "retrySeconds": 3600,
+          "exponential": true,
+          "movies": false,
+          "strictMovies": false,
+          "localMovies": false
+        },
+        "stages": [
+          [
+            [
+              "rss",
+              "Undecided",
+              "Undecided"
+            ],
+            [
+              "metainfo_quality",
+              "Undecided",
+              "Undecided"
+            ],
+            [
+              "series",
+              "Undecided",
+              "Undecided"
+            ],
+            [
+              "seen",
+              "Undecided",
+              "Undecided"
+            ],
+            [
+              "retry_failed",
+              "Undecided",
+              "Undecided"
+            ],
+            [
+              "quality",
+              "Undecided",
+              "Undecided"
+            ]
+          ]
+        ],
+        "qualityRules": [
+          [
+            "Q1"
+          ]
+        ],
+        "decisions": [
+          "Undecided"
+        ],
+        "series": [
+          true
+        ],
+        "provisional": [
+          false
+        ],
+        "deferred": [
+          []
+        ]
+      },
+      "templateIds": [
+        "P2",
+        "P3"
+      ],
+      "effectivePlugins": [
+        "content_filter",
+        "notify",
+        "quality",
+        "retry_failed",
+        "rss",
+        "series",
+        "template",
+        "transmission"
+      ]
+    },
+    {
+      "id": "S32",
+      "taskId": "T2",
+      "comparison": {
+        "normalization": {
+          "seen": true,
+          "local": false,
+          "seenFields": [
+            "title",
+            "url",
+            "original_url"
+          ],
+          "retry": true,
+          "maxRetries": 3,
+          "retrySeconds": 3600,
+          "exponential": true,
+          "movies": false,
+          "strictMovies": false,
+          "localMovies": false
+        },
+        "stages": [
+          [
+            [
+              "metainfo_quality",
+              "Undecided",
+              "Undecided"
+            ],
+            [
+              "series",
+              "Undecided",
+              "Undecided"
+            ],
+            [
+              "seen",
+              "Undecided",
+              "Rejected"
+            ]
+          ]
+        ],
+        "qualityRules": [
+          []
+        ],
+        "decisions": [
+          "Rejected"
+        ],
+        "series": [
+          true
+        ],
+        "provisional": [
+          false
+        ],
+        "deferred": [
+          []
+        ]
+      },
+      "templateIds": [
+        "P2",
+        "P3"
+      ],
+      "effectivePlugins": [
+        "content_filter",
+        "notify",
+        "quality",
+        "retry_failed",
+        "rss",
+        "series",
+        "template",
+        "transmission"
+      ]
+    },
+    {
+      "id": "S33",
+      "taskId": "T2",
+      "comparison": {
+        "normalization": {
+          "seen": true,
+          "local": false,
+          "seenFields": [
+            "title",
+            "url",
+            "original_url"
+          ],
+          "retry": true,
+          "maxRetries": 3,
+          "retrySeconds": 3600,
+          "exponential": true,
+          "movies": false,
+          "strictMovies": false,
+          "localMovies": false
+        },
+        "stages": [
+          [
+            [
+              "metainfo_quality",
+              "Undecided",
+              "Undecided"
+            ],
+            [
+              "series",
+              "Undecided",
+              "Undecided"
+            ],
+            [
+              "seen",
+              "Undecided",
+              "Undecided"
+            ],
+            [
+              "retry_failed",
+              "Undecided",
+              "Undecided"
+            ],
+            [
+              "quality",
+              "Undecided",
+              "Undecided"
+            ]
+          ]
+        ],
+        "qualityRules": [
+          [
+            "Q1"
+          ]
+        ],
+        "decisions": [
+          "Undecided"
+        ],
+        "series": [
+          true
+        ],
+        "provisional": [
+          false
+        ],
+        "deferred": [
+          []
+        ]
+      },
+      "templateIds": [
+        "P2",
+        "P3"
+      ],
+      "effectivePlugins": [
+        "content_filter",
+        "notify",
+        "quality",
+        "retry_failed",
+        "rss",
+        "series",
+        "template",
+        "transmission"
+      ]
+    },
+    {
+      "id": "S34",
+      "taskId": "T2",
+      "comparison": {
+        "normalization": {
+          "seen": true,
+          "local": false,
+          "seenFields": [
+            "title",
+            "url",
+            "original_url"
+          ],
+          "retry": true,
+          "maxRetries": 3,
+          "retrySeconds": 3600,
+          "exponential": true,
+          "movies": false,
+          "strictMovies": false,
+          "localMovies": false
+        },
+        "stages": [
+          [
+            [
+              "metainfo_quality",
+              "Undecided",
+              "Undecided"
+            ],
+            [
+              "series",
+              "Undecided",
+              "Undecided"
+            ],
+            [
+              "seen",
+              "Undecided",
+              "Undecided"
+            ],
+            [
+              "retry_failed",
+              "Undecided",
+              "Undecided"
+            ],
+            [
+              "quality",
+              "Undecided",
+              "Rejected"
+            ]
+          ]
+        ],
+        "qualityRules": [
+          [
+            "Q1"
+          ]
+        ],
+        "decisions": [
+          "Rejected"
+        ],
+        "series": [
+          false
+        ],
+        "provisional": [
+          false
+        ],
+        "deferred": [
+          []
+        ]
+      },
+      "templateIds": [
+        "P2",
+        "P3"
+      ],
+      "effectivePlugins": [
+        "content_filter",
+        "notify",
+        "quality",
+        "retry_failed",
+        "rss",
+        "series",
+        "template",
+        "transmission"
+      ]
+    },
+    {
+      "id": "S35",
+      "taskId": "T2",
+      "comparison": {
+        "normalization": {
+          "seen": true,
+          "local": false,
+          "seenFields": [
+            "title",
+            "url",
+            "original_url"
+          ],
+          "retry": true,
+          "maxRetries": 3,
+          "retrySeconds": 3600,
+          "exponential": true,
+          "movies": false,
+          "strictMovies": false,
+          "localMovies": false
+        },
+        "stages": [
+          [
+            [
+              "rss",
+              "Undecided",
+              "Undecided"
+            ],
+            [
+              "metainfo_quality",
+              "Undecided",
+              "Undecided"
+            ],
+            [
+              "series",
+              "Undecided",
+              "Undecided"
+            ],
+            [
+              "seen",
+              "Undecided",
+              "Undecided"
+            ],
+            [
+              "retry_failed",
+              "Undecided",
+              "Undecided"
+            ],
+            [
+              "quality",
+              "Undecided",
+              "Rejected"
+            ]
+          ]
+        ],
+        "qualityRules": [
+          [
+            "Q1"
+          ]
+        ],
+        "decisions": [
+          "Rejected"
+        ],
+        "series": [
+          true
+        ],
+        "provisional": [
+          false
+        ],
+        "deferred": [
+          []
+        ]
+      },
+      "templateIds": [
+        "P2",
+        "P3"
+      ],
+      "effectivePlugins": [
+        "content_filter",
+        "notify",
+        "quality",
+        "retry_failed",
+        "rss",
+        "series",
+        "template",
+        "transmission"
+      ]
+    },
+    {
+      "id": "S36",
+      "taskId": "T2",
+      "comparison": {
+        "normalization": {
+          "seen": true,
+          "local": false,
+          "seenFields": [
+            "title",
+            "url",
+            "original_url"
+          ],
+          "retry": true,
+          "maxRetries": 3,
+          "retrySeconds": 3600,
+          "exponential": true,
+          "movies": false,
+          "strictMovies": false,
+          "localMovies": false
+        },
+        "stages": [],
+        "qualityRules": [],
+        "decisions": [],
+        "series": [],
+        "provisional": [],
+        "deferred": []
+      },
+      "templateIds": [
+        "P2",
+        "P3"
+      ],
+      "effectivePlugins": [
+        "content_filter",
+        "notify",
+        "quality",
+        "retry_failed",
+        "rss",
+        "series",
+        "template",
+        "transmission"
+      ]
+    },
+    {
+      "id": "S37",
+      "taskId": "T2",
+      "comparison": {
+        "normalization": {
+          "seen": true,
+          "local": false,
+          "seenFields": [
+            "title",
+            "url",
+            "original_url"
+          ],
+          "retry": true,
+          "maxRetries": 3,
+          "retrySeconds": 3600,
+          "exponential": true,
+          "movies": false,
+          "strictMovies": false,
+          "localMovies": false
+        },
+        "stages": [
+          [
+            [
+              "metainfo_quality",
+              "Undecided",
+              "Undecided"
+            ],
+            [
+              "series",
+              "Undecided",
+              "Undecided"
+            ],
+            [
+              "seen",
+              "Undecided",
+              "Undecided"
+            ],
+            [
+              "retry_failed",
+              "Undecided",
+              "Rejected"
+            ]
+          ]
+        ],
+        "qualityRules": [
+          []
+        ],
+        "decisions": [
+          "Rejected"
+        ],
+        "series": [
+          true
+        ],
+        "provisional": [
+          false
+        ],
+        "deferred": [
+          []
+        ]
+      },
+      "templateIds": [
+        "P2",
+        "P3"
+      ],
+      "effectivePlugins": [
+        "content_filter",
+        "notify",
+        "quality",
+        "retry_failed",
+        "rss",
+        "series",
+        "template",
+        "transmission"
+      ]
+    },
+    {
+      "id": "S38",
+      "taskId": "T2",
+      "comparison": {
+        "normalization": {
+          "seen": true,
+          "local": false,
+          "seenFields": [
+            "title",
+            "url",
+            "original_url"
+          ],
+          "retry": true,
+          "maxRetries": 3,
+          "retrySeconds": 3600,
+          "exponential": true,
+          "movies": false,
+          "strictMovies": false,
+          "localMovies": false
+        },
+        "stages": [
+          [
+            [
+              "metainfo_quality",
+              "Undecided",
+              "Undecided"
+            ],
+            [
+              "series",
+              "Undecided",
+              "Undecided"
+            ],
+            [
+              "seen",
+              "Undecided",
+              "Undecided"
+            ],
+            [
+              "retry_failed",
+              "Undecided",
+              "Undecided"
+            ],
+            [
+              "quality",
+              "Undecided",
+              "Undecided"
+            ]
+          ]
+        ],
+        "qualityRules": [
+          [
+            "Q1"
+          ]
+        ],
+        "decisions": [
+          "Undecided"
+        ],
+        "series": [
+          true
+        ],
+        "provisional": [
+          false
+        ],
+        "deferred": [
+          []
+        ]
+      },
+      "templateIds": [
+        "P2",
+        "P3"
+      ],
+      "effectivePlugins": [
+        "content_filter",
+        "notify",
+        "quality",
+        "retry_failed",
+        "rss",
+        "series",
+        "template",
+        "transmission"
+      ]
+    },
+    {
+      "id": "S39",
+      "taskId": "T2",
+      "comparison": {
+        "normalization": {
+          "seen": true,
+          "local": false,
+          "seenFields": [
+            "title",
+            "url",
+            "original_url"
+          ],
+          "retry": true,
+          "maxRetries": 3,
+          "retrySeconds": 3600,
+          "exponential": true,
+          "movies": false,
+          "strictMovies": false,
+          "localMovies": false
+        },
+        "stages": [
+          [
+            [
+              "metainfo_quality",
+              "Undecided",
+              "Undecided"
+            ],
+            [
+              "series",
+              "Undecided",
+              "Undecided"
+            ],
+            [
+              "seen",
+              "Undecided",
+              "Undecided"
+            ],
+            [
+              "retry_failed",
+              "Undecided",
+              "Rejected"
+            ]
+          ]
+        ],
+        "qualityRules": [
+          []
+        ],
+        "decisions": [
+          "Rejected"
+        ],
+        "series": [
+          true
+        ],
+        "provisional": [
+          false
+        ],
+        "deferred": [
+          []
+        ]
+      },
+      "templateIds": [
+        "P2",
+        "P3"
+      ],
+      "effectivePlugins": [
+        "content_filter",
+        "notify",
+        "quality",
+        "retry_failed",
+        "rss",
+        "series",
+        "template",
+        "transmission"
+      ]
+    },
+    {
+      "id": "S40",
+      "taskId": "T2",
+      "comparison": {
+        "normalization": {
+          "seen": true,
+          "local": false,
+          "seenFields": [
+            "title",
+            "url",
+            "original_url"
+          ],
+          "retry": true,
+          "maxRetries": 3,
+          "retrySeconds": 3600,
+          "exponential": true,
+          "movies": false,
+          "strictMovies": false,
+          "localMovies": false
+        },
+        "stages": [
+          [
+            [
+              "metainfo_quality",
+              "Undecided",
+              "Undecided"
+            ],
+            [
+              "series",
+              "Undecided",
+              "Undecided"
+            ],
+            [
+              "seen",
+              "Undecided",
+              "Rejected"
+            ]
+          ]
+        ],
+        "qualityRules": [
+          []
+        ],
+        "decisions": [
+          "Rejected"
+        ],
+        "series": [
+          true
+        ],
+        "provisional": [
+          false
+        ],
+        "deferred": [
+          []
+        ]
+      },
+      "templateIds": [
+        "P2",
+        "P3"
+      ],
+      "effectivePlugins": [
+        "content_filter",
+        "notify",
+        "quality",
+        "retry_failed",
+        "rss",
+        "series",
+        "template",
+        "transmission"
+      ]
+    },
+    {
+      "id": "S41",
+      "taskId": "T2",
+      "comparison": {
+        "normalization": {
+          "seen": true,
+          "local": true,
+          "seenFields": [
+            "title",
+            "url",
+            "original_url"
+          ],
+          "retry": true,
+          "maxRetries": 3,
+          "retrySeconds": 3600,
+          "exponential": true,
+          "movies": false,
+          "strictMovies": false,
+          "localMovies": false
+        },
+        "stages": [
+          [
+            [
+              "metainfo_quality",
+              "Undecided",
+              "Undecided"
+            ],
+            [
+              "series",
+              "Undecided",
+              "Undecided"
+            ],
+            [
+              "seen",
+              "Undecided",
+              "Undecided"
+            ],
+            [
+              "retry_failed",
+              "Undecided",
+              "Undecided"
+            ],
+            [
+              "quality",
+              "Undecided",
+              "Undecided"
+            ]
+          ]
+        ],
+        "qualityRules": [
+          [
+            "Q1"
+          ]
+        ],
+        "decisions": [
+          "Undecided"
+        ],
+        "series": [
+          true
+        ],
+        "provisional": [
+          false
+        ],
+        "deferred": [
+          []
+        ]
+      },
+      "templateIds": [
+        "P2",
+        "P3"
+      ],
+      "effectivePlugins": [
+        "content_filter",
+        "notify",
+        "quality",
+        "retry_failed",
+        "rss",
+        "seen",
+        "series",
+        "template",
+        "transmission"
+      ]
+    },
+    {
+      "id": "S42",
+      "taskId": "T2",
+      "comparison": {
+        "normalization": {
+          "seen": true,
+          "local": true,
+          "seenFields": [
+            "title",
+            "url",
+            "original_url"
+          ],
+          "retry": true,
+          "maxRetries": 3,
+          "retrySeconds": 3600,
+          "exponential": true,
+          "movies": false,
+          "strictMovies": false,
+          "localMovies": false
+        },
+        "stages": [
+          [
+            [
+              "metainfo_quality",
+              "Undecided",
+              "Undecided"
+            ],
+            [
+              "series",
+              "Undecided",
+              "Undecided"
+            ],
+            [
+              "seen",
+              "Undecided",
+              "Rejected"
+            ]
+          ]
+        ],
+        "qualityRules": [
+          []
+        ],
+        "decisions": [
+          "Rejected"
+        ],
+        "series": [
+          true
+        ],
+        "provisional": [
+          false
+        ],
+        "deferred": [
+          []
+        ]
+      },
+      "templateIds": [
+        "P2",
+        "P3"
+      ],
+      "effectivePlugins": [
+        "content_filter",
+        "notify",
+        "quality",
+        "retry_failed",
+        "rss",
+        "seen",
+        "series",
+        "template",
+        "transmission"
+      ]
+    },
+    {
+      "id": "S43",
+      "taskId": "T2",
+      "comparison": {
+        "normalization": {
+          "seen": true,
+          "local": false,
+          "seenFields": [
+            "title",
+            "url",
+            "original_url"
+          ],
+          "retry": true,
+          "maxRetries": 3,
+          "retrySeconds": 3600,
+          "exponential": true,
+          "movies": false,
+          "strictMovies": false,
+          "localMovies": false
+        },
+        "stages": [
+          [
+            [
+              "rss",
+              "Undecided",
+              "Undecided"
+            ],
+            [
+              "metainfo_quality",
+              "Undecided",
+              "Undecided"
+            ],
+            [
+              "series",
+              "Undecided",
+              "Undecided"
+            ],
+            [
+              "seen",
+              "Undecided",
+              "Undecided"
+            ],
+            [
+              "retry_failed",
+              "Undecided",
+              "Undecided"
+            ],
+            [
+              "quality",
+              "Undecided",
+              "Undecided"
+            ]
+          ]
+        ],
+        "qualityRules": [
+          [
+            "Q1"
+          ]
+        ],
+        "decisions": [
+          "Undecided"
+        ],
+        "series": [
+          true
+        ],
+        "provisional": [
+          false
+        ],
+        "deferred": [
+          []
+        ]
+      },
+      "templateIds": [
+        "P2",
+        "P3"
+      ],
+      "effectivePlugins": [
+        "content_filter",
+        "notify",
+        "quality",
+        "retry_failed",
+        "rss",
+        "series",
+        "template",
+        "transmission"
+      ]
+    },
+    {
+      "id": "S50",
+      "taskId": "T2",
+      "comparison": {
+        "normalization": {
+          "seen": true,
+          "local": false,
+          "seenFields": [
+            "title",
+            "url",
+            "original_url"
+          ],
+          "retry": true,
+          "maxRetries": 3,
+          "retrySeconds": 3600,
+          "exponential": true,
+          "movies": false,
+          "strictMovies": false,
+          "localMovies": false
+        },
+        "stages": [
+          [
+            [
+              "metainfo_quality",
+              "Undecided",
+              "Undecided"
+            ],
+            [
+              "series",
+              "Undecided",
+              "Undecided"
+            ],
+            [
+              "seen",
+              "Undecided",
+              "Undecided"
+            ],
+            [
+              "retry_failed",
+              "Undecided",
+              "Undecided"
+            ],
+            [
+              "quality",
+              "Undecided",
+              "Undecided"
+            ]
+          ]
+        ],
+        "qualityRules": [
+          [
+            "Q1"
+          ]
+        ],
+        "decisions": [
+          "Undecided"
+        ],
+        "series": [
+          true
+        ],
+        "provisional": [
+          false
+        ],
+        "deferred": [
+          []
+        ]
+      },
+      "templateIds": [
+        "P2",
+        "P3"
+      ],
+      "effectivePlugins": [
+        "content_filter",
+        "notify",
+        "quality",
+        "retry_failed",
+        "rss",
+        "series",
+        "template",
+        "transmission"
+      ]
+    },
+    {
+      "id": "S51",
+      "taskId": "T2",
+      "comparison": {
+        "normalization": {
+          "seen": true,
+          "local": false,
+          "seenFields": [
+            "title",
+            "url",
+            "original_url"
+          ],
+          "retry": true,
+          "maxRetries": 3,
+          "retrySeconds": 3600,
+          "exponential": true,
+          "movies": false,
+          "strictMovies": false,
+          "localMovies": false
+        },
+        "stages": [
+          [
+            [
+              "metainfo_quality",
+              "Undecided",
+              "Undecided"
+            ],
+            [
+              "series",
+              "Undecided",
+              "Undecided"
+            ],
+            [
+              "seen",
+              "Undecided",
+              "Undecided"
+            ],
+            [
+              "retry_failed",
+              "Undecided",
+              "Undecided"
+            ],
+            [
+              "quality",
+              "Undecided",
+              "Undecided"
+            ]
+          ]
+        ],
+        "qualityRules": [
+          [
+            "Q1"
+          ]
+        ],
+        "decisions": [
+          "Undecided"
+        ],
+        "series": [
+          true
+        ],
+        "provisional": [
+          false
+        ],
+        "deferred": [
+          []
+        ]
+      },
+      "templateIds": [
+        "P2",
+        "P3"
+      ],
+      "effectivePlugins": [
+        "content_filter",
+        "notify",
+        "quality",
+        "retry_failed",
+        "rss",
+        "series",
+        "template",
+        "transmission"
+      ]
+    },
+    {
+      "id": "S52",
+      "taskId": "T2",
+      "comparison": {
+        "normalization": {
+          "seen": true,
+          "local": false,
+          "seenFields": [
+            "title",
+            "url",
+            "original_url"
+          ],
+          "retry": true,
+          "maxRetries": 3,
+          "retrySeconds": 3600,
+          "exponential": true,
+          "movies": false,
+          "strictMovies": false,
+          "localMovies": false
+        },
+        "stages": [
+          [
+            [
+              "metainfo_quality",
+              "Undecided",
+              "Undecided"
+            ],
+            [
+              "series",
+              "Undecided",
+              "Undecided"
+            ],
+            [
+              "seen",
+              "Undecided",
+              "Undecided"
+            ],
+            [
+              "retry_failed",
+              "Undecided",
+              "Undecided"
+            ],
+            [
+              "quality",
+              "Undecided",
+              "Undecided"
+            ]
+          ]
+        ],
+        "qualityRules": [
+          [
+            "Q1"
+          ]
+        ],
+        "decisions": [
+          "Undecided"
+        ],
+        "series": [
+          false
+        ],
+        "provisional": [
+          false
+        ],
+        "deferred": [
+          []
+        ]
+      },
+      "templateIds": [
+        "P2",
+        "P3"
+      ],
+      "effectivePlugins": [
+        "content_filter",
+        "notify",
+        "quality",
+        "retry_failed",
+        "rss",
+        "series",
+        "template",
+        "transmission"
+      ]
+    },
+    {
+      "id": "S53",
+      "taskId": "T2",
+      "comparison": {
+        "normalization": {
+          "seen": true,
+          "local": false,
+          "seenFields": [
+            "title",
+            "url",
+            "original_url"
+          ],
+          "retry": true,
+          "maxRetries": 3,
+          "retrySeconds": 3600,
+          "exponential": true,
+          "movies": false,
+          "strictMovies": false,
+          "localMovies": false
+        },
+        "stages": [
+          [
+            [
+              "metainfo_quality",
+              "Undecided",
+              "Undecided"
+            ],
+            [
+              "series",
+              "Undecided",
+              "Undecided"
+            ],
+            [
+              "seen",
+              "Undecided",
+              "Undecided"
+            ],
+            [
+              "retry_failed",
+              "Undecided",
+              "Undecided"
+            ],
+            [
+              "quality",
+              "Undecided",
+              "Undecided"
+            ]
+          ]
+        ],
+        "qualityRules": [
+          [
+            "Q1"
+          ]
+        ],
+        "decisions": [
+          "Undecided"
+        ],
+        "series": [
+          true
+        ],
+        "provisional": [
+          false
+        ],
+        "deferred": [
+          []
+        ]
+      },
+      "templateIds": [
+        "P2",
+        "P3"
+      ],
+      "effectivePlugins": [
+        "content_filter",
+        "notify",
+        "quality",
+        "retry_failed",
+        "rss",
+        "series",
+        "template",
+        "transmission"
+      ]
+    },
+    {
+      "id": "S54",
+      "taskId": "T2",
+      "comparison": {
+        "normalization": {
+          "seen": true,
+          "local": false,
+          "seenFields": [
+            "title",
+            "url",
+            "original_url"
+          ],
+          "retry": true,
+          "maxRetries": 3,
+          "retrySeconds": 3600,
+          "exponential": true,
+          "movies": false,
+          "strictMovies": false,
+          "localMovies": false
+        },
+        "stages": [
+          [
+            [
+              "metainfo_quality",
+              "Accepted",
+              "Accepted"
+            ],
+            [
+              "series",
+              "Accepted",
+              "Accepted"
+            ],
+            [
+              "seen",
+              "Accepted",
+              "Accepted"
+            ],
+            [
+              "retry_failed",
+              "Accepted",
+              "Accepted"
+            ],
+            [
+              "quality",
+              "Accepted",
+              "Accepted"
+            ],
+            [
+              "content_filter",
+              "Accepted",
+              "Accepted"
+            ]
+          ]
+        ],
+        "qualityRules": [
+          [
+            "Q1"
+          ]
+        ],
+        "decisions": [
+          "Accepted"
+        ],
+        "series": [
+          true
+        ],
+        "provisional": [
+          false
+        ],
+        "deferred": [
+          []
+        ]
+      },
+      "templateIds": [
+        "P2",
+        "P3"
+      ],
+      "effectivePlugins": [
+        "content_filter",
+        "notify",
+        "quality",
+        "retry_failed",
+        "rss",
+        "series",
+        "template",
+        "transmission"
+      ]
+    },
+    {
+      "id": "S55",
+      "taskId": "T2",
+      "comparison": {
+        "normalization": {
+          "seen": true,
+          "local": false,
+          "seenFields": [
+            "title",
+            "url",
+            "original_url"
+          ],
+          "retry": true,
+          "maxRetries": 3,
+          "retrySeconds": 3600,
+          "exponential": true,
+          "movies": false,
+          "strictMovies": false,
+          "localMovies": false
+        },
+        "stages": [
+          [
+            [
+              "metainfo_quality",
+              "Accepted",
+              "Accepted"
+            ],
+            [
+              "series",
+              "Accepted",
+              "Accepted"
+            ],
+            [
+              "seen",
+              "Accepted",
+              "Accepted"
+            ],
+            [
+              "retry_failed",
+              "Accepted",
+              "Accepted"
+            ],
+            [
+              "quality",
+              "Accepted",
+              "Accepted"
+            ],
+            [
+              "content_filter",
+              "Accepted",
+              "Rejected"
+            ]
+          ]
+        ],
+        "qualityRules": [
+          [
+            "Q1"
+          ]
+        ],
+        "decisions": [
+          "Rejected"
+        ],
+        "series": [
+          true
+        ],
+        "provisional": [
+          true
+        ],
+        "deferred": [
+          [
+            "RememberRejection",
+            "Rerun"
+          ]
+        ]
+      },
+      "templateIds": [
+        "P2",
+        "P3"
+      ],
+      "effectivePlugins": [
+        "content_filter",
+        "notify",
+        "quality",
+        "retry_failed",
+        "rss",
+        "series",
+        "template",
+        "transmission"
+      ]
+    },
+    {
+      "id": "S56",
+      "taskId": "T2",
+      "comparison": {
+        "normalization": {
+          "seen": true,
+          "local": false,
+          "seenFields": [
+            "title",
+            "url",
+            "original_url"
+          ],
+          "retry": true,
+          "maxRetries": 3,
+          "retrySeconds": 3600,
+          "exponential": true,
+          "movies": false,
+          "strictMovies": false,
+          "localMovies": false
+        },
+        "stages": [
+          [
+            [
+              "metainfo_quality",
+              "Undecided",
+              "Undecided"
+            ],
+            [
+              "series",
+              "Undecided",
+              "Undecided"
+            ],
+            [
+              "seen",
+              "Undecided",
+              "Undecided"
+            ],
+            [
+              "retry_failed",
+              "Undecided",
+              "Undecided"
+            ],
+            [
+              "quality",
+              "Undecided",
+              "Undecided"
+            ]
+          ]
+        ],
+        "qualityRules": [
+          [
+            "Q1"
+          ]
+        ],
+        "decisions": [
+          "Undecided"
+        ],
+        "series": [
+          true
+        ],
+        "provisional": [
+          false
+        ],
+        "deferred": [
+          []
+        ]
+      },
+      "templateIds": [
+        "P2",
+        "P3"
+      ],
+      "effectivePlugins": [
+        "content_filter",
+        "notify",
+        "quality",
+        "retry_failed",
+        "rss",
+        "series",
+        "template",
+        "transmission"
+      ]
+    },
+    {
+      "id": "S57",
+      "taskId": "T2",
+      "comparison": {
+        "normalization": {
+          "seen": true,
+          "local": false,
+          "seenFields": [
+            "title",
+            "url",
+            "original_url"
+          ],
+          "retry": true,
+          "maxRetries": 3,
+          "retrySeconds": 3600,
+          "exponential": true,
+          "movies": false,
+          "strictMovies": false,
+          "localMovies": false
+        },
+        "stages": [
+          [
+            [
+              "metainfo_quality",
+              "Undecided",
+              "Undecided"
+            ],
+            [
+              "series",
+              "Undecided",
+              "Undecided"
+            ],
+            [
+              "seen",
+              "Undecided",
+              "Undecided"
+            ],
+            [
+              "retry_failed",
+              "Undecided",
+              "Undecided"
+            ],
+            [
+              "quality",
+              "Undecided",
+              "Undecided"
+            ]
+          ]
+        ],
+        "qualityRules": [
+          [
+            "Q1"
+          ]
+        ],
+        "decisions": [
+          "Undecided"
+        ],
+        "series": [
+          true
+        ],
+        "provisional": [
+          false
+        ],
+        "deferred": [
+          []
+        ]
+      },
+      "templateIds": [
+        "P3",
+        "P2"
+      ],
+      "effectivePlugins": [
+        "content_filter",
+        "notify",
+        "quality",
+        "retry_failed",
+        "rss",
+        "series",
+        "template",
+        "transmission"
+      ]
+    },
+    {
+      "id": "S58",
+      "taskId": "T2",
+      "comparison": {
+        "normalization": {
+          "seen": true,
+          "local": false,
+          "seenFields": [
+            "title",
+            "url",
+            "original_url"
+          ],
+          "retry": true,
+          "maxRetries": 3,
+          "retrySeconds": 3600,
+          "exponential": true,
+          "movies": false,
+          "strictMovies": false,
+          "localMovies": false
+        },
+        "stages": [
+          [
+            [
+              "metainfo_quality",
+              "Undecided",
+              "Undecided"
+            ],
+            [
+              "seen",
+              "Undecided",
+              "Undecided"
+            ],
+            [
+              "retry_failed",
+              "Undecided",
+              "Undecided"
+            ]
+          ]
+        ],
+        "qualityRules": [
+          []
+        ],
+        "decisions": [
+          "Undecided"
+        ],
+        "series": [
+          null
+        ],
+        "provisional": [
+          false
+        ],
+        "deferred": [
+          []
+        ]
+      },
+      "templateIds": [
+        "P2"
+      ],
+      "effectivePlugins": [
+        "content_filter",
+        "notify",
+        "rss",
+        "template"
+      ]
+    },
+    {
+      "id": "S63",
+      "taskId": "T2",
+      "comparison": {
+        "normalization": {
+          "seen": true,
+          "local": false,
+          "seenFields": [
+            "title",
+            "url",
+            "original_url"
+          ],
+          "retry": true,
+          "maxRetries": 3,
+          "retrySeconds": 3600,
+          "exponential": true,
+          "movies": false,
+          "strictMovies": false,
+          "localMovies": false
+        },
+        "stages": [
+          [
+            [
+              "metainfo_quality",
+              "Accepted",
+              "Accepted"
+            ],
+            [
+              "series",
+              "Accepted",
+              "Accepted"
+            ],
+            [
+              "seen",
+              "Accepted",
+              "Accepted"
+            ],
+            [
+              "retry_failed",
+              "Accepted",
+              "Accepted"
+            ],
+            [
+              "quality",
+              "Accepted",
+              "Accepted"
+            ],
+            [
+              "content_filter",
+              "Accepted",
+              "Accepted"
+            ]
+          ]
+        ],
+        "qualityRules": [
+          [
+            "Q1"
+          ]
+        ],
+        "decisions": [
+          "Accepted"
+        ],
+        "series": [
+          true
+        ],
+        "provisional": [
+          false
+        ],
+        "deferred": [
+          []
+        ]
+      },
+      "templateIds": [
+        "P2",
+        "P3"
+      ],
+      "effectivePlugins": [
+        "content_filter",
+        "notify",
+        "quality",
+        "retry_failed",
+        "rss",
+        "series",
+        "template",
+        "transmission"
+      ]
+    }
+  ]
+}

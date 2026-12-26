@@ -1,0 +1,1300 @@
+{
+  "profile": "offline-scenario-matrix-v1",
+  "scenarios": [
+    {
+      "id": "S01",
+      "taskId": "T1",
+      "category": "new-empty-state",
+      "scope": "synthetic-full-structure",
+      "sourceVerified": true,
+      "configuration": "configurations/full-structure.synthetic.yml",
+      "input": "inputs/S01.xml",
+      "inputFormat": "feed",
+      "state": "state/S01.json",
+      "evaluationTime": "2026-10-24T12:00:00Z",
+      "earlyFilterOrder": "seen-first",
+      "assertions": {
+        "decisions": [
+          "Undecided"
+        ],
+        "codes": [],
+        "provisional": null
+      }
+    },
+    {
+      "id": "S02",
+      "taskId": "T1",
+      "category": "previously-seen",
+      "scope": "synthetic-full-structure",
+      "sourceVerified": true,
+      "configuration": "configurations/full-structure.synthetic.yml",
+      "input": "inputs/S02.json",
+      "inputFormat": "entries",
+      "state": "state/S02.json",
+      "evaluationTime": "2026-10-24T12:00:00Z",
+      "earlyFilterOrder": "seen-first",
+      "assertions": {
+        "decisions": [
+          "Rejected"
+        ],
+        "codes": [],
+        "provisional": null
+      }
+    },
+    {
+      "id": "S03",
+      "taskId": "T1",
+      "category": "quality-match",
+      "scope": "synthetic-full-structure",
+      "sourceVerified": true,
+      "configuration": "configurations/full-structure.synthetic.yml",
+      "input": "inputs/S02.json",
+      "inputFormat": "entries",
+      "state": "state/S01.json",
+      "evaluationTime": "2026-10-24T12:00:00Z",
+      "earlyFilterOrder": "seen-first",
+      "assertions": {
+        "decisions": [
+          "Undecided"
+        ],
+        "codes": [],
+        "provisional": null
+      }
+    },
+    {
+      "id": "S04",
+      "taskId": "T1",
+      "category": "unknown-quality-metadata",
+      "scope": "synthetic-full-structure",
+      "sourceVerified": true,
+      "configuration": "configurations/full-structure.synthetic.yml",
+      "input": "inputs/S04.json",
+      "inputFormat": "entries",
+      "state": "state/S01.json",
+      "evaluationTime": "2026-10-24T12:00:00Z",
+      "earlyFilterOrder": "seen-first",
+      "assertions": {
+        "decisions": [
+          "Rejected"
+        ],
+        "codes": [],
+        "provisional": null
+      }
+    },
+    {
+      "id": "S05",
+      "taskId": "T1",
+      "category": "quality-reject",
+      "scope": "synthetic-full-structure",
+      "sourceVerified": true,
+      "configuration": "configurations/full-structure.synthetic.yml",
+      "input": "inputs/S05.xml",
+      "inputFormat": "feed",
+      "state": "state/S01.json",
+      "evaluationTime": "2026-10-24T12:00:00Z",
+      "earlyFilterOrder": "seen-first",
+      "assertions": {
+        "decisions": [
+          "Rejected"
+        ],
+        "codes": [],
+        "provisional": null
+      }
+    },
+    {
+      "id": "S06",
+      "taskId": "T1",
+      "category": "missing-feed-metadata",
+      "scope": "synthetic-full-structure",
+      "sourceVerified": true,
+      "configuration": "configurations/full-structure.synthetic.yml",
+      "input": "inputs/S06.xml",
+      "inputFormat": "feed",
+      "state": "state/S01.json",
+      "evaluationTime": "2026-10-24T12:00:00Z",
+      "earlyFilterOrder": "seen-first",
+      "assertions": {
+        "decisions": [],
+        "codes": [],
+        "provisional": null
+      }
+    },
+    {
+      "id": "S07",
+      "taskId": "T1",
+      "category": "retry-wait",
+      "scope": "synthetic-full-structure",
+      "sourceVerified": true,
+      "configuration": "configurations/full-structure.synthetic.yml",
+      "input": "inputs/S02.json",
+      "inputFormat": "entries",
+      "state": "state/S07.json",
+      "evaluationTime": "2026-10-24T12:00:00Z",
+      "earlyFilterOrder": "seen-first",
+      "assertions": {
+        "decisions": [
+          "Rejected"
+        ],
+        "codes": [],
+        "provisional": null
+      }
+    },
+    {
+      "id": "S08",
+      "taskId": "T1",
+      "category": "retry-clock-boundary",
+      "scope": "synthetic-full-structure",
+      "sourceVerified": true,
+      "configuration": "configurations/full-structure.synthetic.yml",
+      "input": "inputs/S02.json",
+      "inputFormat": "entries",
+      "state": "state/S08.json",
+      "evaluationTime": "2026-10-24T12:00:00Z",
+      "earlyFilterOrder": "seen-first",
+      "assertions": {
+        "decisions": [
+          "Undecided"
+        ],
+        "codes": [],
+        "provisional": null
+      }
+    },
+    {
+      "id": "S09",
+      "taskId": "T1",
+      "category": "retry-exhausted",
+      "scope": "synthetic-full-structure",
+      "sourceVerified": true,
+      "configuration": "configurations/full-structure.synthetic.yml",
+      "input": "inputs/S02.json",
+      "inputFormat": "entries",
+      "state": "state/S09.json",
+      "evaluationTime": "2026-10-24T12:00:00Z",
+      "earlyFilterOrder": "seen-first",
+      "assertions": {
+        "decisions": [
+          "Rejected"
+        ],
+        "codes": [],
+        "provisional": null
+      }
+    },
+    {
+      "id": "S10",
+      "taskId": "T1",
+      "category": "simultaneous-filters",
+      "scope": "synthetic-full-structure",
+      "sourceVerified": true,
+      "configuration": "configurations/full-structure.synthetic.yml",
+      "input": "inputs/S02.json",
+      "inputFormat": "entries",
+      "state": "state/S10.json",
+      "evaluationTime": "2026-10-24T12:00:00Z",
+      "earlyFilterOrder": "seen-first",
+      "assertions": {
+        "decisions": [
+          "Rejected"
+        ],
+        "codes": [],
+        "provisional": null
+      }
+    },
+    {
+      "id": "S11",
+      "taskId": "T1",
+      "category": "local-other-task",
+      "scope": "template-variant",
+      "sourceVerified": true,
+      "configuration": "configurations/S11.synthetic.yml",
+      "input": "inputs/S02.json",
+      "inputFormat": "entries",
+      "state": "state/S11.json",
+      "evaluationTime": "2026-10-24T12:00:00Z",
+      "earlyFilterOrder": "seen-first",
+      "assertions": {
+        "decisions": [
+          "Undecided"
+        ],
+        "codes": [],
+        "provisional": null
+      }
+    },
+    {
+      "id": "S12",
+      "taskId": "T1",
+      "category": "local-selected-task",
+      "scope": "template-variant",
+      "sourceVerified": true,
+      "configuration": "configurations/S11.synthetic.yml",
+      "input": "inputs/S02.json",
+      "inputFormat": "entries",
+      "state": "state/S02.json",
+      "evaluationTime": "2026-10-24T12:00:00Z",
+      "earlyFilterOrder": "seen-first",
+      "assertions": {
+        "decisions": [
+          "Rejected"
+        ],
+        "codes": [],
+        "provisional": null
+      }
+    },
+    {
+      "id": "S13",
+      "taskId": "T1",
+      "category": "atom-input",
+      "scope": "synthetic-full-structure",
+      "sourceVerified": true,
+      "configuration": "configurations/full-structure.synthetic.yml",
+      "input": "inputs/S13.xml",
+      "inputFormat": "feed",
+      "state": "state/S01.json",
+      "evaluationTime": "2026-10-24T12:00:00Z",
+      "earlyFilterOrder": "seen-first",
+      "assertions": {
+        "decisions": [
+          "Undecided"
+        ],
+        "codes": [],
+        "provisional": null
+      }
+    },
+    {
+      "id": "S14",
+      "taskId": "T1",
+      "category": "missing-state",
+      "scope": "synthetic-full-structure",
+      "sourceVerified": false,
+      "configuration": "configurations/full-structure.synthetic.yml",
+      "input": "inputs/S02.json",
+      "inputFormat": "entries",
+      "state": "state/S14.json",
+      "evaluationTime": "2026-10-24T12:00:00Z",
+      "earlyFilterOrder": "seen-first",
+      "assertions": {
+        "decisions": [
+          "Blocked"
+        ],
+        "codes": [
+          "complete-synthetic-state-required"
+        ],
+        "provisional": null
+      }
+    },
+    {
+      "id": "S15",
+      "taskId": "T1",
+      "category": "missing-tie-order",
+      "scope": "synthetic-full-structure",
+      "sourceVerified": false,
+      "configuration": "configurations/full-structure.synthetic.yml",
+      "input": "inputs/S02.json",
+      "inputFormat": "entries",
+      "state": "state/S01.json",
+      "evaluationTime": "2026-10-24T12:00:00Z",
+      "earlyFilterOrder": null,
+      "assertions": {
+        "decisions": [
+          "Blocked"
+        ],
+        "codes": [
+          "equal-priority-order-required"
+        ],
+        "provisional": null
+      }
+    },
+    {
+      "id": "S16",
+      "taskId": "T1",
+      "category": "unsupported-quality",
+      "scope": "unsupported-variant",
+      "sourceVerified": false,
+      "configuration": "configurations/S16.synthetic.yml",
+      "input": "inputs/S02.json",
+      "inputFormat": "entries",
+      "state": "state/S01.json",
+      "evaluationTime": "2026-10-24T12:00:00Z",
+      "earlyFilterOrder": "seen-first",
+      "assertions": {
+        "decisions": [
+          "Unsupported"
+        ],
+        "codes": [
+          "unsupported-plugin-configuration"
+        ],
+        "provisional": null
+      }
+    },
+    {
+      "id": "S17",
+      "taskId": "T1",
+      "category": "unknown-root",
+      "scope": "synthetic-full-structure",
+      "sourceVerified": false,
+      "configuration": "configurations/S17.synthetic.yml",
+      "input": "inputs/S02.json",
+      "inputFormat": "entries",
+      "state": "state/S01.json",
+      "evaluationTime": "2026-10-24T12:00:00Z",
+      "earlyFilterOrder": "seen-first",
+      "assertions": {
+        "decisions": [
+          "Blocked"
+        ],
+        "codes": [
+          "root-sections-not-evaluated"
+        ],
+        "provisional": null
+      }
+    },
+    {
+      "id": "S18",
+      "taskId": "T1",
+      "category": "missing-template",
+      "scope": "template-variant",
+      "sourceVerified": false,
+      "configuration": "configurations/S18.synthetic.yml",
+      "input": "inputs/S02.json",
+      "inputFormat": "entries",
+      "state": "state/S01.json",
+      "evaluationTime": "2026-10-24T12:00:00Z",
+      "earlyFilterOrder": "seen-first",
+      "assertions": {
+        "decisions": [],
+        "codes": [
+          "missing-template-reference"
+        ],
+        "provisional": null
+      }
+    },
+    {
+      "id": "S19",
+      "taskId": "T1",
+      "category": "ambiguous-state-with-missing-metadata",
+      "scope": "synthetic-full-structure",
+      "sourceVerified": false,
+      "configuration": "configurations/full-structure.synthetic.yml",
+      "input": "inputs/S19.json",
+      "inputFormat": "entries",
+      "state": "state/S19.json",
+      "evaluationTime": "2026-10-24T12:00:00Z",
+      "earlyFilterOrder": "seen-first",
+      "assertions": {
+        "decisions": [
+          "Unsupported",
+          "Blocked"
+        ],
+        "codes": [
+          "missing-title",
+          "ambiguous-or-missing-state"
+        ],
+        "provisional": null
+      }
+    },
+    {
+      "id": "S20",
+      "taskId": "T1",
+      "category": "series-plugin-not-applicable",
+      "scope": "synthetic-full-structure",
+      "sourceVerified": true,
+      "configuration": "configurations/full-structure.synthetic.yml",
+      "input": "inputs/S20.json",
+      "inputFormat": "entries",
+      "state": "state/S01.json",
+      "evaluationTime": "2026-10-24T12:00:00Z",
+      "earlyFilterOrder": "seen-first",
+      "assertions": {
+        "decisions": [
+          "Undecided"
+        ],
+        "codes": [],
+        "provisional": null
+      }
+    },
+    {
+      "id": "S21",
+      "taskId": "T1",
+      "category": "content-plugin-not-applicable",
+      "scope": "synthetic-full-structure",
+      "sourceVerified": true,
+      "configuration": "configurations/full-structure.synthetic.yml",
+      "input": "inputs/S21.json",
+      "inputFormat": "entries",
+      "state": "state/S01.json",
+      "evaluationTime": "2026-10-24T12:00:00Z",
+      "earlyFilterOrder": "seen-first",
+      "assertions": {
+        "decisions": [
+          "Accepted"
+        ],
+        "codes": [],
+        "provisional": null
+      }
+    },
+    {
+      "id": "S22",
+      "taskId": "T1",
+      "category": "previously-seen-movie",
+      "scope": "synthetic-full-structure",
+      "sourceVerified": true,
+      "configuration": "configurations/full-structure.synthetic.yml",
+      "input": "inputs/S22.json",
+      "inputFormat": "entries",
+      "state": "state/S22.json",
+      "evaluationTime": "2026-10-24T12:00:00Z",
+      "earlyFilterOrder": "seen-first",
+      "assertions": {
+        "decisions": [
+          "Rejected"
+        ],
+        "codes": [],
+        "provisional": null
+      }
+    },
+    {
+      "id": "S23",
+      "taskId": "T1",
+      "category": "rss-movie-metadata",
+      "scope": "synthetic-full-structure",
+      "sourceVerified": true,
+      "configuration": "configurations/S23.synthetic.yml",
+      "input": "inputs/S01.xml",
+      "inputFormat": "feed",
+      "state": "state/S22.json",
+      "evaluationTime": "2026-10-24T12:00:00Z",
+      "earlyFilterOrder": "seen-first",
+      "assertions": {
+        "decisions": [
+          "Rejected"
+        ],
+        "codes": [],
+        "provisional": null
+      }
+    },
+    {
+      "id": "S24",
+      "taskId": "T1",
+      "category": "strict-movie-metadata-missing",
+      "scope": "synthetic-full-structure",
+      "sourceVerified": true,
+      "configuration": "configurations/S24.synthetic.yml",
+      "input": "inputs/S02.json",
+      "inputFormat": "entries",
+      "state": "state/S01.json",
+      "evaluationTime": "2026-10-24T12:00:00Z",
+      "earlyFilterOrder": "seen-first",
+      "assertions": {
+        "decisions": [
+          "Rejected"
+        ],
+        "codes": [],
+        "provisional": null
+      }
+    },
+    {
+      "id": "S25",
+      "taskId": "T1",
+      "category": "typed-movie-ids",
+      "scope": "synthetic-full-structure",
+      "sourceVerified": true,
+      "configuration": "configurations/full-structure.synthetic.yml",
+      "input": "inputs/S25.json",
+      "inputFormat": "entries",
+      "state": "state/S01.json",
+      "evaluationTime": "2026-10-24T12:00:00Z",
+      "earlyFilterOrder": "seen-first",
+      "assertions": {
+        "decisions": [
+          "Accepted",
+          "Accepted"
+        ],
+        "codes": [],
+        "provisional": null
+      }
+    },
+    {
+      "id": "S26",
+      "taskId": "T1",
+      "category": "accepted-movie-duplicates",
+      "scope": "synthetic-full-structure",
+      "sourceVerified": true,
+      "configuration": "configurations/full-structure.synthetic.yml",
+      "input": "inputs/S26.json",
+      "inputFormat": "entries",
+      "state": "state/S01.json",
+      "evaluationTime": "2026-10-24T12:00:00Z",
+      "earlyFilterOrder": "seen-first",
+      "assertions": {
+        "decisions": [
+          "Accepted",
+          "Rejected"
+        ],
+        "codes": [],
+        "provisional": null
+      }
+    },
+    {
+      "id": "S27",
+      "taskId": "T1",
+      "category": "template-precedence",
+      "scope": "template-variant",
+      "sourceVerified": true,
+      "configuration": "configurations/S27.synthetic.yml",
+      "input": "inputs/S02.json",
+      "inputFormat": "entries",
+      "state": "state/S01.json",
+      "evaluationTime": "2026-10-24T12:00:00Z",
+      "earlyFilterOrder": "seen-first",
+      "assertions": {
+        "decisions": [
+          "Rejected"
+        ],
+        "codes": [],
+        "provisional": null
+      }
+    },
+    {
+      "id": "S28",
+      "taskId": "T1",
+      "category": "template-reversed",
+      "scope": "template-variant",
+      "sourceVerified": true,
+      "configuration": "configurations/S28.synthetic.yml",
+      "input": "inputs/S02.json",
+      "inputFormat": "entries",
+      "state": "state/S01.json",
+      "evaluationTime": "2026-10-24T12:00:00Z",
+      "earlyFilterOrder": "seen-first",
+      "assertions": {
+        "decisions": [
+          "Undecided"
+        ],
+        "codes": [],
+        "provisional": null
+      }
+    },
+    {
+      "id": "S29",
+      "taskId": "T1",
+      "category": "template-duplicates",
+      "scope": "template-variant",
+      "sourceVerified": true,
+      "configuration": "configurations/S29.synthetic.yml",
+      "input": "inputs/S02.json",
+      "inputFormat": "entries",
+      "state": "state/S01.json",
+      "evaluationTime": "2026-10-24T12:00:00Z",
+      "earlyFilterOrder": "seen-first",
+      "assertions": {
+        "decisions": [
+          "Undecided"
+        ],
+        "codes": [],
+        "provisional": null
+      }
+    },
+    {
+      "id": "S30",
+      "taskId": "T1",
+      "category": "template-disabled",
+      "scope": "template-variant",
+      "sourceVerified": true,
+      "configuration": "configurations/S30.synthetic.yml",
+      "input": "inputs/S02.json",
+      "inputFormat": "entries",
+      "state": "state/S01.json",
+      "evaluationTime": "2026-10-24T12:00:00Z",
+      "earlyFilterOrder": "seen-first",
+      "assertions": {
+        "decisions": [
+          "Undecided"
+        ],
+        "codes": [],
+        "provisional": null
+      }
+    },
+    {
+      "id": "S31",
+      "taskId": "T2",
+      "category": "new-empty-state",
+      "scope": "supported-projection",
+      "sourceVerified": true,
+      "configuration": "configurations/supported-projection.synthetic.yml",
+      "input": "inputs/S31.xml",
+      "inputFormat": "feed",
+      "state": "state/S01.json",
+      "evaluationTime": "2026-10-24T12:00:00Z",
+      "earlyFilterOrder": "seen-first",
+      "assertions": {
+        "decisions": [
+          "Undecided"
+        ],
+        "codes": [],
+        "provisional": null
+      }
+    },
+    {
+      "id": "S32",
+      "taskId": "T2",
+      "category": "previously-seen",
+      "scope": "supported-projection",
+      "sourceVerified": true,
+      "configuration": "configurations/supported-projection.synthetic.yml",
+      "input": "inputs/S20.json",
+      "inputFormat": "entries",
+      "state": "state/S32.json",
+      "evaluationTime": "2026-10-24T12:00:00Z",
+      "earlyFilterOrder": "seen-first",
+      "assertions": {
+        "decisions": [
+          "Rejected"
+        ],
+        "codes": [],
+        "provisional": null
+      }
+    },
+    {
+      "id": "S33",
+      "taskId": "T2",
+      "category": "quality-match",
+      "scope": "supported-projection",
+      "sourceVerified": true,
+      "configuration": "configurations/supported-projection.synthetic.yml",
+      "input": "inputs/S20.json",
+      "inputFormat": "entries",
+      "state": "state/S01.json",
+      "evaluationTime": "2026-10-24T12:00:00Z",
+      "earlyFilterOrder": "seen-first",
+      "assertions": {
+        "decisions": [
+          "Undecided"
+        ],
+        "codes": [],
+        "provisional": null
+      }
+    },
+    {
+      "id": "S34",
+      "taskId": "T2",
+      "category": "unknown-quality-metadata",
+      "scope": "supported-projection",
+      "sourceVerified": true,
+      "configuration": "configurations/supported-projection.synthetic.yml",
+      "input": "inputs/S04.json",
+      "inputFormat": "entries",
+      "state": "state/S01.json",
+      "evaluationTime": "2026-10-24T12:00:00Z",
+      "earlyFilterOrder": "seen-first",
+      "assertions": {
+        "decisions": [
+          "Rejected"
+        ],
+        "codes": [],
+        "provisional": null
+      }
+    },
+    {
+      "id": "S35",
+      "taskId": "T2",
+      "category": "quality-reject",
+      "scope": "supported-projection",
+      "sourceVerified": true,
+      "configuration": "configurations/supported-projection.synthetic.yml",
+      "input": "inputs/S35.xml",
+      "inputFormat": "feed",
+      "state": "state/S01.json",
+      "evaluationTime": "2026-10-24T12:00:00Z",
+      "earlyFilterOrder": "seen-first",
+      "assertions": {
+        "decisions": [
+          "Rejected"
+        ],
+        "codes": [],
+        "provisional": null
+      }
+    },
+    {
+      "id": "S36",
+      "taskId": "T2",
+      "category": "missing-feed-metadata",
+      "scope": "supported-projection",
+      "sourceVerified": true,
+      "configuration": "configurations/supported-projection.synthetic.yml",
+      "input": "inputs/S06.xml",
+      "inputFormat": "feed",
+      "state": "state/S01.json",
+      "evaluationTime": "2026-10-24T12:00:00Z",
+      "earlyFilterOrder": "seen-first",
+      "assertions": {
+        "decisions": [],
+        "codes": [],
+        "provisional": null
+      }
+    },
+    {
+      "id": "S37",
+      "taskId": "T2",
+      "category": "retry-wait",
+      "scope": "supported-projection",
+      "sourceVerified": true,
+      "configuration": "configurations/supported-projection.synthetic.yml",
+      "input": "inputs/S20.json",
+      "inputFormat": "entries",
+      "state": "state/S37.json",
+      "evaluationTime": "2026-10-24T12:00:00Z",
+      "earlyFilterOrder": "seen-first",
+      "assertions": {
+        "decisions": [
+          "Rejected"
+        ],
+        "codes": [],
+        "provisional": null
+      }
+    },
+    {
+      "id": "S38",
+      "taskId": "T2",
+      "category": "retry-clock-boundary",
+      "scope": "supported-projection",
+      "sourceVerified": true,
+      "configuration": "configurations/supported-projection.synthetic.yml",
+      "input": "inputs/S20.json",
+      "inputFormat": "entries",
+      "state": "state/S38.json",
+      "evaluationTime": "2026-10-24T12:00:00Z",
+      "earlyFilterOrder": "seen-first",
+      "assertions": {
+        "decisions": [
+          "Undecided"
+        ],
+        "codes": [],
+        "provisional": null
+      }
+    },
+    {
+      "id": "S39",
+      "taskId": "T2",
+      "category": "retry-exhausted",
+      "scope": "supported-projection",
+      "sourceVerified": true,
+      "configuration": "configurations/supported-projection.synthetic.yml",
+      "input": "inputs/S20.json",
+      "inputFormat": "entries",
+      "state": "state/S39.json",
+      "evaluationTime": "2026-10-24T12:00:00Z",
+      "earlyFilterOrder": "seen-first",
+      "assertions": {
+        "decisions": [
+          "Rejected"
+        ],
+        "codes": [],
+        "provisional": null
+      }
+    },
+    {
+      "id": "S40",
+      "taskId": "T2",
+      "category": "simultaneous-filters",
+      "scope": "supported-projection",
+      "sourceVerified": true,
+      "configuration": "configurations/supported-projection.synthetic.yml",
+      "input": "inputs/S20.json",
+      "inputFormat": "entries",
+      "state": "state/S40.json",
+      "evaluationTime": "2026-10-24T12:00:00Z",
+      "earlyFilterOrder": "seen-first",
+      "assertions": {
+        "decisions": [
+          "Rejected"
+        ],
+        "codes": [],
+        "provisional": null
+      }
+    },
+    {
+      "id": "S41",
+      "taskId": "T2",
+      "category": "local-other-task",
+      "scope": "template-variant",
+      "sourceVerified": true,
+      "configuration": "configurations/S41.synthetic.yml",
+      "input": "inputs/S20.json",
+      "inputFormat": "entries",
+      "state": "state/S41.json",
+      "evaluationTime": "2026-10-24T12:00:00Z",
+      "earlyFilterOrder": "seen-first",
+      "assertions": {
+        "decisions": [
+          "Undecided"
+        ],
+        "codes": [],
+        "provisional": null
+      }
+    },
+    {
+      "id": "S42",
+      "taskId": "T2",
+      "category": "local-selected-task",
+      "scope": "template-variant",
+      "sourceVerified": true,
+      "configuration": "configurations/S41.synthetic.yml",
+      "input": "inputs/S20.json",
+      "inputFormat": "entries",
+      "state": "state/S32.json",
+      "evaluationTime": "2026-10-24T12:00:00Z",
+      "earlyFilterOrder": "seen-first",
+      "assertions": {
+        "decisions": [
+          "Rejected"
+        ],
+        "codes": [],
+        "provisional": null
+      }
+    },
+    {
+      "id": "S43",
+      "taskId": "T2",
+      "category": "atom-input",
+      "scope": "supported-projection",
+      "sourceVerified": true,
+      "configuration": "configurations/supported-projection.synthetic.yml",
+      "input": "inputs/S43.xml",
+      "inputFormat": "feed",
+      "state": "state/S01.json",
+      "evaluationTime": "2026-10-24T12:00:00Z",
+      "earlyFilterOrder": "seen-first",
+      "assertions": {
+        "decisions": [
+          "Undecided"
+        ],
+        "codes": [],
+        "provisional": null
+      }
+    },
+    {
+      "id": "S44",
+      "taskId": "T2",
+      "category": "missing-state",
+      "scope": "supported-projection",
+      "sourceVerified": false,
+      "configuration": "configurations/supported-projection.synthetic.yml",
+      "input": "inputs/S20.json",
+      "inputFormat": "entries",
+      "state": "state/S14.json",
+      "evaluationTime": "2026-10-24T12:00:00Z",
+      "earlyFilterOrder": "seen-first",
+      "assertions": {
+        "decisions": [
+          "Blocked"
+        ],
+        "codes": [
+          "complete-synthetic-state-required"
+        ],
+        "provisional": null
+      }
+    },
+    {
+      "id": "S45",
+      "taskId": "T2",
+      "category": "missing-tie-order",
+      "scope": "supported-projection",
+      "sourceVerified": false,
+      "configuration": "configurations/supported-projection.synthetic.yml",
+      "input": "inputs/S20.json",
+      "inputFormat": "entries",
+      "state": "state/S01.json",
+      "evaluationTime": "2026-10-24T12:00:00Z",
+      "earlyFilterOrder": null,
+      "assertions": {
+        "decisions": [
+          "Blocked"
+        ],
+        "codes": [
+          "equal-priority-order-required"
+        ],
+        "provisional": null
+      }
+    },
+    {
+      "id": "S46",
+      "taskId": "T2",
+      "category": "unsupported-quality",
+      "scope": "unsupported-variant",
+      "sourceVerified": false,
+      "configuration": "configurations/S46.synthetic.yml",
+      "input": "inputs/S20.json",
+      "inputFormat": "entries",
+      "state": "state/S01.json",
+      "evaluationTime": "2026-10-24T12:00:00Z",
+      "earlyFilterOrder": "seen-first",
+      "assertions": {
+        "decisions": [
+          "Unsupported"
+        ],
+        "codes": [
+          "unsupported-plugin-configuration"
+        ],
+        "provisional": null
+      }
+    },
+    {
+      "id": "S47",
+      "taskId": "T2",
+      "category": "unknown-root",
+      "scope": "supported-projection",
+      "sourceVerified": false,
+      "configuration": "configurations/S47.synthetic.yml",
+      "input": "inputs/S20.json",
+      "inputFormat": "entries",
+      "state": "state/S01.json",
+      "evaluationTime": "2026-10-24T12:00:00Z",
+      "earlyFilterOrder": "seen-first",
+      "assertions": {
+        "decisions": [
+          "Blocked"
+        ],
+        "codes": [
+          "root-sections-not-evaluated"
+        ],
+        "provisional": null
+      }
+    },
+    {
+      "id": "S48",
+      "taskId": "T2",
+      "category": "missing-template",
+      "scope": "template-variant",
+      "sourceVerified": false,
+      "configuration": "configurations/S48.synthetic.yml",
+      "input": "inputs/S20.json",
+      "inputFormat": "entries",
+      "state": "state/S01.json",
+      "evaluationTime": "2026-10-24T12:00:00Z",
+      "earlyFilterOrder": "seen-first",
+      "assertions": {
+        "decisions": [],
+        "codes": [
+          "missing-template-reference"
+        ],
+        "provisional": null
+      }
+    },
+    {
+      "id": "S49",
+      "taskId": "T2",
+      "category": "ambiguous-state-with-missing-metadata",
+      "scope": "supported-projection",
+      "sourceVerified": false,
+      "configuration": "configurations/supported-projection.synthetic.yml",
+      "input": "inputs/S49.json",
+      "inputFormat": "entries",
+      "state": "state/S49.json",
+      "evaluationTime": "2026-10-24T12:00:00Z",
+      "earlyFilterOrder": "seen-first",
+      "assertions": {
+        "decisions": [
+          "Unsupported",
+          "Blocked"
+        ],
+        "codes": [
+          "missing-title",
+          "ambiguous-or-missing-state"
+        ],
+        "provisional": null
+      }
+    },
+    {
+      "id": "S50",
+      "taskId": "T2",
+      "category": "movie-history-not-applicable",
+      "scope": "supported-projection",
+      "sourceVerified": true,
+      "configuration": "configurations/supported-projection.synthetic.yml",
+      "input": "inputs/S50.json",
+      "inputFormat": "entries",
+      "state": "state/S50.json",
+      "evaluationTime": "2026-10-24T12:00:00Z",
+      "earlyFilterOrder": "seen-first",
+      "assertions": {
+        "decisions": [
+          "Undecided"
+        ],
+        "codes": [],
+        "provisional": null
+      }
+    },
+    {
+      "id": "S51",
+      "taskId": "T2",
+      "category": "recognized-series",
+      "scope": "supported-projection",
+      "sourceVerified": true,
+      "configuration": "configurations/supported-projection.synthetic.yml",
+      "input": "inputs/S20.json",
+      "inputFormat": "entries",
+      "state": "state/S01.json",
+      "evaluationTime": "2026-10-24T12:00:00Z",
+      "earlyFilterOrder": "seen-first",
+      "assertions": {
+        "decisions": [
+          "Undecided"
+        ],
+        "codes": [],
+        "provisional": null
+      }
+    },
+    {
+      "id": "S52",
+      "taskId": "T2",
+      "category": "unrecognized-series",
+      "scope": "supported-projection",
+      "sourceVerified": true,
+      "configuration": "configurations/supported-projection.synthetic.yml",
+      "input": "inputs/S52.json",
+      "inputFormat": "entries",
+      "state": "state/S01.json",
+      "evaluationTime": "2026-10-24T12:00:00Z",
+      "earlyFilterOrder": "seen-first",
+      "assertions": {
+        "decisions": [
+          "Undecided"
+        ],
+        "codes": [],
+        "provisional": null
+      }
+    },
+    {
+      "id": "S53",
+      "taskId": "T2",
+      "category": "series-quality-overrides-explicit",
+      "scope": "supported-projection",
+      "sourceVerified": true,
+      "configuration": "configurations/supported-projection.synthetic.yml",
+      "input": "inputs/S53.json",
+      "inputFormat": "entries",
+      "state": "state/S01.json",
+      "evaluationTime": "2026-10-24T12:00:00Z",
+      "earlyFilterOrder": "seen-first",
+      "assertions": {
+        "decisions": [
+          "Undecided"
+        ],
+        "codes": [],
+        "provisional": null
+      }
+    },
+    {
+      "id": "S54",
+      "taskId": "T2",
+      "category": "content-match",
+      "scope": "supported-projection",
+      "sourceVerified": true,
+      "configuration": "configurations/supported-projection.synthetic.yml",
+      "input": "inputs/S54.json",
+      "inputFormat": "entries",
+      "state": "state/S01.json",
+      "evaluationTime": "2026-10-24T12:00:00Z",
+      "earlyFilterOrder": "seen-first",
+      "assertions": {
+        "decisions": [
+          "Accepted"
+        ],
+        "codes": [],
+        "provisional": [
+          false
+        ]
+      }
+    },
+    {
+      "id": "S55",
+      "taskId": "T2",
+      "category": "content-reject",
+      "scope": "supported-projection",
+      "sourceVerified": true,
+      "configuration": "configurations/supported-projection.synthetic.yml",
+      "input": "inputs/S55.json",
+      "inputFormat": "entries",
+      "state": "state/S01.json",
+      "evaluationTime": "2026-10-24T12:00:00Z",
+      "earlyFilterOrder": "seen-first",
+      "assertions": {
+        "decisions": [
+          "Rejected"
+        ],
+        "codes": [],
+        "provisional": [
+          true
+        ]
+      }
+    },
+    {
+      "id": "S56",
+      "taskId": "T2",
+      "category": "content-not-for-undecided",
+      "scope": "supported-projection",
+      "sourceVerified": true,
+      "configuration": "configurations/supported-projection.synthetic.yml",
+      "input": "inputs/S56.json",
+      "inputFormat": "entries",
+      "state": "state/S01.json",
+      "evaluationTime": "2026-10-24T12:00:00Z",
+      "earlyFilterOrder": "seen-first",
+      "assertions": {
+        "decisions": [
+          "Undecided"
+        ],
+        "codes": [],
+        "provisional": null
+      }
+    },
+    {
+      "id": "S57",
+      "taskId": "T2",
+      "category": "template-reversed",
+      "scope": "template-variant",
+      "sourceVerified": true,
+      "configuration": "configurations/S57.synthetic.yml",
+      "input": "inputs/S20.json",
+      "inputFormat": "entries",
+      "state": "state/S01.json",
+      "evaluationTime": "2026-10-24T12:00:00Z",
+      "earlyFilterOrder": "seen-first",
+      "assertions": {
+        "decisions": [
+          "Undecided"
+        ],
+        "codes": [],
+        "provisional": null
+      }
+    },
+    {
+      "id": "S58",
+      "taskId": "T2",
+      "category": "single-template",
+      "scope": "template-variant",
+      "sourceVerified": true,
+      "configuration": "configurations/S58.synthetic.yml",
+      "input": "inputs/S20.json",
+      "inputFormat": "entries",
+      "state": "state/S01.json",
+      "evaluationTime": "2026-10-24T12:00:00Z",
+      "earlyFilterOrder": "seen-first",
+      "assertions": {
+        "decisions": [
+          "Undecided"
+        ],
+        "codes": [],
+        "provisional": null
+      }
+    },
+    {
+      "id": "S59",
+      "taskId": "T2",
+      "category": "full-structure-blocked",
+      "scope": "synthetic-full-structure",
+      "sourceVerified": false,
+      "configuration": "configurations/full-structure.synthetic.yml",
+      "input": "inputs/S20.json",
+      "inputFormat": "entries",
+      "state": "state/S01.json",
+      "evaluationTime": "2026-10-24T12:00:00Z",
+      "earlyFilterOrder": "seen-first",
+      "assertions": {
+        "decisions": [
+          "Unsupported"
+        ],
+        "codes": [
+          "filesystem-adapter-unavailable",
+          "unsupported-plugin-configuration"
+        ],
+        "provisional": null
+      }
+    },
+    {
+      "id": "S60",
+      "taskId": "T2",
+      "category": "filesystem-blocker",
+      "scope": "unsupported-variant",
+      "sourceVerified": false,
+      "configuration": "configurations/S60.synthetic.yml",
+      "input": "inputs/S20.json",
+      "inputFormat": "entries",
+      "state": "state/S01.json",
+      "evaluationTime": "2026-10-24T12:00:00Z",
+      "earlyFilterOrder": "seen-first",
+      "assertions": {
+        "decisions": [
+          "Blocked"
+        ],
+        "codes": [
+          "filesystem-adapter-unavailable"
+        ],
+        "provisional": null
+      }
+    },
+    {
+      "id": "S61",
+      "taskId": "T2",
+      "category": "rejection-before-filesystem",
+      "scope": "unsupported-variant",
+      "sourceVerified": false,
+      "configuration": "configurations/S60.synthetic.yml",
+      "input": "inputs/S35.xml",
+      "inputFormat": "feed",
+      "state": "state/S01.json",
+      "evaluationTime": "2026-10-24T12:00:00Z",
+      "earlyFilterOrder": "seen-first",
+      "assertions": {
+        "decisions": [
+          "Rejected"
+        ],
+        "codes": [
+          "filesystem-adapter-unavailable"
+        ],
+        "provisional": null
+      }
+    },
+    {
+      "id": "S62",
+      "taskId": "T2",
+      "category": "unsupported-content",
+      "scope": "supported-projection",
+      "sourceVerified": false,
+      "configuration": "configurations/S62.synthetic.yml",
+      "input": "inputs/S20.json",
+      "inputFormat": "entries",
+      "state": "state/S01.json",
+      "evaluationTime": "2026-10-24T12:00:00Z",
+      "earlyFilterOrder": "seen-first",
+      "assertions": {
+        "decisions": [
+          "Unsupported"
+        ],
+        "codes": [
+          "unsupported-plugin-configuration"
+        ],
+        "provisional": null
+      }
+    },
+    {
+      "id": "S63",
+      "taskId": "T2",
+      "category": "content-metadata-skipped-nonstrict",
+      "scope": "supported-projection",
+      "sourceVerified": true,
+      "configuration": "configurations/S63.synthetic.yml",
+      "input": "inputs/S63.json",
+      "inputFormat": "entries",
+      "state": "state/S01.json",
+      "evaluationTime": "2026-10-24T12:00:00Z",
+      "earlyFilterOrder": "seen-first",
+      "assertions": {
+        "decisions": [
+          "Accepted"
+        ],
+        "codes": [],
+        "provisional": null
+      }
+    }
+  ]
+}

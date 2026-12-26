@@ -1,0 +1,20 @@
+<Project Sdk="Aspire.AppHost.Sdk/13.6.5">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AspireUseCliBundle>true</AspireUseCliBundle>
+    <AspireCliInvocationMode>DnxPinned</AspireCliInvocationMode>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../src/FlexGet.Api/Development/DevelopmentStorage.cs" Link="DevelopmentStorage.cs" />
+    <Compile Include="../../src/FlexGet.Api/Development/DevelopmentConfiguration.cs" Link="DevelopmentConfiguration.cs" />
+    <Compile Include="../../src/FlexGet.Api/Development/DevelopmentSettings.cs" Link="DevelopmentSettings.cs" />
+    <Compile Include="../../src/FlexGet.Api/Development/DevelopmentTelemetry.cs" Link="DevelopmentTelemetry.cs" />
+    <PackageReference Include="Aspire.Hosting.AppHost" Version="13.6.5" />
+    <PackageReference Include="Aspire.Hosting.JavaScript" Version="13.6.5" />
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="10.0.16" />
+    <PackageReference Include="SQLitePCLRaw.bundle_e_sqlite3" Version="3.0.2" />
+    <!-- Aspire.Hosting 13.6.5 brings YamlDotNet 18.1.0 (GHSA-r5w3-c3gf-w53h); pin the fixed version. -->
+    <PackageReference Include="YamlDotNet" Version="18.1.2" />
+    <ProjectReference Include="../../src/FlexGet.Api/FlexGet.Api.csproj" />
+  </ItemGroup>
+</Project>

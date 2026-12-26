@@ -1,0 +1,62 @@
+[
+  {"name":"empty", "plugins":[]},
+  {"name":"accept-reject-output", "plugins":[
+    {"name":"fixture-input","phase":"input","priority":0,"steps":[
+      {"action":"input","entry":{"title":"Keep"}},
+      {"action":"input","entry":{"title":"Drop"}},
+      {"action":"input","entry":{"title":"Undecided"}}]},
+    {"name":"decisions","phase":"filter","priority":0,"steps":[
+      {"action":"accept","target":{"id":1}}, {"action":"reject","target":{"id":2}}]},
+    {"name":"virtual-output","phase":"output","priority":0,"steps":[{"action":"output"}]}
+  ]},
+  {"name":"accepted-then-rejected", "plugins":[
+    {"name":"fixture-input","phase":"input","priority":0,"steps":[{"action":"input","entry":{"title":"Fixture"}}]},
+    {"name":"decisions","phase":"filter","priority":0,"steps":[{"action":"accept"},{"action":"reject"},{"action":"accept"}]},
+    {"name":"virtual-output","phase":"output","priority":0,"steps":[{"action":"output"}]}
+  ]},
+  {"name":"recover-failed-entry", "plugins":[
+    {"name":"fixture-input","phase":"input","priority":0,"steps":[{"action":"input","entry":{"title":"Fixture"}}]},
+    {"name":"decisions","phase":"filter","priority":0,"steps":[{"action":"fail"},{"action":"accept"}]}
+  ]},
+  {"name":"immortal", "plugins":[
+    {"name":"fixture-input","phase":"input","priority":0,"steps":[{"action":"input","entry":{"title":"Fixture","fields":{"immortal":true}}}]},
+    {"name":"decisions","phase":"filter","priority":0,"steps":[{"action":"accept"},{"action":"reject"}]},
+    {"name":"virtual-download","phase":"download","priority":0,"steps":[{"action":"download"}]},
+    {"name":"virtual-output","phase":"output","priority":0,"steps":[{"action":"output"}]}
+  ]},
+  {"name":"transforms", "plugins":[
+    {"name":"fixture-input","phase":"input","priority":0,"steps":[{"action":"input","entry":{"title":"Fixture","fields":{"remove_me":"fixture-secret","url":"https://127.0.0.1:1/never-request"}}}]},
+    {"name":"decisions","phase":"filter","priority":0,"steps":[{"action":"accept"}]},
+    {"name":"transform","phase":"modify","priority":0,"steps":[
+      {"action":"prefixTitle","value":"Ready: "},
+      {"action":"setField","field":"quality","value":"720p"},
+      {"action":"removeField","field":"remove_me"}]}
+  ]},
+  {"name":"typed-selectors", "plugins":[
+    {"name":"fixture-input","phase":"input","priority":0,"steps":[
+      {"action":"input","entry":{"title":"Number","fields":{"score":1}}},
+      {"action":"input","entry":{"title":"String","fields":{"score":"1"}}}]},
+    {"name":"decisions","phase":"filter","priority":0,"steps":[
+      {"action":"accept","target":{"field":"score","equalTo":1.0}},
+      {"action":"reject","target":{"state":"undecided"}}]}
+  ]},
+  {"name":"null-versus-missing", "plugins":[
+    {"name":"fixture-input","phase":"input","priority":0,"steps":[
+      {"action":"input","entry":{"title":"Null","fields":{"optional":null}}},
+      {"action":"input","entry":{"title":"Missing"}}]},
+    {"name":"decisions","phase":"filter","priority":0,"steps":[
+      {"action":"accept","target":{"field":"optional","equalTo":null}}]}
+  ]},
+  {"name":"set-null", "plugins":[
+    {"name":"fixture-input","phase":"input","priority":0,"steps":[
+      {"action":"input","entry":{"title":"Fixture","fields":{"optional":"present"}}}]},
+    {"name":"transform","phase":"modify","priority":0,"steps":[
+      {"action":"setField","field":"optional","value":null}]}
+  ]},
+  {"name":"priority-ties", "plugins":[
+    {"name":"z-first","phase":"filter","priority":0,"steps":[{"action":"noOp"}]},
+    {"name":"high","phase":"filter","priority":10,"steps":[{"action":"noOp"}]},
+    {"name":"a-second","phase":"filter","priority":0,"steps":[{"action":"noOp"}]},
+    {"name":"abort-only","phase":"abort","priority":100,"steps":[{"action":"noOp"}]}
+  ]}
+]

@@ -1,0 +1,276 @@
+{
+  "profile": "offline-scenario-v1",
+  "configuration": "configurations/supported-projection.synthetic.yml",
+  "taskId": "T2",
+  "input": "inputs/S35.xml",
+  "inputFormat": "feed",
+  "state": "state/S01.json",
+  "evaluationTime": "2026-10-24T12:00:00Z",
+  "earlyFilterOrder": "seen-first",
+  "expected": {
+    "schemaVersion": 2,
+    "compatibilityTarget": "FlexGet 3.22.6",
+    "taskId": "T2",
+    "status": "Completed",
+    "templateExpansionVerified": true,
+    "fullRuntimeSupported": false,
+    "sideEffectsEnabled": false,
+    "plugins": [
+      {
+        "plugin": "metainfo_quality",
+        "phase": "Metainfo",
+        "priority": 127,
+        "schemaSupported": true,
+        "offlineDecisionSupported": true,
+        "syntheticStateSupported": false,
+        "code": "supported-closed-subset"
+      },
+      {
+        "plugin": "rss",
+        "phase": "Input",
+        "priority": 128,
+        "schemaSupported": true,
+        "offlineDecisionSupported": true,
+        "syntheticStateSupported": false,
+        "code": "supported-closed-subset"
+      },
+      {
+        "plugin": "quality",
+        "phase": "Filter",
+        "priority": 175,
+        "schemaSupported": true,
+        "offlineDecisionSupported": true,
+        "syntheticStateSupported": false,
+        "code": "supported-closed-subset"
+      },
+      {
+        "plugin": "series",
+        "phase": "Metainfo",
+        "priority": 125,
+        "schemaSupported": true,
+        "offlineDecisionSupported": true,
+        "syntheticStateSupported": false,
+        "code": "supported-closed-subset"
+      },
+      {
+        "plugin": "content_filter",
+        "phase": "Modify",
+        "priority": 150,
+        "schemaSupported": true,
+        "offlineDecisionSupported": true,
+        "syntheticStateSupported": false,
+        "code": "supported-closed-subset"
+      },
+      {
+        "plugin": "seen",
+        "phase": "Filter",
+        "priority": 255,
+        "schemaSupported": true,
+        "offlineDecisionSupported": true,
+        "syntheticStateSupported": true,
+        "code": "supported-closed-subset"
+      },
+      {
+        "plugin": "retry_failed",
+        "phase": "Filter",
+        "priority": 255,
+        "schemaSupported": true,
+        "offlineDecisionSupported": true,
+        "syntheticStateSupported": true,
+        "code": "supported-closed-subset"
+      },
+      {
+        "plugin": "template",
+        "phase": "Prepare",
+        "priority": 257,
+        "schemaSupported": true,
+        "offlineDecisionSupported": true,
+        "syntheticStateSupported": false,
+        "code": "template-control-and-merge-only"
+      },
+      {
+        "plugin": "transmission",
+        "phase": "Download",
+        "priority": 120,
+        "schemaSupported": false,
+        "offlineDecisionSupported": false,
+        "syntheticStateSupported": false,
+        "code": "effects-disabled-schema-unverified"
+      },
+      {
+        "plugin": "transmission",
+        "phase": "Output",
+        "priority": 135,
+        "schemaSupported": false,
+        "offlineDecisionSupported": false,
+        "syntheticStateSupported": false,
+        "code": "effects-disabled-schema-unverified"
+      },
+      {
+        "plugin": "notify",
+        "phase": "Output",
+        "priority": 0,
+        "schemaSupported": false,
+        "offlineDecisionSupported": false,
+        "syntheticStateSupported": false,
+        "code": "effects-disabled-schema-unverified"
+      }
+    ],
+    "entries": [
+      {
+        "entryId": "E1",
+        "decision": "Rejected",
+        "observedDecision": "Rejected",
+        "provisional": false,
+        "seriesIdentified": true,
+        "provenance": [
+          {
+            "plugin": "template",
+            "phase": "Prepare",
+            "priority": 257,
+            "code": "template-expanded",
+            "before": null,
+            "after": null,
+            "evaluated": true,
+            "requiredInputSupplied": true,
+            "provisional": false,
+            "ruleIds": [
+              "P2",
+              "P3"
+            ]
+          },
+          {
+            "plugin": "rss",
+            "phase": "Input",
+            "priority": 128,
+            "code": "captured-feed-decoded",
+            "before": "Undecided",
+            "after": "Undecided",
+            "evaluated": true,
+            "requiredInputSupplied": true,
+            "provisional": false,
+            "ruleIds": []
+          },
+          {
+            "plugin": "captured-input",
+            "phase": "Input",
+            "priority": 128,
+            "code": "captured-metadata",
+            "before": null,
+            "after": "Undecided",
+            "evaluated": true,
+            "requiredInputSupplied": true,
+            "provisional": false,
+            "ruleIds": []
+          },
+          {
+            "plugin": "metainfo_quality",
+            "phase": "Metainfo",
+            "priority": 127,
+            "code": "evaluated-no-decision",
+            "before": "Undecided",
+            "after": "Undecided",
+            "evaluated": true,
+            "requiredInputSupplied": true,
+            "provisional": false,
+            "ruleIds": []
+          },
+          {
+            "plugin": "series",
+            "phase": "Metainfo",
+            "priority": 125,
+            "code": "series-identified-no-acceptance",
+            "before": "Undecided",
+            "after": "Undecided",
+            "evaluated": true,
+            "requiredInputSupplied": true,
+            "provisional": false,
+            "ruleIds": []
+          },
+          {
+            "plugin": "seen",
+            "phase": "Filter",
+            "priority": 255,
+            "code": "state-None",
+            "before": "Undecided",
+            "after": "Undecided",
+            "evaluated": true,
+            "requiredInputSupplied": true,
+            "provisional": false,
+            "ruleIds": []
+          },
+          {
+            "plugin": "retry_failed",
+            "phase": "Filter",
+            "priority": 255,
+            "code": "state-None",
+            "before": "Undecided",
+            "after": "Undecided",
+            "evaluated": true,
+            "requiredInputSupplied": true,
+            "provisional": false,
+            "ruleIds": []
+          },
+          {
+            "plugin": "quality",
+            "phase": "Filter",
+            "priority": 175,
+            "code": "QualityMismatch",
+            "before": "Undecided",
+            "after": "Rejected",
+            "evaluated": true,
+            "requiredInputSupplied": true,
+            "provisional": false,
+            "ruleIds": [
+              "Q1"
+            ]
+          },
+          {
+            "plugin": "content_filter",
+            "phase": "Modify",
+            "priority": 150,
+            "code": "not-evaluated",
+            "before": "Rejected",
+            "after": "Rejected",
+            "evaluated": false,
+            "requiredInputSupplied": true,
+            "provisional": false,
+            "ruleIds": []
+          }
+        ],
+        "potentialActions": [
+          {
+            "category": "Download",
+            "status": "Disabled",
+            "condition": "DeclaredEffectOnly"
+          },
+          {
+            "category": "Notification",
+            "status": "Disabled",
+            "condition": "DeclaredEffectOnly"
+          },
+          {
+            "category": "HistoryLearning",
+            "status": "Disabled",
+            "condition": "IfLaterAccepted"
+          },
+          {
+            "category": "FailureTracking",
+            "status": "Disabled",
+            "condition": "IfHypotheticalPostInputFailure"
+          }
+        ],
+        "blockers": []
+      }
+    ],
+    "issues": [],
+    "inputDiagnostics": [],
+    "progress": {
+      "configurationAnalyzed": true,
+      "capturedInputParsed": true,
+      "syntheticStateSupplied": true,
+      "syntheticStateValidated": true,
+      "pipelineEvaluated": true
+    }
+  }
+}

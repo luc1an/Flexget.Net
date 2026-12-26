@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="../FlexGet.StatefulCompatibility/FlexGet.StatefulCompatibility.csproj" />
+    <ProjectReference Include="../FlexGet.Core/FlexGet.Core.csproj" />
+    <ProjectReference Include="../FlexGet.TemplateCompiler/FlexGet.TemplateCompiler.csproj" />
+    <ProjectReference Include="../FlexGet.Rss/FlexGet.Rss.csproj" />
+    <ProjectReference Include="../FlexGet.Quality/FlexGet.Quality.csproj" />
+    <ProjectReference Include="../FlexGet.SeriesParsing/FlexGet.SeriesParsing.csproj" />
+  </ItemGroup>
+</Project>

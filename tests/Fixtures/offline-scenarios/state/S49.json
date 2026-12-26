@@ -1,0 +1,20 @@
+{
+  "profile": "synthetic-preview-state-v1",
+  "complete": true,
+  "failures": [
+    {
+      "id": "f1",
+      "title": "Synthetic.Show.S01E01.720p",
+      "originalUrl": "https://fixture.invalid/item",
+      "count": 1,
+      "retryAt": "2026-10-24T12:00:01Z"
+    },
+    {
+      "id": "f2",
+      "title": "Synthetic.Show.S01E01.720p",
+      "originalUrl": "https://fixture.invalid/item",
+      "count": 2,
+      "retryAt": "2026-10-24T12:00:01Z"
+    }
+  ]
+}

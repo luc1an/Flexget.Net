@@ -1,0 +1,23 @@
+# Explicit TLS opt-in. The base Compose file needs no certificate mounts or HTTPS port.
+services:
+  flexget-web:
+    environment:
+      FLEXGET_TLS_ENABLED: ${FLEXGET_TLS_ENABLED:-true}
+      FLEXGET_HTTPS_PORT: ${FLEXGET_HTTPS_PORT:-8443}
+      FLEXGET_TLS_CERT_PATH: /etc/nginx/certs/tls.crt
+      FLEXGET_TLS_KEY_PATH: /etc/nginx/certs/tls.key
+    ports:
+      - "${FLEXGET_BIND_ADDRESS:-0.0.0.0}:${FLEXGET_HTTPS_PORT:-8443}:443"
+    volumes:
+      - type: bind
+        source: ${FLEXGET_TLS_CERT_PATH:-${FLEXGET_TLS_DIR:-./.certs}/tls.crt}
+        target: /etc/nginx/certs/tls.crt
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ${FLEXGET_TLS_KEY_PATH:-${FLEXGET_TLS_DIR:-./.certs}/tls.key}
+        target: /etc/nginx/certs/tls.key
+        read_only: true
+        bind:
+          create_host_path: false

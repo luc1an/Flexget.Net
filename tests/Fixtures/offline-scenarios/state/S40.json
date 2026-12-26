@@ -1,0 +1,24 @@
+{
+  "profile": "synthetic-preview-state-v1",
+  "complete": true,
+  "seen": [
+    {
+      "id": "s1",
+      "ownerId": "o1",
+      "taskId": "T2",
+      "local": false,
+      "field": "different_field",
+      "value": "Synthetic.Show.S01E01.720p",
+      "added": "2026-10-24T12:00:00Z"
+    }
+  ],
+  "failures": [
+    {
+      "id": "f1",
+      "title": "Synthetic.Show.S01E01.720p",
+      "originalUrl": "https://fixture.invalid/item",
+      "count": 4,
+      "retryAt": "2026-10-24T12:00:00Z"
+    }
+  ]
+}

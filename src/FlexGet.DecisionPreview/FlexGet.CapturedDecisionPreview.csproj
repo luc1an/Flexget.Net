@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+<ItemGroup>
+<ProjectReference Include="../FlexGet.ConfigurationPreview/FlexGet.ConfigurationPreview.csproj" />
+<ProjectReference Include="../FlexGet.OfflinePipeline/FlexGet.OfflinePipeline.csproj" />
+</ItemGroup>
+</Project>

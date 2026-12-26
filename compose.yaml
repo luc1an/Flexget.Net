@@ -1,0 +1,118 @@
+name: flexget.net
+services:
+  flexget-api:
+    container_name: Flexget.Api
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+      args:
+        FLEXGET_APP_VERSION: ${FLEXGET_APP_VERSION:-}
+        FLEXGET_BUILD_COMMIT: ${FLEXGET_BUILD_COMMIT:-}
+        FLEXGET_BUILD_BRANCH: ${FLEXGET_BUILD_BRANCH:-}
+        FLEXGET_BUILD_DATE: ${FLEXGET_BUILD_DATE:-}
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "--silent", "http://127.0.0.1:8080/healthz"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      # Avoid recursive configuration watches traversing NAS mounts below /app.
+      ASPNETCORE_hostBuilder__reloadConfigOnChange: "false"
+      FLEXGET_TRUSTED_PROXY_NETWORK: ${FLEXGET_BACKEND_SUBNET:-172.30.254.0/24}
+      ASPNETCORE_URLS: http://0.0.0.0:8080
+      FLEXGET_AUTH_DB: /app/data/auth.sqlite
+      FLEXGET_EXECUTION_DB: /app/data/executions.sqlite
+      FLEXGET_STATE_DB: /app/data/state.sqlite
+      # Compared before any database is opened for writing; see docs/installation-storage.md.
+      FLEXGET_INSTALLATION_IDENTITY: /app/installation/installation.json
+      FLEXGET_TRANSMISSION_ENABLED: ${FLEXGET_TRANSMISSION_ENABLED:-false}
+      FLEXGET_REPEATED_DOWNLOAD_EXECUTION_ENABLED: ${FLEXGET_REPEATED_DOWNLOAD_EXECUTION_ENABLED:-false}
+      FLEXGET_TRANSMISSION_RPC_URL: ${FLEXGET_TRANSMISSION_RPC_URL:-}
+      FLEXGET_TRANSMISSION_USERNAME: ${FLEXGET_TRANSMISSION_USERNAME:-}
+      FLEXGET_TRANSMISSION_PASSWORD: ${FLEXGET_TRANSMISSION_PASSWORD:-}
+      FLEXGET_TRANSMISSION_USERNAME_FILE: ${FLEXGET_TRANSMISSION_USERNAME_FILE:-}
+      FLEXGET_TRANSMISSION_PASSWORD_FILE: ${FLEXGET_TRANSMISSION_PASSWORD_FILE:-}
+      FLEXGET_TRANSMISSION_TIMEOUT_SECONDS: ${FLEXGET_TRANSMISSION_TIMEOUT_SECONDS:-15}
+      FLEXGET_TRANSMISSION_SERIES_DIR: ${FLEXGET_TRANSMISSION_SERIES_DIR:-}
+      FLEXGET_TRANSMISSION_MOVIES_DIR: ${FLEXGET_TRANSMISSION_MOVIES_DIR:-}
+      FLEXGET_TRANSMISSION_OTHER_DIR: ${FLEXGET_TRANSMISSION_OTHER_DIR:-}
+      FLEXGET_TMDB_READ_TOKEN: ${FLEXGET_TMDB_READ_TOKEN:-}
+      FLEXGET_TMDB_API_KEY: ${FLEXGET_TMDB_API_KEY:-}
+      FLEXGET_SERIES_METADATA_ALIASES: ${FLEXGET_SERIES_METADATA_ALIASES:-}
+      FLEXGET_SERIES_MOUNTS: ${FLEXGET_SERIES_MOUNTS:-}
+      FLEXGET_SERIES_IMPORT_OPERATOR_IDS: ${FLEXGET_SERIES_IMPORT_OPERATOR_IDS:-}
+      FLEXGET_RECOVERY_OPERATOR_IDS: ${FLEXGET_RECOVERY_OPERATOR_IDS:-}
+      FLEXGET_INSTALLATION_OPERATOR_IDS: ${FLEXGET_INSTALLATION_OPERATOR_IDS:-}
+      FLEXGET_LOG_CONSOLE_FORMAT: ${FLEXGET_LOG_CONSOLE_FORMAT:-}
+      FLEXGET_LOG_DIR: /app/data/logs
+      FLEXGET_LOG_JSON_FILE: ${FLEXGET_LOG_JSON_FILE:-false}
+      FLEXGET_METADATA_SOURCE_SCOPE: ${FLEXGET_METADATA_SOURCE_SCOPE:-}
+      FLEXGET_DATA_PROTECTION_KEYS_DIR: /app/data/keys
+      FLEXGET_LEGACY_DB: /app/legacy/db-config.sqlite
+      FLEXGET_CONFIG_PATH: /app/legacy/config.yml
+      FLEXGET_LEGACY_TIME_ZONE: ${FLEXGET_LEGACY_TIME_ZONE:-}
+      FLEXGET_SOURCE_UPLOAD_DIR: /app/imports
+      FLEXGET_BOOTSTRAP_ADMIN_USERNAME: ${FLEXGET_BOOTSTRAP_ADMIN_USERNAME:-admin}
+      FLEXGET_BOOTSTRAP_ADMIN_PASSWORD: ${FLEXGET_BOOTSTRAP_ADMIN_PASSWORD:-}
+    volumes:
+      - auth_data:/app/data
+      - imported_sources:/app/imports
+      # The identity of the databases, kept with the deployment and never with the databases.
+      # Only compose.admin.yaml makes it writable, for one offline operation.
+      - type: bind
+        source: ${FLEXGET_IDENTITY_DIR:-./installation}
+        target: /app/installation
+        read_only: true
+        bind:
+          create_host_path: false
+      - ${FLEXGET_LEGACY_DIR:?Set FLEXGET_LEGACY_DIR to a directory of copied FlexGet files}:/app/legacy:ro
+    networks:
+      - backend
+
+  flexget-web:
+    container_name: Flexget.WebUi
+    build:
+      context: .
+      dockerfile: web/Dockerfile
+      args:
+        FLEXGET_APP_VERSION: ${FLEXGET_APP_VERSION:-}
+        FLEXGET_BUILD_COMMIT: ${FLEXGET_BUILD_COMMIT:-}
+        FLEXGET_BUILD_BRANCH: ${FLEXGET_BUILD_BRANCH:-}
+        FLEXGET_BUILD_DATE: ${FLEXGET_BUILD_DATE:-}
+    restart: unless-stopped
+    depends_on:
+      flexget-api:
+        condition: service_healthy
+    environment:
+      FLEXGET_TLS_ENABLED: ${FLEXGET_TLS_ENABLED:-false}
+      FLEXGET_TRUSTED_PROXIES: ${FLEXGET_TRUSTED_PROXIES:-}
+      FLEXGET_HSTS_ENABLED: ${FLEXGET_HSTS_ENABLED:-false}
+    ports:
+      - "${FLEXGET_BIND_ADDRESS:-0.0.0.0}:${FLEXGET_HTTP_PORT:-5050}:80"
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:80/healthz"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    networks:
+      - backend
+
+# Created and named by the operator. Compose never creates a replacement for a volume it does not
+# find, and renaming the project does not change which volumes are mounted.
+volumes:
+  auth_data:
+    external: true
+    name: ${FLEXGET_DATA_VOLUME:?Set FLEXGET_DATA_VOLUME to the volume of the databases}
+  imported_sources:
+    external: true
+    name: ${FLEXGET_SOURCES_VOLUME:?Set FLEXGET_SOURCES_VOLUME to the volume of the uploaded sources}
+
+networks:
+  backend:
+    ipam:
+      config:
+        - subnet: ${FLEXGET_BACKEND_SUBNET:-172.30.254.0/24}

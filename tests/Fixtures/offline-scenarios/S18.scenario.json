@@ -1,0 +1,37 @@
+{
+  "profile": "offline-scenario-v1",
+  "configuration": "configurations/S18.synthetic.yml",
+  "taskId": "T1",
+  "input": "inputs/S02.json",
+  "inputFormat": "entries",
+  "state": "state/S01.json",
+  "evaluationTime": "2026-10-24T12:00:00Z",
+  "earlyFilterOrder": "seen-first",
+  "expected": {
+    "schemaVersion": 2,
+    "compatibilityTarget": "FlexGet 3.22.6",
+    "taskId": "T1",
+    "status": "Partial",
+    "templateExpansionVerified": false,
+    "fullRuntimeSupported": false,
+    "sideEffectsEnabled": false,
+    "plugins": [],
+    "entries": [],
+    "issues": [
+      {
+        "plugin": "preview",
+        "code": "missing-template-reference",
+        "dependency": "explicit-local-input",
+        "blocksDecision": true
+      }
+    ],
+    "inputDiagnostics": [],
+    "progress": {
+      "configurationAnalyzed": true,
+      "capturedInputParsed": false,
+      "syntheticStateSupplied": true,
+      "syntheticStateValidated": false,
+      "pipelineEvaluated": false
+    }
+  }
+}

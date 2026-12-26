@@ -1,0 +1,7 @@
+<Project>
+  <PropertyGroup>
+    <ApplicationVersionFallback>1.0.0</ApplicationVersionFallback>
+    <Version>$(ApplicationVersionFallback)</Version>
+    <UpstreamReferenceVersion>3.22.6</UpstreamReferenceVersion>
+  </PropertyGroup>
+</Project>

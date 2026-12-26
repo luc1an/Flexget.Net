@@ -1,0 +1,13 @@
+{
+  "profiles": {
+    "FlexGet.Api": {
+      "commandName": "Project",
+      "launchBrowser": true,
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "FLEXGET_INSTALLATION_IDENTITY": "installation/installation.json"
+      },
+      "applicationUrl": "https://localhost:54244;http://localhost:54247"
+    }
+  }
+}

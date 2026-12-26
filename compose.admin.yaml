@@ -1,0 +1,13 @@
+# Only for the offline storage operations of docs/installation-storage.md, with the API stopped:
+#   docker compose -f compose.yaml -f compose.admin.yaml run --rm --no-deps flexget-api --provision-installation
+#   docker compose -f compose.yaml -f compose.admin.yaml run --rm --no-deps flexget-api --adopt-installation
+# It only makes the identity directory writable. Never include it in `up`.
+services:
+  flexget-api:
+    volumes:
+      - type: bind
+        source: ${FLEXGET_IDENTITY_DIR:-./installation}
+        target: /app/installation
+        read_only: false
+        bind:
+          create_host_path: false

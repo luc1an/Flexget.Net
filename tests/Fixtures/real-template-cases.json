@@ -1,0 +1,1210 @@
+[
+  {
+    "id": "empty",
+    "yaml": "tasks: {demo: {}}",
+    "task": "demo",
+    "expected": {
+      "status": "Success",
+      "diagnostic": "None",
+      "digest": "08f271887ce94707da822d5263bae19d5519cb3614e0daedc4c7ce5dab7473f1",
+      "appliedTemplates": []
+    }
+  },
+  {
+    "id": "single",
+    "yaml": "tasks: {demo: {template: base}}\ntemplates: {base: {quality: 1080p}}",
+    "task": "demo",
+    "expected": {
+      "status": "Success",
+      "diagnostic": "None",
+      "digest": "61e677ba6cc3f5b7f7313c792eb65175c929cbf9c2eb9a1239267ba1950e2ddf",
+      "appliedTemplates": [
+        1
+      ]
+    }
+  },
+  {
+    "id": "global",
+    "yaml": "tasks: {demo: {rss: direct}}\ntemplates: {global: {quality: 720p}}",
+    "task": "demo",
+    "expected": {
+      "status": "Success",
+      "diagnostic": "None",
+      "digest": "e45df80b173db300d89e4e6473a6bf9e86e2f0b52b67159ae29c03191b22fe33",
+      "appliedTemplates": [
+        1
+      ]
+    }
+  },
+  {
+    "id": "ordered",
+    "yaml": "tasks: {demo: {template: [first, second]}}\ntemplates: {first: {rss: first}, second: {rss: second}}",
+    "task": "demo",
+    "expected": {
+      "status": "Success",
+      "diagnostic": "None",
+      "digest": "9849f14219a7d5baf24b9c7b9e6397891c05436705475e41cbbb385d1c9c598d",
+      "appliedTemplates": [
+        1,
+        2
+      ]
+    }
+  },
+  {
+    "id": "reverse-order",
+    "yaml": "tasks: {demo: {template: [second, first]}}\ntemplates: {first: {rss: first}, second: {rss: second}}",
+    "task": "demo",
+    "expected": {
+      "status": "Success",
+      "diagnostic": "None",
+      "digest": "7559bb9a23a65cfadbe253a4ae8b6dda637ca812ed46f4403c4d2251b8d55dfc",
+      "appliedTemplates": [
+        2,
+        1
+      ]
+    }
+  },
+  {
+    "id": "nested",
+    "yaml": "tasks: {demo: {template: [first, second]}}\ntemplates: {first: {template: inner, quality: [first]}, second: {quality: [second]}, inner: {quality: [inner]}}",
+    "task": "demo",
+    "expected": {
+      "status": "Success",
+      "diagnostic": "None",
+      "digest": "aeb2ed6128421a4e1436c4191f481f6783ccfa136673495126fe5c666309d3c3",
+      "appliedTemplates": [
+        1,
+        2,
+        3
+      ]
+    }
+  },
+  {
+    "id": "duplicates",
+    "yaml": "tasks: {demo: {template: [base, base]}}\ntemplates: {base: {quality: [item]}}",
+    "task": "demo",
+    "expected": {
+      "status": "Success",
+      "diagnostic": "None",
+      "digest": "938f8b1e26b6ec75f6a05c394ce647c8a281b5a9655657841e2cc1e87e464071",
+      "appliedTemplates": [
+        1,
+        1
+      ]
+    }
+  },
+  {
+    "id": "cycle",
+    "yaml": "tasks: {demo: {template: a}}\ntemplates: {a: {template: b, quality: [a]}, b: {template: a, quality: [b]}}",
+    "task": "demo",
+    "expected": {
+      "status": "Success",
+      "diagnostic": "None",
+      "digest": "5fdfb38826cac66121efcd518cb0e3f04a21e688012ed8b68e9b4bf062b1bb16",
+      "appliedTemplates": [
+        1,
+        2
+      ]
+    }
+  },
+  {
+    "id": "self-cycle",
+    "yaml": "tasks: {demo: {template: [a]}}\ntemplates: {a: {template: a, quality: [a]}}",
+    "task": "demo",
+    "expected": {
+      "status": "Success",
+      "diagnostic": "None",
+      "digest": "57dc8280e62125563270aefa6ca4abc7b3fcc25234aec6addec48e13fe9de888",
+      "appliedTemplates": [
+        1
+      ]
+    }
+  },
+  {
+    "id": "missing",
+    "yaml": "tasks: {demo: {template: absent}}",
+    "task": "demo",
+    "expected": {
+      "status": "Invalid",
+      "diagnostic": "MissingTemplate",
+      "digest": null,
+      "appliedTemplates": []
+    }
+  },
+  {
+    "id": "partial-missing",
+    "yaml": "tasks: {demo: {template: [base, absent]}}\ntemplates: {base: {quality: [base]}}",
+    "task": "demo",
+    "expected": {
+      "status": "Invalid",
+      "diagnostic": "MissingTemplate",
+      "digest": null,
+      "appliedTemplates": [
+        1
+      ]
+    }
+  },
+  {
+    "id": "null-template",
+    "yaml": "tasks: {demo: {template: empty}}\ntemplates: {empty: null}",
+    "task": "demo",
+    "expected": {
+      "status": "Success",
+      "diagnostic": "None",
+      "digest": "052b8320982d18de1510697d49d995bc71368d9161667c732cd5e4780f8899f3",
+      "appliedTemplates": []
+    }
+  },
+  {
+    "id": "disabled-plugin",
+    "yaml": "tasks: {demo: {template: a, _transmission: {password: public-fixture}}}\ntemplates: {a: {_transmission: {port: 9000}, quality: null}}",
+    "task": "demo",
+    "expected": {
+      "status": "Success",
+      "diagnostic": "None",
+      "digest": "0c88c9440d9725a82d0d33c8d061a3f1b8e0a696909a271625f3ce58268daff7",
+      "appliedTemplates": [
+        1
+      ]
+    }
+  },
+  {
+    "id": "recursive-mapping",
+    "yaml": "tasks: {demo: {template: a, transmission: {host: direct, nested: {list: [one]}}}}\ntemplates: {a: {transmission: {host: inherited, port: 9091, nested: {list: [two], other: yes}}}}",
+    "task": "demo",
+    "expected": {
+      "status": "Success",
+      "diagnostic": "None",
+      "digest": "f01dc79cf75c6b6b2cfc2ddd42c715b9561a1d7bb2a18b06a6735aef8faf78b0",
+      "appliedTemplates": [
+        1
+      ]
+    }
+  },
+  {
+    "id": "control-14",
+    "yaml": "tasks: {demo: {template: false}}\ntemplates: {global: {rss: global}, \"false\": {rss: quoted}}",
+    "task": "demo",
+    "expected": {
+      "status": "Success",
+      "diagnostic": "None",
+      "digest": "109151afa295059f30be2f41b7ffe35ef78281021eac95d80affe0be173ec429",
+      "appliedTemplates": []
+    }
+  },
+  {
+    "id": "control-15",
+    "yaml": "tasks: {demo: {template: no}}\ntemplates: {global: {rss: global}, \"false\": {rss: quoted}}",
+    "task": "demo",
+    "expected": {
+      "status": "Success",
+      "diagnostic": "None",
+      "digest": "109151afa295059f30be2f41b7ffe35ef78281021eac95d80affe0be173ec429",
+      "appliedTemplates": []
+    }
+  },
+  {
+    "id": "control-16",
+    "yaml": "tasks: {demo: {template: off}}\ntemplates: {global: {rss: global}, \"false\": {rss: quoted}}",
+    "task": "demo",
+    "expected": {
+      "status": "Success",
+      "diagnostic": "None",
+      "digest": "109151afa295059f30be2f41b7ffe35ef78281021eac95d80affe0be173ec429",
+      "appliedTemplates": []
+    }
+  },
+  {
+    "id": "control-17",
+    "yaml": "tasks: {demo: {template: NO}}\ntemplates: {global: {rss: global}, \"false\": {rss: quoted}}",
+    "task": "demo",
+    "expected": {
+      "status": "Success",
+      "diagnostic": "None",
+      "digest": "109151afa295059f30be2f41b7ffe35ef78281021eac95d80affe0be173ec429",
+      "appliedTemplates": []
+    }
+  },
+  {
+    "id": "control-18",
+    "yaml": "tasks: {demo: {template: !!bool false}}\ntemplates: {global: {rss: global}, \"false\": {rss: quoted}}",
+    "task": "demo",
+    "expected": {
+      "status": "Success",
+      "diagnostic": "None",
+      "digest": "109151afa295059f30be2f41b7ffe35ef78281021eac95d80affe0be173ec429",
+      "appliedTemplates": []
+    }
+  },
+  {
+    "id": "control-19",
+    "yaml": "tasks: {demo: {template: \"false\"}}\ntemplates: {global: {rss: global}, \"false\": {rss: quoted}}",
+    "task": "demo",
+    "expected": {
+      "status": "Success",
+      "diagnostic": "None",
+      "digest": "c53f26b6d656bbc407ed54143f25e5a5ff7e70ccfbf6cbd44865be981807ecaa",
+      "appliedTemplates": [
+        2,
+        1
+      ]
+    }
+  },
+  {
+    "id": "control-20",
+    "yaml": "tasks: {demo: {template: []}}\ntemplates: {global: {rss: global}, \"false\": {rss: quoted}}",
+    "task": "demo",
+    "expected": {
+      "status": "Success",
+      "diagnostic": "None",
+      "digest": "d378089ce679f75523434d9a151c892f74eb66007aa915b2eb787ab46bba1d85",
+      "appliedTemplates": [
+        1
+      ]
+    }
+  },
+  {
+    "id": "control-21",
+    "yaml": "tasks: {demo: {template: [no_global]}}\ntemplates: {global: {rss: global}, \"false\": {rss: quoted}}",
+    "task": "demo",
+    "expected": {
+      "status": "Success",
+      "diagnostic": "None",
+      "digest": "98619a0a000fc2609cc644d4df1fe3ea797f912b7b3eb346a885005c75cd8534",
+      "appliedTemplates": []
+    }
+  },
+  {
+    "id": "control-22",
+    "yaml": "tasks: {demo: {template: [global, no_global]}}\ntemplates: {global: {rss: global}, \"false\": {rss: quoted}}",
+    "task": "demo",
+    "expected": {
+      "status": "Success",
+      "diagnostic": "None",
+      "digest": "98619a0a000fc2609cc644d4df1fe3ea797f912b7b3eb346a885005c75cd8534",
+      "appliedTemplates": []
+    }
+  },
+  {
+    "id": "control-23",
+    "yaml": "tasks: {demo: {template: [no_global, global, global]}}\ntemplates: {global: {rss: global}, \"false\": {rss: quoted}}",
+    "task": "demo",
+    "expected": {
+      "status": "Success",
+      "diagnostic": "None",
+      "digest": "d378089ce679f75523434d9a151c892f74eb66007aa915b2eb787ab46bba1d85",
+      "appliedTemplates": [
+        1
+      ]
+    }
+  },
+  {
+    "id": "control-24",
+    "yaml": "tasks: {demo: {template: [no_global, no_global]}}\ntemplates: {global: {rss: global}, \"false\": {rss: quoted}}",
+    "task": "demo",
+    "expected": {
+      "status": "Invalid",
+      "diagnostic": "MissingTemplate",
+      "digest": null,
+      "appliedTemplates": []
+    }
+  },
+  {
+    "id": "nested-no-global",
+    "yaml": "tasks: {demo: {template: a}}\ntemplates: {a: {template: no_global}, global: {rss: global}, no_global: {quality: nested}}",
+    "task": "demo",
+    "expected": {
+      "status": "Success",
+      "diagnostic": "None",
+      "digest": "8d38c25af1024e06de20e84fe3a9d2da9c572e818e27648343326ac75ec4fd02",
+      "appliedTemplates": [
+        1,
+        2,
+        3
+      ]
+    }
+  },
+  {
+    "id": "nested-disabled",
+    "yaml": "tasks: {demo: {template: a}}\ntemplates: {a: {template: false, quality: 1080p}}",
+    "task": "demo",
+    "expected": {
+      "status": "Success",
+      "diagnostic": "None",
+      "digest": "d5094f9623c5b7a2ae6ecc2a95856b5dd785691a206e0ac3aed408d443ddfca0",
+      "appliedTemplates": [
+        1
+      ]
+    }
+  },
+  {
+    "id": "anchor-task",
+    "yaml": "base: &base {template: a, rss: anchor}\ntasks: {demo: {<<: *base, rss: direct}}\ntemplates: {a: {quality: [x]}}",
+    "task": "demo",
+    "expected": {
+      "status": "Success",
+      "diagnostic": "None",
+      "digest": "1930ad4fb77f5781d491fd5597ca3db9e6e203385689e772d1bfe2f281ad55fd",
+      "appliedTemplates": [
+        1
+      ]
+    }
+  },
+  {
+    "id": "anchor-template",
+    "yaml": "templates: {base: &base {quality: [x]}, a: {<<: *base, rss: extra}}\ntasks: {demo: {template: a}}",
+    "task": "demo",
+    "expected": {
+      "status": "Success",
+      "diagnostic": "None",
+      "digest": "d379b47e771787ad23ecc4c395505faab05c17f7149347af8ff1439bfe385125",
+      "appliedTemplates": [
+        2
+      ]
+    }
+  },
+  {
+    "id": "merge-sequence",
+    "yaml": "templates: {a: &a {rss: first}, b: &b {rss: second, quality: 720p}, c: {<<: [*a, *b]}}\ntasks: {demo: {template: c}}",
+    "task": "demo",
+    "expected": {
+      "status": "Success",
+      "diagnostic": "None",
+      "digest": "90591789f76e5a7d35b50dcc4f3c1a553958bd850acdc4cc8a20a91d081c6338",
+      "appliedTemplates": [
+        3
+      ]
+    }
+  },
+  {
+    "id": "quoted-merge-key",
+    "yaml": "tasks: {demo: {template: a}}\ntemplates: {a: {rss: {\"<<\": literal}}}",
+    "task": "demo",
+    "expected": {
+      "status": "Success",
+      "diagnostic": "None",
+      "digest": "48d4f0b1a43ea9c46e4628c394d975f2721e65c7f94d8790a5d4ecd7309d2eb4",
+      "appliedTemplates": [
+        1
+      ]
+    }
+  },
+  {
+    "id": "alias-control",
+    "yaml": "refs: &refs [a, a]\ntasks: {demo: {template: *refs}}\ntemplates: {a: {quality: [a]}}",
+    "task": "demo",
+    "expected": {
+      "status": "Success",
+      "diagnostic": "None",
+      "digest": "fc8ffcfe14f134f8b8b25f1ab38fc7f164c47d008c08a17f12c7a648264bcb1e",
+      "appliedTemplates": [
+        1,
+        1
+      ]
+    }
+  },
+  {
+    "id": "type-conflict-0-0",
+    "yaml": "tasks: {demo: {template: a, rss: null}}\ntemplates: {a: {rss: null}}",
+    "task": "demo",
+    "expected": {
+      "status": "Success",
+      "diagnostic": "None",
+      "digest": "6006101d9842832d49d2a5bb3ef2300de7d33c0ec0973085d5710256876de15f",
+      "appliedTemplates": [
+        1
+      ]
+    }
+  },
+  {
+    "id": "type-conflict-0-1",
+    "yaml": "tasks: {demo: {template: a, rss: null}}\ntemplates: {a: {rss: false}}",
+    "task": "demo",
+    "expected": {
+      "status": "Success",
+      "diagnostic": "None",
+      "digest": "6006101d9842832d49d2a5bb3ef2300de7d33c0ec0973085d5710256876de15f",
+      "appliedTemplates": [
+        1
+      ]
+    }
+  },
+  {
+    "id": "type-conflict-0-2",
+    "yaml": "tasks: {demo: {template: a, rss: null}}\ntemplates: {a: {rss: true}}",
+    "task": "demo",
+    "expected": {
+      "status": "Success",
+      "diagnostic": "None",
+      "digest": "6006101d9842832d49d2a5bb3ef2300de7d33c0ec0973085d5710256876de15f",
+      "appliedTemplates": [
+        1
+      ]
+    }
+  },
+  {
+    "id": "type-conflict-0-3",
+    "yaml": "tasks: {demo: {template: a, rss: null}}\ntemplates: {a: {rss: 123}}",
+    "task": "demo",
+    "expected": {
+      "status": "Success",
+      "diagnostic": "None",
+      "digest": "6006101d9842832d49d2a5bb3ef2300de7d33c0ec0973085d5710256876de15f",
+      "appliedTemplates": [
+        1
+      ]
+    }
+  },
+  {
+    "id": "type-conflict-0-4",
+    "yaml": "tasks: {demo: {template: a, rss: null}}\ntemplates: {a: {rss: 1.25}}",
+    "task": "demo",
+    "expected": {
+      "status": "Success",
+      "diagnostic": "None",
+      "digest": "6006101d9842832d49d2a5bb3ef2300de7d33c0ec0973085d5710256876de15f",
+      "appliedTemplates": [
+        1
+      ]
+    }
+  },
+  {
+    "id": "type-conflict-0-5",
+    "yaml": "tasks: {demo: {template: a, rss: null}}\ntemplates: {a: {rss: \"scalar\"}}",
+    "task": "demo",
+    "expected": {
+      "status": "Success",
+      "diagnostic": "None",
+      "digest": "6006101d9842832d49d2a5bb3ef2300de7d33c0ec0973085d5710256876de15f",
+      "appliedTemplates": [
+        1
+      ]
+    }
+  },
+  {
+    "id": "type-conflict-0-6",
+    "yaml": "tasks: {demo: {template: a, rss: null}}\ntemplates: {a: {rss: [a, b]}}",
+    "task": "demo",
+    "expected": {
+      "status": "Success",
+      "diagnostic": "None",
+      "digest": "6006101d9842832d49d2a5bb3ef2300de7d33c0ec0973085d5710256876de15f",
+      "appliedTemplates": [
+        1
+      ]
+    }
+  },
+  {
+    "id": "type-conflict-0-7",
+    "yaml": "tasks: {demo: {template: a, rss: null}}\ntemplates: {a: {rss: {x: one, nested: {keep: yes}}}}",
+    "task": "demo",
+    "expected": {
+      "status": "Conflict",
+      "diagnostic": "MergeConflict",
+      "digest": null,
+      "appliedTemplates": []
+    }
+  },
+  {
+    "id": "type-conflict-1-0",
+    "yaml": "tasks: {demo: {template: a, rss: false}}\ntemplates: {a: {rss: null}}",
+    "task": "demo",
+    "expected": {
+      "status": "Success",
+      "diagnostic": "None",
+      "digest": "3372cc100570b3a9759557db97148b1e65151916c72586fe469e03fc19ab9da1",
+      "appliedTemplates": [
+        1
+      ]
+    }
+  },
+  {
+    "id": "type-conflict-1-1",
+    "yaml": "tasks: {demo: {template: a, rss: false}}\ntemplates: {a: {rss: false}}",
+    "task": "demo",
+    "expected": {
+      "status": "Success",
+      "diagnostic": "None",
+      "digest": "3372cc100570b3a9759557db97148b1e65151916c72586fe469e03fc19ab9da1",
+      "appliedTemplates": [
+        1
+      ]
+    }
+  },
+  {
+    "id": "type-conflict-1-2",
+    "yaml": "tasks: {demo: {template: a, rss: false}}\ntemplates: {a: {rss: true}}",
+    "task": "demo",
+    "expected": {
+      "status": "Success",
+      "diagnostic": "None",
+      "digest": "3372cc100570b3a9759557db97148b1e65151916c72586fe469e03fc19ab9da1",
+      "appliedTemplates": [
+        1
+      ]
+    }
+  },
+  {
+    "id": "type-conflict-1-3",
+    "yaml": "tasks: {demo: {template: a, rss: false}}\ntemplates: {a: {rss: 123}}",
+    "task": "demo",
+    "expected": {
+      "status": "Success",
+      "diagnostic": "None",
+      "digest": "3372cc100570b3a9759557db97148b1e65151916c72586fe469e03fc19ab9da1",
+      "appliedTemplates": [
+        1
+      ]
+    }
+  },
+  {
+    "id": "type-conflict-1-4",
+    "yaml": "tasks: {demo: {template: a, rss: false}}\ntemplates: {a: {rss: 1.25}}",
+    "task": "demo",
+    "expected": {
+      "status": "Success",
+      "diagnostic": "None",
+      "digest": "3372cc100570b3a9759557db97148b1e65151916c72586fe469e03fc19ab9da1",
+      "appliedTemplates": [
+        1
+      ]
+    }
+  },
+  {
+    "id": "type-conflict-1-5",
+    "yaml": "tasks: {demo: {template: a, rss: false}}\ntemplates: {a: {rss: \"scalar\"}}",
+    "task": "demo",
+    "expected": {
+      "status": "Success",
+      "diagnostic": "None",
+      "digest": "3372cc100570b3a9759557db97148b1e65151916c72586fe469e03fc19ab9da1",
+      "appliedTemplates": [
+        1
+      ]
+    }
+  },
+  {
+    "id": "type-conflict-1-6",
+    "yaml": "tasks: {demo: {template: a, rss: false}}\ntemplates: {a: {rss: [a, b]}}",
+    "task": "demo",
+    "expected": {
+      "status": "Success",
+      "diagnostic": "None",
+      "digest": "3372cc100570b3a9759557db97148b1e65151916c72586fe469e03fc19ab9da1",
+      "appliedTemplates": [
+        1
+      ]
+    }
+  },
+  {
+    "id": "type-conflict-1-7",
+    "yaml": "tasks: {demo: {template: a, rss: false}}\ntemplates: {a: {rss: {x: one, nested: {keep: yes}}}}",
+    "task": "demo",
+    "expected": {
+      "status": "Conflict",
+      "diagnostic": "MergeConflict",
+      "digest": null,
+      "appliedTemplates": []
+    }
+  },
+  {
+    "id": "type-conflict-2-0",
+    "yaml": "tasks: {demo: {template: a, rss: true}}\ntemplates: {a: {rss: null}}",
+    "task": "demo",
+    "expected": {
+      "status": "Success",
+      "diagnostic": "None",
+      "digest": "f00005f07cbdc08bf9eedbff12ea8a7b0efb2e9f6a139bdc1d7eecefe8a4ea15",
+      "appliedTemplates": [
+        1
+      ]
+    }
+  },
+  {
+    "id": "type-conflict-2-1",
+    "yaml": "tasks: {demo: {template: a, rss: true}}\ntemplates: {a: {rss: false}}",
+    "task": "demo",
+    "expected": {
+      "status": "Success",
+      "diagnostic": "None",
+      "digest": "f00005f07cbdc08bf9eedbff12ea8a7b0efb2e9f6a139bdc1d7eecefe8a4ea15",
+      "appliedTemplates": [
+        1
+      ]
+    }
+  },
+  {
+    "id": "type-conflict-2-2",
+    "yaml": "tasks: {demo: {template: a, rss: true}}\ntemplates: {a: {rss: true}}",
+    "task": "demo",
+    "expected": {
+      "status": "Success",
+      "diagnostic": "None",
+      "digest": "f00005f07cbdc08bf9eedbff12ea8a7b0efb2e9f6a139bdc1d7eecefe8a4ea15",
+      "appliedTemplates": [
+        1
+      ]
+    }
+  },
+  {
+    "id": "type-conflict-2-3",
+    "yaml": "tasks: {demo: {template: a, rss: true}}\ntemplates: {a: {rss: 123}}",
+    "task": "demo",
+    "expected": {
+      "status": "Success",
+      "diagnostic": "None",
+      "digest": "f00005f07cbdc08bf9eedbff12ea8a7b0efb2e9f6a139bdc1d7eecefe8a4ea15",
+      "appliedTemplates": [
+        1
+      ]
+    }
+  },
+  {
+    "id": "type-conflict-2-4",
+    "yaml": "tasks: {demo: {template: a, rss: true}}\ntemplates: {a: {rss: 1.25}}",
+    "task": "demo",
+    "expected": {
+      "status": "Success",
+      "diagnostic": "None",
+      "digest": "f00005f07cbdc08bf9eedbff12ea8a7b0efb2e9f6a139bdc1d7eecefe8a4ea15",
+      "appliedTemplates": [
+        1
+      ]
+    }
+  },
+  {
+    "id": "type-conflict-2-5",
+    "yaml": "tasks: {demo: {template: a, rss: true}}\ntemplates: {a: {rss: \"scalar\"}}",
+    "task": "demo",
+    "expected": {
+      "status": "Success",
+      "diagnostic": "None",
+      "digest": "f00005f07cbdc08bf9eedbff12ea8a7b0efb2e9f6a139bdc1d7eecefe8a4ea15",
+      "appliedTemplates": [
+        1
+      ]
+    }
+  },
+  {
+    "id": "type-conflict-2-6",
+    "yaml": "tasks: {demo: {template: a, rss: true}}\ntemplates: {a: {rss: [a, b]}}",
+    "task": "demo",
+    "expected": {
+      "status": "Success",
+      "diagnostic": "None",
+      "digest": "f00005f07cbdc08bf9eedbff12ea8a7b0efb2e9f6a139bdc1d7eecefe8a4ea15",
+      "appliedTemplates": [
+        1
+      ]
+    }
+  },
+  {
+    "id": "type-conflict-2-7",
+    "yaml": "tasks: {demo: {template: a, rss: true}}\ntemplates: {a: {rss: {x: one, nested: {keep: yes}}}}",
+    "task": "demo",
+    "expected": {
+      "status": "Conflict",
+      "diagnostic": "MergeConflict",
+      "digest": null,
+      "appliedTemplates": []
+    }
+  },
+  {
+    "id": "type-conflict-3-0",
+    "yaml": "tasks: {demo: {template: a, rss: 123}}\ntemplates: {a: {rss: null}}",
+    "task": "demo",
+    "expected": {
+      "status": "Success",
+      "diagnostic": "None",
+      "digest": "906fc40f53b25cbae6510cff26dd11fc3ca836c53ac19ff46517946596c7dcb8",
+      "appliedTemplates": [
+        1
+      ]
+    }
+  },
+  {
+    "id": "type-conflict-3-1",
+    "yaml": "tasks: {demo: {template: a, rss: 123}}\ntemplates: {a: {rss: false}}",
+    "task": "demo",
+    "expected": {
+      "status": "Success",
+      "diagnostic": "None",
+      "digest": "906fc40f53b25cbae6510cff26dd11fc3ca836c53ac19ff46517946596c7dcb8",
+      "appliedTemplates": [
+        1
+      ]
+    }
+  },
+  {
+    "id": "type-conflict-3-2",
+    "yaml": "tasks: {demo: {template: a, rss: 123}}\ntemplates: {a: {rss: true}}",
+    "task": "demo",
+    "expected": {
+      "status": "Success",
+      "diagnostic": "None",
+      "digest": "906fc40f53b25cbae6510cff26dd11fc3ca836c53ac19ff46517946596c7dcb8",
+      "appliedTemplates": [
+        1
+      ]
+    }
+  },
+  {
+    "id": "type-conflict-3-3",
+    "yaml": "tasks: {demo: {template: a, rss: 123}}\ntemplates: {a: {rss: 123}}",
+    "task": "demo",
+    "expected": {
+      "status": "Success",
+      "diagnostic": "None",
+      "digest": "906fc40f53b25cbae6510cff26dd11fc3ca836c53ac19ff46517946596c7dcb8",
+      "appliedTemplates": [
+        1
+      ]
+    }
+  },
+  {
+    "id": "type-conflict-3-4",
+    "yaml": "tasks: {demo: {template: a, rss: 123}}\ntemplates: {a: {rss: 1.25}}",
+    "task": "demo",
+    "expected": {
+      "status": "Success",
+      "diagnostic": "None",
+      "digest": "906fc40f53b25cbae6510cff26dd11fc3ca836c53ac19ff46517946596c7dcb8",
+      "appliedTemplates": [
+        1
+      ]
+    }
+  },
+  {
+    "id": "type-conflict-3-5",
+    "yaml": "tasks: {demo: {template: a, rss: 123}}\ntemplates: {a: {rss: \"scalar\"}}",
+    "task": "demo",
+    "expected": {
+      "status": "Success",
+      "diagnostic": "None",
+      "digest": "906fc40f53b25cbae6510cff26dd11fc3ca836c53ac19ff46517946596c7dcb8",
+      "appliedTemplates": [
+        1
+      ]
+    }
+  },
+  {
+    "id": "type-conflict-3-6",
+    "yaml": "tasks: {demo: {template: a, rss: 123}}\ntemplates: {a: {rss: [a, b]}}",
+    "task": "demo",
+    "expected": {
+      "status": "Success",
+      "diagnostic": "None",
+      "digest": "906fc40f53b25cbae6510cff26dd11fc3ca836c53ac19ff46517946596c7dcb8",
+      "appliedTemplates": [
+        1
+      ]
+    }
+  },
+  {
+    "id": "type-conflict-3-7",
+    "yaml": "tasks: {demo: {template: a, rss: 123}}\ntemplates: {a: {rss: {x: one, nested: {keep: yes}}}}",
+    "task": "demo",
+    "expected": {
+      "status": "Conflict",
+      "diagnostic": "MergeConflict",
+      "digest": null,
+      "appliedTemplates": []
+    }
+  },
+  {
+    "id": "type-conflict-4-0",
+    "yaml": "tasks: {demo: {template: a, rss: 1.25}}\ntemplates: {a: {rss: null}}",
+    "task": "demo",
+    "expected": {
+      "status": "Success",
+      "diagnostic": "None",
+      "digest": "6519deb9a342be7f6f8b96484f221110d227e1e1f25d83854e59a8937c205895",
+      "appliedTemplates": [
+        1
+      ]
+    }
+  },
+  {
+    "id": "type-conflict-4-1",
+    "yaml": "tasks: {demo: {template: a, rss: 1.25}}\ntemplates: {a: {rss: false}}",
+    "task": "demo",
+    "expected": {
+      "status": "Success",
+      "diagnostic": "None",
+      "digest": "6519deb9a342be7f6f8b96484f221110d227e1e1f25d83854e59a8937c205895",
+      "appliedTemplates": [
+        1
+      ]
+    }
+  },
+  {
+    "id": "type-conflict-4-2",
+    "yaml": "tasks: {demo: {template: a, rss: 1.25}}\ntemplates: {a: {rss: true}}",
+    "task": "demo",
+    "expected": {
+      "status": "Success",
+      "diagnostic": "None",
+      "digest": "6519deb9a342be7f6f8b96484f221110d227e1e1f25d83854e59a8937c205895",
+      "appliedTemplates": [
+        1
+      ]
+    }
+  },
+  {
+    "id": "type-conflict-4-3",
+    "yaml": "tasks: {demo: {template: a, rss: 1.25}}\ntemplates: {a: {rss: 123}}",
+    "task": "demo",
+    "expected": {
+      "status": "Success",
+      "diagnostic": "None",
+      "digest": "6519deb9a342be7f6f8b96484f221110d227e1e1f25d83854e59a8937c205895",
+      "appliedTemplates": [
+        1
+      ]
+    }
+  },
+  {
+    "id": "type-conflict-4-4",
+    "yaml": "tasks: {demo: {template: a, rss: 1.25}}\ntemplates: {a: {rss: 1.25}}",
+    "task": "demo",
+    "expected": {
+      "status": "Success",
+      "diagnostic": "None",
+      "digest": "6519deb9a342be7f6f8b96484f221110d227e1e1f25d83854e59a8937c205895",
+      "appliedTemplates": [
+        1
+      ]
+    }
+  },
+  {
+    "id": "type-conflict-4-5",
+    "yaml": "tasks: {demo: {template: a, rss: 1.25}}\ntemplates: {a: {rss: \"scalar\"}}",
+    "task": "demo",
+    "expected": {
+      "status": "Success",
+      "diagnostic": "None",
+      "digest": "6519deb9a342be7f6f8b96484f221110d227e1e1f25d83854e59a8937c205895",
+      "appliedTemplates": [
+        1
+      ]
+    }
+  },
+  {
+    "id": "type-conflict-4-6",
+    "yaml": "tasks: {demo: {template: a, rss: 1.25}}\ntemplates: {a: {rss: [a, b]}}",
+    "task": "demo",
+    "expected": {
+      "status": "Success",
+      "diagnostic": "None",
+      "digest": "6519deb9a342be7f6f8b96484f221110d227e1e1f25d83854e59a8937c205895",
+      "appliedTemplates": [
+        1
+      ]
+    }
+  },
+  {
+    "id": "type-conflict-4-7",
+    "yaml": "tasks: {demo: {template: a, rss: 1.25}}\ntemplates: {a: {rss: {x: one, nested: {keep: yes}}}}",
+    "task": "demo",
+    "expected": {
+      "status": "Conflict",
+      "diagnostic": "MergeConflict",
+      "digest": null,
+      "appliedTemplates": []
+    }
+  },
+  {
+    "id": "type-conflict-5-0",
+    "yaml": "tasks: {demo: {template: a, rss: \"scalar\"}}\ntemplates: {a: {rss: null}}",
+    "task": "demo",
+    "expected": {
+      "status": "Success",
+      "diagnostic": "None",
+      "digest": "33d85c09d6eebf450e951f68387b978d63a3907886f9c7b13dadbbb86a5ed4aa",
+      "appliedTemplates": [
+        1
+      ]
+    }
+  },
+  {
+    "id": "type-conflict-5-1",
+    "yaml": "tasks: {demo: {template: a, rss: \"scalar\"}}\ntemplates: {a: {rss: false}}",
+    "task": "demo",
+    "expected": {
+      "status": "Success",
+      "diagnostic": "None",
+      "digest": "33d85c09d6eebf450e951f68387b978d63a3907886f9c7b13dadbbb86a5ed4aa",
+      "appliedTemplates": [
+        1
+      ]
+    }
+  },
+  {
+    "id": "type-conflict-5-2",
+    "yaml": "tasks: {demo: {template: a, rss: \"scalar\"}}\ntemplates: {a: {rss: true}}",
+    "task": "demo",
+    "expected": {
+      "status": "Success",
+      "diagnostic": "None",
+      "digest": "33d85c09d6eebf450e951f68387b978d63a3907886f9c7b13dadbbb86a5ed4aa",
+      "appliedTemplates": [
+        1
+      ]
+    }
+  },
+  {
+    "id": "type-conflict-5-3",
+    "yaml": "tasks: {demo: {template: a, rss: \"scalar\"}}\ntemplates: {a: {rss: 123}}",
+    "task": "demo",
+    "expected": {
+      "status": "Success",
+      "diagnostic": "None",
+      "digest": "33d85c09d6eebf450e951f68387b978d63a3907886f9c7b13dadbbb86a5ed4aa",
+      "appliedTemplates": [
+        1
+      ]
+    }
+  },
+  {
+    "id": "type-conflict-5-4",
+    "yaml": "tasks: {demo: {template: a, rss: \"scalar\"}}\ntemplates: {a: {rss: 1.25}}",
+    "task": "demo",
+    "expected": {
+      "status": "Success",
+      "diagnostic": "None",
+      "digest": "33d85c09d6eebf450e951f68387b978d63a3907886f9c7b13dadbbb86a5ed4aa",
+      "appliedTemplates": [
+        1
+      ]
+    }
+  },
+  {
+    "id": "type-conflict-5-5",
+    "yaml": "tasks: {demo: {template: a, rss: \"scalar\"}}\ntemplates: {a: {rss: \"scalar\"}}",
+    "task": "demo",
+    "expected": {
+      "status": "Success",
+      "diagnostic": "None",
+      "digest": "33d85c09d6eebf450e951f68387b978d63a3907886f9c7b13dadbbb86a5ed4aa",
+      "appliedTemplates": [
+        1
+      ]
+    }
+  },
+  {
+    "id": "type-conflict-5-6",
+    "yaml": "tasks: {demo: {template: a, rss: \"scalar\"}}\ntemplates: {a: {rss: [a, b]}}",
+    "task": "demo",
+    "expected": {
+      "status": "Success",
+      "diagnostic": "None",
+      "digest": "33d85c09d6eebf450e951f68387b978d63a3907886f9c7b13dadbbb86a5ed4aa",
+      "appliedTemplates": [
+        1
+      ]
+    }
+  },
+  {
+    "id": "type-conflict-5-7",
+    "yaml": "tasks: {demo: {template: a, rss: \"scalar\"}}\ntemplates: {a: {rss: {x: one, nested: {keep: yes}}}}",
+    "task": "demo",
+    "expected": {
+      "status": "Conflict",
+      "diagnostic": "MergeConflict",
+      "digest": null,
+      "appliedTemplates": []
+    }
+  },
+  {
+    "id": "type-conflict-6-0",
+    "yaml": "tasks: {demo: {template: a, rss: [a, b]}}\ntemplates: {a: {rss: null}}",
+    "task": "demo",
+    "expected": {
+      "status": "Success",
+      "diagnostic": "None",
+      "digest": "14d27fe9f2943ebdd2a5e235fcfd4ab9c2e233ef0d2cc4bf2aa3cf764be3e2f9",
+      "appliedTemplates": [
+        1
+      ]
+    }
+  },
+  {
+    "id": "type-conflict-6-1",
+    "yaml": "tasks: {demo: {template: a, rss: [a, b]}}\ntemplates: {a: {rss: false}}",
+    "task": "demo",
+    "expected": {
+      "status": "Success",
+      "diagnostic": "None",
+      "digest": "14d27fe9f2943ebdd2a5e235fcfd4ab9c2e233ef0d2cc4bf2aa3cf764be3e2f9",
+      "appliedTemplates": [
+        1
+      ]
+    }
+  },
+  {
+    "id": "type-conflict-6-2",
+    "yaml": "tasks: {demo: {template: a, rss: [a, b]}}\ntemplates: {a: {rss: true}}",
+    "task": "demo",
+    "expected": {
+      "status": "Success",
+      "diagnostic": "None",
+      "digest": "14d27fe9f2943ebdd2a5e235fcfd4ab9c2e233ef0d2cc4bf2aa3cf764be3e2f9",
+      "appliedTemplates": [
+        1
+      ]
+    }
+  },
+  {
+    "id": "type-conflict-6-3",
+    "yaml": "tasks: {demo: {template: a, rss: [a, b]}}\ntemplates: {a: {rss: 123}}",
+    "task": "demo",
+    "expected": {
+      "status": "Success",
+      "diagnostic": "None",
+      "digest": "14d27fe9f2943ebdd2a5e235fcfd4ab9c2e233ef0d2cc4bf2aa3cf764be3e2f9",
+      "appliedTemplates": [
+        1
+      ]
+    }
+  },
+  {
+    "id": "type-conflict-6-4",
+    "yaml": "tasks: {demo: {template: a, rss: [a, b]}}\ntemplates: {a: {rss: 1.25}}",
+    "task": "demo",
+    "expected": {
+      "status": "Success",
+      "diagnostic": "None",
+      "digest": "14d27fe9f2943ebdd2a5e235fcfd4ab9c2e233ef0d2cc4bf2aa3cf764be3e2f9",
+      "appliedTemplates": [
+        1
+      ]
+    }
+  },
+  {
+    "id": "type-conflict-6-5",
+    "yaml": "tasks: {demo: {template: a, rss: [a, b]}}\ntemplates: {a: {rss: \"scalar\"}}",
+    "task": "demo",
+    "expected": {
+      "status": "Success",
+      "diagnostic": "None",
+      "digest": "14d27fe9f2943ebdd2a5e235fcfd4ab9c2e233ef0d2cc4bf2aa3cf764be3e2f9",
+      "appliedTemplates": [
+        1
+      ]
+    }
+  },
+  {
+    "id": "type-conflict-6-6",
+    "yaml": "tasks: {demo: {template: a, rss: [a, b]}}\ntemplates: {a: {rss: [a, b]}}",
+    "task": "demo",
+    "expected": {
+      "status": "Success",
+      "diagnostic": "None",
+      "digest": "a2930b39fcac82761ab364727b1eb04609cea1b575e8d34b6d6572de947e7429",
+      "appliedTemplates": [
+        1
+      ]
+    }
+  },
+  {
+    "id": "type-conflict-6-7",
+    "yaml": "tasks: {demo: {template: a, rss: [a, b]}}\ntemplates: {a: {rss: {x: one, nested: {keep: yes}}}}",
+    "task": "demo",
+    "expected": {
+      "status": "Conflict",
+      "diagnostic": "MergeConflict",
+      "digest": null,
+      "appliedTemplates": []
+    }
+  },
+  {
+    "id": "type-conflict-7-0",
+    "yaml": "tasks: {demo: {template: a, rss: {x: one, nested: {keep: yes}}}}\ntemplates: {a: {rss: null}}",
+    "task": "demo",
+    "expected": {
+      "status": "Conflict",
+      "diagnostic": "MergeConflict",
+      "digest": null,
+      "appliedTemplates": []
+    }
+  },
+  {
+    "id": "type-conflict-7-1",
+    "yaml": "tasks: {demo: {template: a, rss: {x: one, nested: {keep: yes}}}}\ntemplates: {a: {rss: false}}",
+    "task": "demo",
+    "expected": {
+      "status": "Conflict",
+      "diagnostic": "MergeConflict",
+      "digest": null,
+      "appliedTemplates": []
+    }
+  },
+  {
+    "id": "type-conflict-7-2",
+    "yaml": "tasks: {demo: {template: a, rss: {x: one, nested: {keep: yes}}}}\ntemplates: {a: {rss: true}}",
+    "task": "demo",
+    "expected": {
+      "status": "Conflict",
+      "diagnostic": "MergeConflict",
+      "digest": null,
+      "appliedTemplates": []
+    }
+  },
+  {
+    "id": "type-conflict-7-3",
+    "yaml": "tasks: {demo: {template: a, rss: {x: one, nested: {keep: yes}}}}\ntemplates: {a: {rss: 123}}",
+    "task": "demo",
+    "expected": {
+      "status": "Conflict",
+      "diagnostic": "MergeConflict",
+      "digest": null,
+      "appliedTemplates": []
+    }
+  },
+  {
+    "id": "type-conflict-7-4",
+    "yaml": "tasks: {demo: {template: a, rss: {x: one, nested: {keep: yes}}}}\ntemplates: {a: {rss: 1.25}}",
+    "task": "demo",
+    "expected": {
+      "status": "Conflict",
+      "diagnostic": "MergeConflict",
+      "digest": null,
+      "appliedTemplates": []
+    }
+  },
+  {
+    "id": "type-conflict-7-5",
+    "yaml": "tasks: {demo: {template: a, rss: {x: one, nested: {keep: yes}}}}\ntemplates: {a: {rss: \"scalar\"}}",
+    "task": "demo",
+    "expected": {
+      "status": "Conflict",
+      "diagnostic": "MergeConflict",
+      "digest": null,
+      "appliedTemplates": []
+    }
+  },
+  {
+    "id": "type-conflict-7-6",
+    "yaml": "tasks: {demo: {template: a, rss: {x: one, nested: {keep: yes}}}}\ntemplates: {a: {rss: [a, b]}}",
+    "task": "demo",
+    "expected": {
+      "status": "Conflict",
+      "diagnostic": "MergeConflict",
+      "digest": null,
+      "appliedTemplates": []
+    }
+  },
+  {
+    "id": "type-conflict-7-7",
+    "yaml": "tasks: {demo: {template: a, rss: {x: one, nested: {keep: yes}}}}\ntemplates: {a: {rss: {x: one, nested: {keep: yes}}}}",
+    "task": "demo",
+    "expected": {
+      "status": "Success",
+      "diagnostic": "None",
+      "digest": "e622ca3e039f4effa6f30f3c9d7ac2094bc3ef9dc4347850cf7345f51c50a35b",
+      "appliedTemplates": [
+        1
+      ]
+    }
+  }
+]

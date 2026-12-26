@@ -1,0 +1,17 @@
+import type { Schedule, Authority, Recovery, Occurrence } from '../src/schedulingApi';
+export const sid = 'sch-' + 'a'.repeat(32);
+export const gid = 'grant-' + 'b'.repeat(64);
+export const eid = 'exec-' + 'c'.repeat(32);
+export const oid = `occ2-${sid}:639028260000000000`;
+export const at = '2026-01-01T01:00:00+00:00';
+export const definition: Schedule = { id: sid, task: 'fixture_task', enabled: true, revision: 1, trigger: { kind: 'interval', intervalSeconds: 3600, anchorUtc: '2026-01-01T00:00:00+00:00' }, configurationFingerprint: 'a'.repeat(64), createdAt: at, modifiedAt: at, deletedAt: null };
+export const wireSchedule = (s: Schedule = definition) => ({ ...s, trigger: { kind: s.trigger.kind, intervalSeconds: s.trigger.kind === 'interval' ? s.trigger.intervalSeconds : null, anchorUtc: s.trigger.kind === 'interval' ? s.trigger.anchorUtc : null, expression: s.trigger.kind === 'cron' ? s.trigger.expression : null, timeZoneId: s.trigger.kind === 'cron' ? s.trigger.timeZoneId : null } });
+export const activeGrant = { id: gid, scheduleId: sid, task: definition.task, revision: 1, configurationFingerprint: definition.configurationFingerprint, state: 'Active' as const, createdAt: at, updatedAt: at, endedAt: null };
+export const authority: Authority = { version: 1, activeGrant, effective: true, state: 'Active' };
+export const absent: Authority = { version: 0, activeGrant: null, effective: false, state: 'Absent' };
+export const occurrence: Occurrence = { id: oid, scheduleId: sid, revision: 1, task: definition.task, configurationFingerprint: definition.configurationFingerprint, state: 'ReconciliationRequired', scheduledAt: at, claimedAt: at, updatedAt: at, executionId: eid, reason: 'ExecutionUncertain' };
+export const recovery: Recovery = { occurrence, version: 3, acknowledgement: null, receipt: { id: eid, task: definition.task, status: 'completed', startedAt: at, finishedAt: at, entryCount: 1 }, notificationRegistrationState: 'registered', notificationStatuses: [{ status: 'interrupted', count: 1 }], reservationCount: 2, recoveryAt: at, reconciliationReason: 'ExecutionUncertain', active: true, canAcknowledge: true };
+export const audit = [{ sequence: 1, from: null, to: 'Claimed', at, reason: null, executionId: null }, { sequence: 2, from: 'Claimed', to: 'Running', at, reason: null, executionId: eid }, { sequence: 3, from: 'Running', to: 'ReconciliationRequired', at, reason: 'ExecutionUncertain', executionId: eid }];
+export const consentAudit = [{ sequence: 1, grantId: gid, from: null, to: 'Active', reason: 'ExplicitGrant', actor: 'identity-owner', at }];
+export const projection = { available: true, schedulerEnabled: true, requiresStandingAuthorization: true, configurationStatus: 'available', projection: 'native-owned-schedules', managementApi: '/api/schedules', nextAfterId: null, diagnostic: 'Current owned schedule definitions. Enabled schedules still require effective standing consent and execution readiness.', items: [{ task: definition.task, expression: 'every 3600 seconds', enabled: true, lastExecution: at, nextExecution: '2026-01-01T02:00:00+00:00', simulationAvailable: true, schedule: wireSchedule(), grantStatus: 'Active', authorizationEffective: true, authorizationVersion: 1, nextOccurrence: '2026-01-01T02:00:00+00:00', lastExecutionHistoryTruncated: false }] };
+export const readiness = { server: { state: 'ready', diagnostics: [] }, tasks: [{ name: definition.task, simulation: { state: 'ready', diagnostics: [] }, execution: { state: 'ready', diagnostics: [] } }] };

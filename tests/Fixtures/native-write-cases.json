@@ -1,0 +1,157 @@
+[
+ {
+  "name": "lost-response-keeps-the-first-position",
+  "runs": [
+   {
+    "titles": [
+     "Show.S01E01.720p.HDTV.x264-AAA",
+     "Show.S01E02.720p.HDTV.x264-AAA"
+    ],
+    "output": "response-lost"
+   },
+   {
+    "titles": [
+     "Show.S01E02.720p.HDTV.x264-AAA",
+     "Show.S01E01.720p.HDTV.x264-AAA",
+     "Show.S01E01.PROPER.720p.HDTV.x264-AAA"
+    ],
+    "output": "ok"
+   }
+  ],
+  "python": [
+   [
+    "Show",
+    "S01E01",
+    "Show.S01E01.720p.HDTV.x264-AAA",
+    0,
+    0
+   ],
+   [
+    "Show",
+    "S01E02",
+    "Show.S01E02.720p.HDTV.x264-AAA",
+    0,
+    1
+   ],
+   [
+    "Show",
+    "S01E01",
+    "Show.S01E01.PROPER.720p.HDTV.x264-AAA",
+    1,
+    1
+   ]
+  ]
+ },
+ {
+  "name": "refused-then-other-qualities-and-a-proper",
+  "runs": [
+   {
+    "titles": [
+     "Show.S01E01.720p.HDTV.x264-AAA",
+     "Show.S01E01.1080p.WEB-DL.x264-AAA"
+    ],
+    "output": "add-refused"
+   },
+   {
+    "titles": [
+     "Show.S01E01.1080p.WEB-DL.x264-AAA",
+     "Show.S01E01.PROPER.720p.HDTV.x264-AAA",
+     "Show.S01E01.720p.HDTV.x264-AAA"
+    ],
+    "output": "ok"
+   }
+  ],
+  "python": [
+   [
+    "Show",
+    "S01E01",
+    "Show.S01E01.720p.HDTV.x264-AAA",
+    0,
+    0
+   ],
+   [
+    "Show",
+    "S01E01",
+    "Show.S01E01.1080p.WEB-DL.x264-AAA",
+    0,
+    1
+   ],
+   [
+    "Show",
+    "S01E01",
+    "Show.S01E01.PROPER.720p.HDTV.x264-AAA",
+    1,
+    0
+   ]
+  ]
+ },
+ {
+  "name": "mixed-outcomes-over-runs",
+  "runs": [
+   {
+    "titles": [
+     "Show.S01E01.720p.HDTV.x264-AAA"
+    ],
+    "output": "ok"
+   },
+   {
+    "titles": [
+     "Show.S01E01.1080p.WEB-DL.x264-AAA",
+     "Show.S01E01.PROPER.720p.HDTV.x264-AAA",
+     "Show.S01E01.720p.HDTV.x264-AAA"
+    ],
+    "output": "ok"
+   },
+   {
+    "titles": [
+     "Show.S01E02.720p.HDTV.x264-AAA"
+    ],
+    "output": "response-lost"
+   },
+   {
+    "titles": [
+     "Show.S01E03.720p.HDTV.x264-AAA",
+     "Show.S01E02.720p.HDTV.x264-AAA"
+    ],
+    "output": "duplicate"
+   }
+  ],
+  "python": [
+   [
+    "Show",
+    "S01E01",
+    "Show.S01E01.720p.HDTV.x264-AAA",
+    0,
+    1
+   ],
+   [
+    "Show",
+    "S01E01",
+    "Show.S01E01.1080p.WEB-DL.x264-AAA",
+    0,
+    0
+   ],
+   [
+    "Show",
+    "S01E01",
+    "Show.S01E01.PROPER.720p.HDTV.x264-AAA",
+    1,
+    1
+   ],
+   [
+    "Show",
+    "S01E02",
+    "Show.S01E02.720p.HDTV.x264-AAA",
+    0,
+    1
+   ],
+   [
+    "Show",
+    "S01E03",
+    "Show.S01E03.720p.HDTV.x264-AAA",
+    0,
+    1
+   ]
+  ]
+ }
+]

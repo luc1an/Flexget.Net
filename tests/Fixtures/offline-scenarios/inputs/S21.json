@@ -1,0 +1,13 @@
+{
+  "profile": "captured-preview-v1",
+  "entries": [
+    {
+      "title": "Fixture.Movie.720p",
+      "url": "https://fixture.invalid/item",
+      "initialDecision": "Accepted",
+      "files": [
+        "episode.exe"
+      ]
+    }
+  ]
+}

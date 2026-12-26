@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 2,
+  "mode": "dotnet-structure-and-template-references-only",
+  "configurationCompleteness": "unverified",
+  "templateExpansionVerified": false,
+  "runtimeRegistryVerified": false,
+  "sideEffectsEnabled": false,
+  "taskCount": 2,
+  "templateCount": 4,
+  "tasks": [
+    {
+      "id": "T1",
+      "declaredPlugins": [
+        "rss",
+        "seen",
+        "template"
+      ],
+      "referencedTemplateIds": [
+        "P1",
+        "P4"
+      ],
+      "unresolvedTemplateCount": 0,
+      "nestedTemplateReferenceCount": 0,
+      "inheritedPluginCandidates": [
+        "notify",
+        "quality",
+        "retry_failed",
+        "seen_movies",
+        "transmission"
+      ],
+      "effectivePluginCandidates": [
+        "notify",
+        "quality",
+        "retry_failed",
+        "rss",
+        "seen",
+        "seen_movies",
+        "template",
+        "transmission"
+      ],
+      "blockers": [
+        "template-semantics-unverified",
+        "runtime-schema-unverified",
+        "runtime-registry-unverified",
+        "external-side-effects-disabled"
+      ]
+    },
+    {
+      "id": "T2",
+      "declaredPlugins": [
+        "content_filter",
+        "rss",
+        "template"
+      ],
+      "referencedTemplateIds": [
+        "P2",
+        "P3"
+      ],
+      "unresolvedTemplateCount": 0,
+      "nestedTemplateReferenceCount": 0,
+      "inheritedPluginCandidates": [
+        "exists_series",
+        "notify",
+        "quality",
+        "retry_failed",
+        "series",
+        "transmission"
+      ],
+      "effectivePluginCandidates": [
+        "content_filter",
+        "exists_series",
+        "notify",
+        "quality",
+        "retry_failed",
+        "rss",
+        "series",
+        "template",
+        "transmission"
+      ],
+      "blockers": [
+        "template-semantics-unverified",
+        "runtime-schema-unverified",
+        "runtime-registry-unverified",
+        "external-side-effects-disabled"
+      ]
+    }
+  ]
+}

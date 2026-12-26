@@ -1,0 +1,45 @@
+# Optional read-only NAS media mounts; series provides RSS filesystem evidence.
+# Fill the FLEXGET_MEDIA_* variables in the ignored .env file first.
+services:
+  flexget-api:
+    environment:
+      FLEXGET_SERIES_MOUNTS: '${FLEXGET_SERIES_MOUNTS:-}'
+    volumes:
+      - type: volume
+        source: series
+        target: /app/media/series
+        read_only: true
+        volume:
+          nocopy: true
+      - type: volume
+        source: movies
+        target: /app/media/movies
+        read_only: true
+        volume:
+          nocopy: true
+      - type: volume
+        source: other
+        target: /app/media/other
+        read_only: true
+        volume:
+          nocopy: true
+
+volumes:
+  series:
+    driver: local
+    driver_opts:
+      type: cifs
+      device: '//${FLEXGET_MEDIA_HOST:?Set the NAS hostname or address}/${FLEXGET_MEDIA_SERIES:-${FLEXGET_MEDIA_SHARE:-series}}'
+      o: 'addr=${FLEXGET_MEDIA_HOST},username=${FLEXGET_MEDIA_USERNAME:?Set the SMB username},password=${FLEXGET_MEDIA_PASSWORD:?Set the SMB password},vers=3.0,ro'
+  movies:
+    driver: local
+    driver_opts:
+      type: cifs
+      device: '//${FLEXGET_MEDIA_HOST:?Set the NAS hostname or address}/${FLEXGET_MEDIA_MOVIES:-movies}'
+      o: 'addr=${FLEXGET_MEDIA_HOST},username=${FLEXGET_MEDIA_USERNAME:?Set the SMB username},password=${FLEXGET_MEDIA_PASSWORD:?Set the SMB password},vers=3.0,ro'
+  other:
+    driver: local
+    driver_opts:
+      type: cifs
+      device: '//${FLEXGET_MEDIA_HOST:?Set the NAS hostname or address}/${FLEXGET_MEDIA_OTHER:-other}'
+      o: 'addr=${FLEXGET_MEDIA_HOST},username=${FLEXGET_MEDIA_USERNAME:?Set the SMB username},password=${FLEXGET_MEDIA_PASSWORD:?Set the SMB password},vers=3.0,ro'

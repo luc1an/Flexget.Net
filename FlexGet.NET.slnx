@@ -1,0 +1,38 @@
+<Solution>
+  <Project Path="tools/FlexGet.AppHost/FlexGet.AppHost.csproj" />
+  <Project Path="tools/FlexGet.StatefulProbe/FlexGet.StatefulProbe.csproj" />
+  <Project Path="src/FlexGet.StatefulCompatibility/FlexGet.StatefulCompatibility.csproj" />
+  <Project Path="tools/FlexGet.PipelineProbe/FlexGet.PipelineProbe.csproj" />
+  <Project Path="src/FlexGet.OfflinePipeline/FlexGet.OfflinePipeline.csproj" />
+  <Project Path="src/FlexGet.SeriesParsing/FlexGet.SeriesParsing.csproj" />
+  <Project Path="tools/FlexGet.SeriesParsingProbe/FlexGet.SeriesParsingProbe.csproj" />
+  <Project Path="src/FlexGet.Quality/FlexGet.Quality.csproj" />
+  <Project Path="tools/FlexGet.QualityProbe/FlexGet.QualityProbe.csproj" />
+  <Project Path="src/FlexGet.Rss/FlexGet.Rss.csproj" />
+  <Project Path="tools/FlexGet.RssProbe/FlexGet.RssProbe.csproj" />
+  <Project Path="tools/FlexGet.TemplateProbe/FlexGet.TemplateProbe.csproj" />
+  <Project Path="tools/FlexGet.SimulationProbe/FlexGet.SimulationProbe.csproj" />
+  <Project Path="src/FlexGet.Simulation/FlexGet.Simulation.csproj" />
+  <Project Path="tools/FlexGet.TaskProbe/FlexGet.TaskProbe.csproj" />
+  <Project Path="tools/FlexGet.SeriesProbe/FlexGet.SeriesProbe.csproj" />
+  <Folder Name="/src/">
+    <Project Path="src/FlexGet.TemplateCompiler/FlexGet.TemplateCompiler.csproj" />
+  </Folder>
+  <Project Path="src/FlexGet.Api/FlexGet.Api.csproj" />
+  <Project Path="src/FlexGet.Core/FlexGet.Core.csproj" />
+  <Project Path="src/FlexGet.Configuration/FlexGet.Configuration.csproj" />
+  <Project Path="src/FlexGet.Persistence/FlexGet.Persistence.csproj" />
+  <Project Path="src/FlexGet.Worker/FlexGet.Worker.csproj" />
+  <Project Path="src/FlexGet.Notifications/FlexGet.Notifications.csproj" />
+  <Project Path="src/FlexGet.Scheduling/FlexGet.Scheduling.csproj" />
+  <Project Path="tests/FlexGet.CompatibilityTests/FlexGet.CompatibilityTests.csproj" />
+  <Project Path="tests/FlexGet.Api.IntegrationTests/FlexGet.Api.IntegrationTests.csproj" />
+  <Project Path="src/FlexGet.ConfigurationPreview/FlexGet.ConfigurationPreview.csproj" />
+  <Project Path="tools/FlexGet.ConfigPreview/FlexGet.ConfigPreview.csproj" />
+  <Project Path="tools/FlexGet.ConfigPreviewProbe/FlexGet.ConfigPreviewProbe.csproj" />
+  <Project Path="src/FlexGet.DecisionPreview/FlexGet.CapturedDecisionPreview.csproj" />
+  <Project Path="tools/FlexGet.DecisionPreview/FlexGet.DecisionPreview.csproj" />
+  <Project Path="tools/FlexGet.DecisionPreviewProbe/FlexGet.DecisionPreviewProbe.csproj" />
+  <Project Path="tools/FlexGet.TransmissionManualProbe/FlexGet.TransmissionManualProbe.csproj" />
+  <Project Path="tools/FlexGet.LegacyAssessment/FlexGet.LegacyAssessment.csproj" />
+</Solution>

@@ -1,0 +1,713 @@
+[
+  {
+    "id": "multi-string-list",
+    "reportOnly": true,
+    "preferBestSeriesRelease": true,
+    "taskId": "T1",
+    "yaml": "tasks: {fixture_task: {seen: false, retry_failed: false, series: [Wardens, Northern Harbor]}}",
+    "clock": "2026-10-26T12:00:00Z",
+    "order": "seen-first",
+    "input": {
+      "profile": "captured-preview-v1",
+      "entries": [
+        {
+          "title": "Wardens S02E04 720p WEB-DL H264",
+          "url": "https://fixture.invalid/0",
+          "quality": "720p webdl h264"
+        },
+        {
+          "title": "Wardens S02E04 1080p WEB-DL H264",
+          "url": "https://fixture.invalid/1",
+          "quality": "1080p webdl h264"
+        },
+        {
+          "title": "Northern Harbor S01E07 720p WEB-DL H264",
+          "url": "https://fixture.invalid/2",
+          "quality": "720p webdl h264"
+        },
+        {
+          "title": "Northern Harbor S01E07 1080p WEB-DL H264",
+          "url": "https://fixture.invalid/3",
+          "quality": "1080p webdl h264"
+        }
+      ]
+    },
+    "state": {
+      "profile": "synthetic-preview-state-v1",
+      "complete": true,
+      "seriesHistories": [
+        {
+          "profile": "complete-single-series-episodes-v1",
+          "seriesName": "Wardens",
+          "complete": true,
+          "beginAbsent": true,
+          "seasonPacksAbsent": true,
+          "releases": []
+        },
+        {
+          "profile": "complete-single-series-episodes-v1",
+          "seriesName": "Northern Harbor",
+          "complete": true,
+          "beginAbsent": true,
+          "seasonPacksAbsent": true,
+          "releases": []
+        }
+      ]
+    },
+    "expected": {
+      "upstreamSuppliedOrder": [
+        "Accepted",
+        "Undecided",
+        "Accepted",
+        "Undecided"
+      ],
+      "previewPolicy": [
+        "Accepted",
+        "Rejected",
+        "Accepted",
+        "Rejected"
+      ]
+    }
+  },
+  {
+    "id": "per-series-quality",
+    "reportOnly": true,
+    "preferBestSeriesRelease": true,
+    "taskId": "T1",
+    "yaml": "tasks: {fixture_task: {seen: false, retry_failed: false, series: [{Wardens: {identified_by: ep, quality: '720p'}}, Northern Harbor]}}",
+    "clock": "2026-10-26T12:00:00Z",
+    "order": "seen-first",
+    "input": {
+      "profile": "captured-preview-v1",
+      "entries": [
+        {
+          "title": "Wardens S02E04 720p WEB-DL H264",
+          "url": "https://fixture.invalid/0",
+          "quality": "720p webdl h264"
+        },
+        {
+          "title": "Wardens S02E04 1080p WEB-DL H264",
+          "url": "https://fixture.invalid/1",
+          "quality": "1080p webdl h264"
+        },
+        {
+          "title": "Northern Harbor S01E07 720p WEB-DL H264",
+          "url": "https://fixture.invalid/2",
+          "quality": "720p webdl h264"
+        },
+        {
+          "title": "Northern Harbor S01E07 1080p WEB-DL H264",
+          "url": "https://fixture.invalid/3",
+          "quality": "1080p webdl h264"
+        }
+      ]
+    },
+    "state": {
+      "profile": "synthetic-preview-state-v1",
+      "complete": true,
+      "seriesHistories": [
+        {
+          "profile": "complete-single-series-episodes-v1",
+          "seriesName": "Wardens",
+          "complete": true,
+          "beginAbsent": true,
+          "seasonPacksAbsent": true,
+          "releases": []
+        },
+        {
+          "profile": "complete-single-series-episodes-v1",
+          "seriesName": "Northern Harbor",
+          "complete": true,
+          "beginAbsent": true,
+          "seasonPacksAbsent": true,
+          "releases": []
+        }
+      ]
+    },
+    "expected": {
+      "upstreamSuppliedOrder": [
+        "Accepted",
+        "Undecided",
+        "Accepted",
+        "Undecided"
+      ],
+      "previewPolicy": [
+        "Accepted",
+        "Rejected",
+        "Accepted",
+        "Rejected"
+      ]
+    }
+  },
+  {
+    "id": "task-quality",
+    "reportOnly": true,
+    "preferBestSeriesRelease": true,
+    "taskId": "T1",
+    "yaml": "tasks: {fixture_task: {seen: false, retry_failed: false, series: [Wardens, Northern Harbor], quality: '720p'}}",
+    "clock": "2026-10-26T12:00:00Z",
+    "order": "seen-first",
+    "input": {
+      "profile": "captured-preview-v1",
+      "entries": [
+        {
+          "title": "Wardens S02E04 720p WEB-DL H264",
+          "url": "https://fixture.invalid/0",
+          "quality": "720p webdl h264"
+        },
+        {
+          "title": "Wardens S02E04 1080p WEB-DL H264",
+          "url": "https://fixture.invalid/1",
+          "quality": "1080p webdl h264"
+        },
+        {
+          "title": "Northern Harbor S01E07 720p WEB-DL H264",
+          "url": "https://fixture.invalid/2",
+          "quality": "720p webdl h264"
+        },
+        {
+          "title": "Northern Harbor S01E07 1080p WEB-DL H264",
+          "url": "https://fixture.invalid/3",
+          "quality": "1080p webdl h264"
+        }
+      ]
+    },
+    "state": {
+      "profile": "synthetic-preview-state-v1",
+      "complete": true,
+      "seriesHistories": [
+        {
+          "profile": "complete-single-series-episodes-v1",
+          "seriesName": "Wardens",
+          "complete": true,
+          "beginAbsent": true,
+          "seasonPacksAbsent": true,
+          "releases": []
+        },
+        {
+          "profile": "complete-single-series-episodes-v1",
+          "seriesName": "Northern Harbor",
+          "complete": true,
+          "beginAbsent": true,
+          "seasonPacksAbsent": true,
+          "releases": []
+        }
+      ]
+    },
+    "expected": {
+      "upstreamSuppliedOrder": [
+        "Accepted",
+        "Rejected",
+        "Accepted",
+        "Rejected"
+      ],
+      "previewPolicy": [
+        "Accepted",
+        "Rejected",
+        "Accepted",
+        "Rejected"
+      ]
+    }
+  },
+  {
+    "id": "group-quality",
+    "reportOnly": true,
+    "preferBestSeriesRelease": true,
+    "taskId": "T1",
+    "yaml": "tasks: {fixture_task: {seen: false, retry_failed: false, series: {settings: {shows: {identified_by: ep, quality: '720p'}}, shows: [Wardens, Northern Harbor]}}}",
+    "clock": "2026-10-26T12:00:00Z",
+    "order": "seen-first",
+    "input": {
+      "profile": "captured-preview-v1",
+      "entries": [
+        {
+          "title": "Wardens S02E04 720p WEB-DL H264",
+          "url": "https://fixture.invalid/0",
+          "quality": "720p webdl h264"
+        },
+        {
+          "title": "Wardens S02E04 1080p WEB-DL H264",
+          "url": "https://fixture.invalid/1",
+          "quality": "1080p webdl h264"
+        },
+        {
+          "title": "Northern Harbor S01E07 720p WEB-DL H264",
+          "url": "https://fixture.invalid/2",
+          "quality": "720p webdl h264"
+        },
+        {
+          "title": "Northern Harbor S01E07 1080p WEB-DL H264",
+          "url": "https://fixture.invalid/3",
+          "quality": "1080p webdl h264"
+        }
+      ]
+    },
+    "state": {
+      "profile": "synthetic-preview-state-v1",
+      "complete": true,
+      "seriesHistories": [
+        {
+          "profile": "complete-single-series-episodes-v1",
+          "seriesName": "Wardens",
+          "complete": true,
+          "beginAbsent": true,
+          "seasonPacksAbsent": true,
+          "releases": []
+        },
+        {
+          "profile": "complete-single-series-episodes-v1",
+          "seriesName": "Northern Harbor",
+          "complete": true,
+          "beginAbsent": true,
+          "seasonPacksAbsent": true,
+          "releases": []
+        }
+      ]
+    },
+    "expected": {
+      "upstreamSuppliedOrder": [
+        "Accepted",
+        "Undecided",
+        "Accepted",
+        "Undecided"
+      ],
+      "previewPolicy": [
+        "Accepted",
+        "Rejected",
+        "Accepted",
+        "Rejected"
+      ]
+    }
+  },
+  {
+    "id": "history-720p-true",
+    "reportOnly": true,
+    "preferBestSeriesRelease": true,
+    "taskId": "T1",
+    "yaml": "tasks: {fixture_task: {seen: false, retry_failed: false, series: [{Wardens: {identified_by: ep, upgrade: true}}, Northern Harbor]}}",
+    "clock": "2026-10-26T12:00:00Z",
+    "order": "seen-first",
+    "input": {
+      "profile": "captured-preview-v1",
+      "entries": [
+        {
+          "title": "Wardens S02E04 720p WEB-DL H264",
+          "url": "https://fixture.invalid/0",
+          "quality": "720p webdl h264"
+        },
+        {
+          "title": "Wardens S02E04 1080p WEB-DL H264",
+          "url": "https://fixture.invalid/1",
+          "quality": "1080p webdl h264"
+        },
+        {
+          "title": "Northern Harbor S01E07 720p WEB-DL H264",
+          "url": "https://fixture.invalid/2",
+          "quality": "720p webdl h264"
+        },
+        {
+          "title": "Northern Harbor S01E07 1080p WEB-DL H264",
+          "url": "https://fixture.invalid/3",
+          "quality": "1080p webdl h264"
+        }
+      ]
+    },
+    "state": {
+      "profile": "synthetic-preview-state-v1",
+      "complete": true,
+      "seriesHistories": [
+        {
+          "profile": "complete-single-series-episodes-v1",
+          "seriesName": "Wardens",
+          "complete": true,
+          "beginAbsent": true,
+          "seasonPacksAbsent": true,
+          "releases": [
+            {
+              "id": "R1",
+              "identifier": "S02E04",
+              "quality": "720p webdl h264",
+              "properCount": 0,
+              "downloaded": true
+            }
+          ]
+        },
+        {
+          "profile": "complete-single-series-episodes-v1",
+          "seriesName": "Northern Harbor",
+          "complete": true,
+          "beginAbsent": true,
+          "seasonPacksAbsent": true,
+          "releases": []
+        }
+      ]
+    },
+    "expected": {
+      "upstreamSuppliedOrder": [
+        "Rejected",
+        "Accepted",
+        "Accepted",
+        "Undecided"
+      ],
+      "previewPolicy": [
+        "Rejected",
+        "Accepted",
+        "Accepted",
+        "Rejected"
+      ]
+    }
+  },
+  {
+    "id": "history-720p-false",
+    "reportOnly": true,
+    "preferBestSeriesRelease": true,
+    "taskId": "T1",
+    "yaml": "tasks: {fixture_task: {seen: false, retry_failed: false, series: [{Wardens: {identified_by: ep, upgrade: false}}, Northern Harbor]}}",
+    "clock": "2026-10-26T12:00:00Z",
+    "order": "seen-first",
+    "input": {
+      "profile": "captured-preview-v1",
+      "entries": [
+        {
+          "title": "Wardens S02E04 720p WEB-DL H264",
+          "url": "https://fixture.invalid/0",
+          "quality": "720p webdl h264"
+        },
+        {
+          "title": "Wardens S02E04 1080p WEB-DL H264",
+          "url": "https://fixture.invalid/1",
+          "quality": "1080p webdl h264"
+        },
+        {
+          "title": "Northern Harbor S01E07 720p WEB-DL H264",
+          "url": "https://fixture.invalid/2",
+          "quality": "720p webdl h264"
+        },
+        {
+          "title": "Northern Harbor S01E07 1080p WEB-DL H264",
+          "url": "https://fixture.invalid/3",
+          "quality": "1080p webdl h264"
+        }
+      ]
+    },
+    "state": {
+      "profile": "synthetic-preview-state-v1",
+      "complete": true,
+      "seriesHistories": [
+        {
+          "profile": "complete-single-series-episodes-v1",
+          "seriesName": "Wardens",
+          "complete": true,
+          "beginAbsent": true,
+          "seasonPacksAbsent": true,
+          "releases": [
+            {
+              "id": "R1",
+              "identifier": "S02E04",
+              "quality": "720p webdl h264",
+              "properCount": 0,
+              "downloaded": true
+            }
+          ]
+        },
+        {
+          "profile": "complete-single-series-episodes-v1",
+          "seriesName": "Northern Harbor",
+          "complete": true,
+          "beginAbsent": true,
+          "seasonPacksAbsent": true,
+          "releases": []
+        }
+      ]
+    },
+    "expected": {
+      "upstreamSuppliedOrder": [
+        "Rejected",
+        "Rejected",
+        "Accepted",
+        "Undecided"
+      ],
+      "previewPolicy": [
+        "Rejected",
+        "Rejected",
+        "Accepted",
+        "Rejected"
+      ]
+    }
+  },
+  {
+    "id": "history-1080p-false",
+    "reportOnly": true,
+    "preferBestSeriesRelease": true,
+    "taskId": "T1",
+    "yaml": "tasks: {fixture_task: {seen: false, retry_failed: false, series: [{Wardens: {identified_by: ep, upgrade: false}}, Northern Harbor]}}",
+    "clock": "2026-10-26T12:00:00Z",
+    "order": "seen-first",
+    "input": {
+      "profile": "captured-preview-v1",
+      "entries": [
+        {
+          "title": "Wardens S02E04 720p WEB-DL H264",
+          "url": "https://fixture.invalid/0",
+          "quality": "720p webdl h264"
+        },
+        {
+          "title": "Wardens S02E04 1080p WEB-DL H264",
+          "url": "https://fixture.invalid/1",
+          "quality": "1080p webdl h264"
+        },
+        {
+          "title": "Northern Harbor S01E07 720p WEB-DL H264",
+          "url": "https://fixture.invalid/2",
+          "quality": "720p webdl h264"
+        },
+        {
+          "title": "Northern Harbor S01E07 1080p WEB-DL H264",
+          "url": "https://fixture.invalid/3",
+          "quality": "1080p webdl h264"
+        }
+      ]
+    },
+    "state": {
+      "profile": "synthetic-preview-state-v1",
+      "complete": true,
+      "seriesHistories": [
+        {
+          "profile": "complete-single-series-episodes-v1",
+          "seriesName": "Wardens",
+          "complete": true,
+          "beginAbsent": true,
+          "seasonPacksAbsent": true,
+          "releases": [
+            {
+              "id": "R1",
+              "identifier": "S02E04",
+              "quality": "1080p webdl h264",
+              "properCount": 0,
+              "downloaded": true
+            }
+          ]
+        },
+        {
+          "profile": "complete-single-series-episodes-v1",
+          "seriesName": "Northern Harbor",
+          "complete": true,
+          "beginAbsent": true,
+          "seasonPacksAbsent": true,
+          "releases": []
+        }
+      ]
+    },
+    "expected": {
+      "upstreamSuppliedOrder": [
+        "Rejected",
+        "Rejected",
+        "Accepted",
+        "Undecided"
+      ],
+      "previewPolicy": [
+        "Rejected",
+        "Rejected",
+        "Accepted",
+        "Rejected"
+      ]
+    }
+  },
+  {
+    "id": "configured-begin",
+    "reportOnly": true,
+    "preferBestSeriesRelease": true,
+    "taskId": "T1",
+    "yaml": "tasks: {fixture_task: {seen: false, retry_failed: false, series: [{Wardens: {identified_by: ep, begin: S02E05}}, Northern Harbor]}}",
+    "clock": "2026-10-26T12:00:00Z",
+    "order": "seen-first",
+    "input": {
+      "profile": "captured-preview-v1",
+      "entries": [
+        {
+          "title": "Wardens S02E04 720p WEB-DL H264",
+          "url": "https://fixture.invalid/0",
+          "quality": "720p webdl h264"
+        },
+        {
+          "title": "Wardens S02E04 1080p WEB-DL H264",
+          "url": "https://fixture.invalid/1",
+          "quality": "1080p webdl h264"
+        },
+        {
+          "title": "Northern Harbor S01E07 720p WEB-DL H264",
+          "url": "https://fixture.invalid/2",
+          "quality": "720p webdl h264"
+        },
+        {
+          "title": "Northern Harbor S01E07 1080p WEB-DL H264",
+          "url": "https://fixture.invalid/3",
+          "quality": "1080p webdl h264"
+        }
+      ]
+    },
+    "state": {
+      "profile": "synthetic-preview-state-v1",
+      "complete": true,
+      "seriesHistories": [
+        {
+          "profile": "complete-single-series-episodes-v1",
+          "seriesName": "Wardens",
+          "complete": true,
+          "beginAbsent": true,
+          "seasonPacksAbsent": true,
+          "releases": []
+        },
+        {
+          "profile": "complete-single-series-episodes-v1",
+          "seriesName": "Northern Harbor",
+          "complete": true,
+          "beginAbsent": true,
+          "seasonPacksAbsent": true,
+          "releases": []
+        }
+      ]
+    },
+    "expected": {
+      "upstreamSuppliedOrder": [
+        "Rejected",
+        "Rejected",
+        "Accepted",
+        "Undecided"
+      ],
+      "previewPolicy": [
+        "Rejected",
+        "Rejected",
+        "Accepted",
+        "Rejected"
+      ]
+    }
+  },
+  {
+    "id": "stored-begin",
+    "reportOnly": true,
+    "preferBestSeriesRelease": true,
+    "taskId": "T1",
+    "yaml": "tasks: {fixture_task: {seen: false, retry_failed: false, series: [Wardens, Northern Harbor]}}",
+    "clock": "2026-10-26T12:00:00Z",
+    "order": "seen-first",
+    "input": {
+      "profile": "captured-preview-v1",
+      "entries": [
+        {
+          "title": "Wardens S02E04 720p WEB-DL H264",
+          "url": "https://fixture.invalid/0",
+          "quality": "720p webdl h264"
+        },
+        {
+          "title": "Wardens S02E04 1080p WEB-DL H264",
+          "url": "https://fixture.invalid/1",
+          "quality": "1080p webdl h264"
+        },
+        {
+          "title": "Northern Harbor S01E07 720p WEB-DL H264",
+          "url": "https://fixture.invalid/2",
+          "quality": "720p webdl h264"
+        },
+        {
+          "title": "Northern Harbor S01E07 1080p WEB-DL H264",
+          "url": "https://fixture.invalid/3",
+          "quality": "1080p webdl h264"
+        }
+      ]
+    },
+    "state": {
+      "profile": "synthetic-preview-state-v1",
+      "complete": true,
+      "seriesHistories": [
+        {
+          "profile": "complete-single-series-episodes-v1",
+          "seriesName": "Wardens",
+          "complete": true,
+          "beginAbsent": false,
+          "seasonPacksAbsent": true,
+          "releases": [],
+          "beginIdentifier": "S02E05"
+        },
+        {
+          "profile": "complete-single-series-episodes-v1",
+          "seriesName": "Northern Harbor",
+          "complete": true,
+          "beginAbsent": true,
+          "seasonPacksAbsent": true,
+          "releases": []
+        }
+      ]
+    },
+    "expected": {
+      "upstreamSuppliedOrder": [
+        "Rejected",
+        "Rejected",
+        "Accepted",
+        "Undecided"
+      ],
+      "previewPolicy": [
+        "Rejected",
+        "Rejected",
+        "Accepted",
+        "Rejected"
+      ]
+    }
+  },
+  {
+    "id": "alias",
+    "reportOnly": true,
+    "preferBestSeriesRelease": true,
+    "taskId": "T1",
+    "yaml": "tasks: {fixture_task: {seen: false, retry_failed: false, series: [{Wardens: {identified_by: ep, alternate_name: [Marshal Alias]}}, Northern Harbor]}}",
+    "clock": "2026-10-26T12:00:00Z",
+    "order": "seen-first",
+    "input": {
+      "profile": "captured-preview-v1",
+      "entries": [
+        {
+          "title": "Marshal Alias S02E04 720p WEB-DL H264",
+          "url": "https://fixture.invalid/0",
+          "quality": "720p webdl h264"
+        },
+        {
+          "title": "Marshal Alias S02E04 1080p WEB-DL H264",
+          "url": "https://fixture.invalid/1",
+          "quality": "1080p webdl h264"
+        }
+      ]
+    },
+    "state": {
+      "profile": "synthetic-preview-state-v1",
+      "complete": true,
+      "seriesHistories": [
+        {
+          "profile": "complete-single-series-episodes-v1",
+          "seriesName": "Wardens",
+          "complete": true,
+          "beginAbsent": true,
+          "seasonPacksAbsent": true,
+          "releases": []
+        },
+        {
+          "profile": "complete-single-series-episodes-v1",
+          "seriesName": "Northern Harbor",
+          "complete": true,
+          "beginAbsent": true,
+          "seasonPacksAbsent": true,
+          "releases": []
+        }
+      ]
+    },
+    "expected": {
+      "upstreamSuppliedOrder": [
+        "Accepted",
+        "Undecided"
+      ],
+      "previewPolicy": [
+        "Accepted",
+        "Rejected"
+      ]
+    }
+  }
+]

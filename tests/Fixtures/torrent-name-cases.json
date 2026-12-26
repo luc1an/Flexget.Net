@@ -1,0 +1,14 @@
+[
+ {"name": "romanian", "info": {"name": "Serial.\u0218tiin\u021b\u0103.\u00cen.\u021bar\u0103.mkv"}, "require": ["*.avi", "*.mkv"], "python": true},
+ {"name": "european", "info": {"name": "\u00dcn\u00efc\u00f8d\u00e9 \u0141\u00f3d\u017a \u0395\u03bb\u03bb\u03ac\u03b4\u03b1.mkv"}, "require": ["*.avi", "*.mkv"], "python": true},
+ {"name": "asian", "info": {"name": "\u7b2c\u4e00\u8a71 \ud55c\uad6d\uc5b4.mkv"}, "require": ["*.avi", "*.mkv"], "python": true},
+ {"name": "combining", "info": {"name": "Cafe\u0301.mkv"}, "require": ["*.avi", "*.mkv"], "python": true},
+ {"name": "outside-the-basic-plane", "info": {"name": "Show.\ud83d\ude00.mkv"}, "require": ["*.avi", "*.mkv"], "python": true},
+ {"name": "one-code-point-for-question-mark", "info": {"name": "Show.\ud83d\ude00.mkv"}, "require": ["Show.?.mkv"], "python": true},
+ {"name": "combining-is-two-code-points", "info": {"name": "e\u0301.mkv"}, "require": ["?.mkv"], "python": false},
+ {"name": "no-media-extension", "info": {"name": "\u00e9cran.nfo"}, "require": ["*.avi", "*.mkv"], "python": false},
+ {"name": "nested", "info": {"name": "Dosar \u0219i", "files": [["Sub \u021b", "\u00c9pisode 1.mkv"], ["note \u00e9.txt"]]}, "require": ["*.avi", "*.mkv"], "python": true},
+ {"name": "nested-without-media", "info": {"name": "Dosar", "files": [["\u00e9", "a.txt"], ["b.nfo"]]}, "require": ["*.avi", "*.mkv"], "python": false},
+ {"name": "preferred-name-wins", "info": {"name": "plain.txt", "name.utf-8": "\u00e9pisode.mkv"}, "require": ["*.avi", "*.mkv"], "python": true},
+ {"name": "invalid-encoding", "info": {"name": {"hex": "e970697365642e6d6b76"}}, "require": ["*.avi", "*.mkv"], "python": true, "dotnet": {"accepted": false, "reason": "a name in another encoding is not guessed at; the torrent is not submitted"}}
+]

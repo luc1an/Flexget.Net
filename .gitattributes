@@ -1,0 +1,13 @@
+# Frontend text files are stored and checked out with LF on every platform, as Prettier requires
+# (web/.prettierrc.json). Without this, core.autocrlf=true on Windows turns them into CRLF and
+# `npm run format:check` fails although the committed content is correct.
+# text=auto leaves files that Git detects as binary untouched; the image types are also explicit.
+web/** text=auto eol=lf
+web/**/*.png binary
+web/**/*.jpg binary
+web/**/*.jpeg binary
+web/**/*.gif binary
+web/**/*.ico binary
+web/**/*.webp binary
+web/**/*.woff binary
+web/**/*.woff2 binary
